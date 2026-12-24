@@ -1,10 +1,11 @@
 *
 !Dockerfile
 !src/
-!src/*
+!src/**
 !server.py
 !book.py
 !build.py
 !plan.json
 !book.json
 !routes.json
+!recipes_v2.json

@@ -1,3 +1,22 @@
+# Williams Kitchen v2.0.0: Claude Luxury UI on the live add-on backend
+
+v2 replaces the v1 page with Claude Opus 5.6 High's luxury UI (`src/kitchen.css`, `src/kitchen.js`, `src/touch-test.*`,
+Newsreader + Geist in `src/fonts/`). The Python backend (`server.py`, `book.py`, `plan.json`, `book.json`) is unchanged in its
+Home Assistant polling, SSE stream and persistence, and now also speaks the v2 model.
+
+- `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events` (SSE `state` events carry the v2 model)
+  and posts taps to `POST /api/action` as `{name, detail}` (`timer.start`, `timer.add`, `timer.stop`, `lights.set`, `recipe.open`, `recipe.step`, `home`).
+  The v1 `{action, label}` body is still accepted.
+- Timers (with integer ids and total length) and the open recipe, part and step are saved under `/data`, so a KeepCast recast restores them.
+- `recipes_v2.json` holds the 21 recipes in Claude's v2 reader model (parts, stages, dated stages, stage timers), parsed from the verified US-unit Markdown.
+- Production never sends `now`; the Hub uses its own clock.
+- Photos in `src/img/` are the original v1 food photos (from `src/meals.webp`, identical in the ChatGPT zip), graded with `tools/grade_photos.py`.
+- `GET /touch-test` serves Claude's touch dial, which measures real tap-to-screen latency.
+
+Tests: `python3 -B -m unittest -v test_kitchen.py`
+
+---
+
 # Williams Kitchen — Nest Hub Home Assistant Add-on
 
 A unified **1024×600** landscape kitchen dashboard and messy-hands recipe reader designed specifically for Clinton & Arielle's **1st-gen Google Nest Hub** via **KeepCast** (`mode: url`).
