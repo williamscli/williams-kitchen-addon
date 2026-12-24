@@ -1247,7 +1247,7 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Serve cold in a chilled sauce bowl. The twins can have the roast with jus instead if the horseradish is too assertive.",
+      "text": "Serve cold in a chilled sauce bowl. Kids can have the roast with jus instead if the horseradish is too assertive.",
       "timers": []
      }
     ],
@@ -2060,7 +2060,7 @@
      {
       "note": true,
       "stage": "",
-      "text": "Pregnancy and allergy requirement: verify the exact Costco cheesecake's ingredients, pasteurized dairy and egg sourcing, alcohol-free formulation and shellfish cross-contact status before serving Arielle.",
+      "text": "Food-safety check: verify pasteurized dairy and egg sourcing, alcohol-free formulation and shellfish-free status before serving.",
       "timers": []
      }
     ],
@@ -2970,7 +2970,7 @@
      {
       "note": true,
       "stage": "",
-      "text": "Plating: Warm wide-rimmed bowls. 42 meatballs = four adults × 7, one adult × 6, and 4 per twin.",
+      "text": "Plating: Warm wide-rimmed bowls. 42 meatballs = four adults × 7, one adult × 6, and 4 per child.",
       "timers": []
      }
     ],
@@ -3306,7 +3306,7 @@
      {
       "note": true,
       "stage": "Steps",
-      "text": "For the twins: Two smaller sandwiches per roll, no Dijon, onions and dipping jus on the side.",
+      "text": "For the kids: Two smaller sandwiches per roll, no Dijon, onions and dipping jus on the side.",
       "timers": []
      }
     ],
@@ -3638,7 +3638,7 @@
      {
       "note": true,
       "stage": "Steps",
-      "text": "Each adult taco: ~2–2¼ oz of the 2.3 lb pork, some of the ~3 cups shredded cabbage, a spoonful of the ~1¼ cups lime crema, some of the ~1 cup drained pickled onions and some of the ½ cup cilantro. Twins: mild pasteurized cheese and plain pork, toppings served separately.",
+      "text": "Each adult taco: ~2–2¼ oz of the 2.3 lb pork, some of the ~3 cups shredded cabbage, a spoonful of the ~1¼ cups lime crema, some of the ~1 cup drained pickled onions and some of the ½ cup cilantro. Kids: mild pasteurized cheese and plain pork, toppings served separately.",
       "timers": []
      }
     ],
@@ -4914,7 +4914,7 @@
      {
       "note": true,
       "stage": "",
-      "text": "Twins: Cut wraps into pinwheels with less filling; serve remaining chicken alongside.",
+      "text": "Kids: Cut wraps into pinwheels with less filling; serve remaining chicken alongside.",
       "timers": []
      }
     ],
@@ -5140,7 +5140,7 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Twins add the 1.6 oz pepperoni as buttons, the 2 tbsp sliced black olives as eyes, and the 2 tbsp red bell pepper strips as scarf and nose.",
+      "text": "Kids add the 1.6 oz pepperoni as buttons, the 2 tbsp sliced black olives as eyes, and the 2 tbsp red bell pepper strips as scarf and nose.",
       "timers": []
      },
      {
@@ -5148,7 +5148,7 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Bake by the master protocol. Confirm pepperoni reaches 165°F if Arielle shares this pie.",
+      "text": "Bake by the master protocol. Confirm pepperoni reaches 165°F if anyone sharing this pie needs a fully heated topping.",
       "timers": []
      },
      {
@@ -5162,7 +5162,7 @@
      {
       "note": true,
       "stage": "",
-      "text": "Kids: each twin designs one part of the snowman; an adult handles the peel.",
+      "text": "Kids: each child designs one part of the snowman; an adult handles the peel.",
       "timers": []
      },
      {
@@ -5742,7 +5742,7 @@
     "rule": "165°F, before and after baking"
    },
    {
-    "name": "Pepperoni (Arielle's share)",
+    "name": "Pepperoni (Household share)",
     "rule": "165°F"
    },
    {
@@ -6485,7 +6485,7 @@
      {
       "note": true,
       "stage": "",
-      "text": "Start with 3–4 sliders per adult and 2 per child; remaining rolls and proteins cover seconds. For the twins, halve large meatballs so they don't roll off.",
+      "text": "Start with 3–4 sliders per adult and 2 per child; remaining rolls and proteins cover seconds. For the kids, halve large meatballs so they don't roll off.",
       "timers": []
      }
     ],
@@ -6522,117 +6522,117 @@
      {
       "name": "Cranberry juice",
       "qty": "3 fl oz (6 tbsp)",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Orange juice",
       "qty": "2 fl oz (¼ cup)",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Signature syrup",
       "qty": "½ fl oz (1 tbsp)",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Ginger ale",
       "qty": "3 fl oz (6 tbsp)",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Ice",
       "qty": "1 cup",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Fresh cranberries",
       "qty": "5–6",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Orange wheel",
       "qty": "1 slice",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Rosemary",
       "qty": "1 sprig",
-      "group": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)"
-     },
-     {
-      "name": "Bourbon",
-      "qty": "1½ fl oz (3 tbsp)",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Pasteurized lemon juice",
-      "qty": "¾ fl oz (1½ tbsp)",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Pasteurized orange juice",
-      "qty": "1 fl oz (2 tbsp)",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Cranberry-rosemary syrup",
-      "qty": "½ fl oz (1 tbsp)",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Aromatic bitters",
-      "qty": "2 dashes",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Crushed ice",
-      "qty": "1¼ cups",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Orange peel",
-      "qty": "1 strip",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
-     },
-     {
-      "name": "Rosemary",
-      "qty": "1 sprig",
-      "group": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)"
+      "group": "B. The Scarlet Garden · Household mocktail (2 drinks)"
      },
      {
       "name": "Pasteurized cranberry juice",
       "qty": "2 fl oz (¼ cup)",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Pasteurized orange juice",
       "qty": "2 fl oz (¼ cup)",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Signature syrup",
       "qty": "2 tsp",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Ginger ale",
       "qty": "3 fl oz (6 tbsp)",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Ice",
       "qty": "⅔ cup",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Orange star garnish",
       "qty": "1",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
      },
      {
       "name": "Rim sugar, optional",
       "qty": "1 tsp",
-      "group": "D. The Midnight Spark · Twins' fizz (2 drinks)"
+      "group": "D. The Midnight Spark · Kids' fizz (2 drinks)"
+     },
+     {
+      "name": "Pasteurized cranberry juice",
+      "qty": "1½ fl oz (3 tbsp)",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Pasteurized lemon juice",
+      "qty": "¾ fl oz (1½ tbsp)",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Pasteurized orange juice",
+      "qty": "1 fl oz (2 tbsp)",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Cranberry-rosemary syrup",
+      "qty": "½ fl oz (1 tbsp)",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Chilled ginger ale",
+      "qty": "2 fl oz (¼ cup)",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Crushed ice",
+      "qty": "1¼ cups",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Orange peel",
+      "qty": "1 strip",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
+     },
+     {
+      "name": "Rosemary",
+      "qty": "1 sprig",
+      "group": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)"
      }
     ],
     "steps": [
@@ -6699,7 +6699,7 @@
      {
       "note": true,
       "stage": "A. Cranberry-rosemary signature syrup (~1¼ cups)",
-      "text": "Ruby red, gently tart, aromatic. Split into separate labeled portions for each station before any alcohol is opened.",
+      "text": "Ruby red, gently tart, aromatic. Split into separate labeled portions for each station.",
       "timers": []
      },
      {
@@ -6710,7 +6710,7 @@
      },
      {
       "n": 1,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Fill a clean highball with 1 cup ice.",
@@ -6718,7 +6718,7 @@
      },
      {
       "n": 2,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Add 3 fl oz (6 tbsp) cranberry juice, 2 fl oz (¼ cup) orange juice and ½ fl oz (1 tbsp) of the zero-alcohol syrup portion (batch for 2: 6 fl oz / ¾ cup, 4 fl oz / ½ cup and 1 fl oz / 2 tbsp).",
@@ -6726,7 +6726,7 @@
      },
      {
       "n": 3,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Stir gently; top with 3 fl oz (6 tbsp) chilled ginger ale (6 fl oz / ¾ cup for 2).",
@@ -6734,7 +6734,7 @@
      },
      {
       "n": 4,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Clap 1 rosemary sprig between your palms; add it.",
@@ -6742,7 +6742,7 @@
      },
      {
       "n": 5,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Garnish with 1 orange wheel and 5–6 washed cranberries.",
@@ -6750,41 +6750,35 @@
      },
      {
       "note": true,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "text": "Ratio 6 cranberry : 4 orange : 1 syrup : 6 ginger ale. No bitters, alcohol-based extracts or spirit substitutes.",
       "timers": []
      },
      {
       "note": true,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
-      "text": "Make only after every zero-alcohol drink is finished and moved to its serving area.",
-      "timers": []
-     },
-     {
-      "note": true,
-      "stage": "B. The Scarlet Garden · Arielle's mocktail (2 drinks)",
-      "text": "Liquid batch excluding bitters and ice: ~11.4 fl oz (~1 cup + 6 tbsp).",
+      "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
+      "text": "Liquid batch excluding ice: ~11.4 fl oz (~1 cup + 6 tbsp).",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
-      "text": "1½ fl oz (3 tbsp) bourbon, ¾ fl oz (1½ tbsp) pasteurized lemon juice, 1 fl oz (2 tbsp) pasteurized orange juice,",
+      "text": "1½ fl oz (3 tbsp) pasteurized cranberry juice, ¾ fl oz (1½ tbsp) pasteurized lemon juice, 1 fl oz (2 tbsp) pasteurized orange juice,",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": true,
-      "text": "½ fl oz (1 tbsp) of the adult syrup portion and 2 dashes aromatic bitters per glass in the dedicated adult shaker (batch for 3: 4½ fl oz / ½ cup + 1 tbsp, 2¼ fl oz / 4½ tbsp, 3 fl oz / 6 tbsp, 1½ fl oz / 3 tbsp and 6 dashes).",
+      "text": "½ fl oz (1 tbsp) of the syrup portion per glass in a clean shaker (batch for 3: 4½ fl oz / ½ cup + 1 tbsp, 2¼ fl oz / 4½ tbsp, 3 fl oz / 6 tbsp and 1½ fl oz / 3 tbsp).",
       "timers": []
      },
      {
       "n": 2,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
       "text": "Add ice; shake hard ~10 sec.",
@@ -6792,7 +6786,7 @@
      },
      {
       "n": 3,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
       "text": "Strain into rocks glasses over 1¼ cups fresh crushed ice per glass (3¾ cups for 3).",
@@ -6800,29 +6794,29 @@
      },
      {
       "n": 4,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
-      "text": "Express 1 orange peel strip over each glass.",
+      "text": "Top each glass with 2 fl oz (¼ cup) chilled ginger ale.",
       "timers": []
      },
      {
       "n": 5,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
-      "text": "Garnish each glass with 1 rosemary sprig.",
+      "text": "Express 1 orange peel strip over each glass and garnish with 1 rosemary sprig.",
       "timers": []
      },
      {
       "note": true,
-      "stage": "C. The Winter Reserve · Adults' bourbon smash (3 drinks)",
-      "text": "Bourbon-forward, balanced by cranberry tartness, citrus and rosemary. Alternative syrup: 2 tsp pure maple syrup + 1 tsp water per glass instead of the cranberry syrup, plus a pinch of cinnamon.",
+      "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
+      "text": "Alcohol-free, cranberry-tart, citrus and rosemary. Alternative syrup: 2 tsp pure maple syrup + 1 tsp water per glass instead of the cranberry syrup, plus a pinch of cinnamon.",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Optional: rub an orange wedge around each rim; dip lightly in 1 tsp rim sugar per glass (2 tsp for 2).",
@@ -6830,7 +6824,7 @@
      },
      {
       "n": 2,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Add ⅔ cup ice, 2 fl oz (¼ cup) pasteurized cranberry juice, 2 fl oz (¼ cup) pasteurized orange juice and 2 tsp of the zero-alcohol syrup portion per glass (batch for 2: 1⅓ cups ice,",
@@ -6838,7 +6832,7 @@
      },
      {
       "n": 2,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": true,
       "text": "4 fl oz / ½ cup, 4 fl oz / ½ cup and 4 tsp / 1 tbsp + 1 tsp).",
@@ -6846,7 +6840,7 @@
      },
      {
       "n": 3,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Top slowly with 3 fl oz (6 tbsp) ginger ale per glass (6 fl oz / ¾ cup for 2) to keep the bubbles.",
@@ -6854,7 +6848,7 @@
      },
      {
       "n": 4,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
       "text": "Garnish each glass with 1 orange slice cut into a star.",
@@ -6862,13 +6856,13 @@
      },
      {
       "note": true,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "text": "Use unbreakable glasses. No sharp cocktail picks or loose hard garnishes (choking risk).",
       "timers": []
      },
      {
       "note": true,
-      "stage": "D. The Midnight Spark · Twins' fizz (2 drinks)",
+      "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "text": "Troubleshooting: mocktails too sweet: pasteurized lemon juice or plain sparkling water. Smash too tart: 1 tsp of its dedicated syrup per glass. Add bubbles only at serving.",
       "timers": []
      }
@@ -7900,7 +7894,7 @@
       "group": "Berry bar toppings"
      },
      {
-      "name": "Chopped toasted nuts (optional; separate bowl for the twins)",
+      "name": "Chopped toasted nuts (optional; separate bowl for the kids)",
       "qty": "½ cup",
       "group": "Berry bar toppings"
      },
@@ -8228,7 +8222,7 @@
       "group": "Light grazing plate"
      },
      {
-      "name": "Roasted nuts (optional; separate bowl for the twins)",
+      "name": "Roasted nuts (optional; separate bowl for the kids)",
       "qty": "½ cup",
       "group": "Light grazing plate"
      }
@@ -8445,7 +8439,7 @@
       "group": "Yogurt bowls"
      },
      {
-      "name": "Chopped nuts or seeds (optional; separate bowl for the twins)",
+      "name": "Chopped nuts or seeds (optional; separate bowl for the kids)",
       "qty": "½ cup",
       "group": "Yogurt bowls"
      },
@@ -9042,7 +9036,7 @@
       "group": "Fruit & vegetables"
      },
      {
-      "name": "Roasted nuts (separate bowl for the twins)",
+      "name": "Roasted nuts (separate bowl for the kids)",
       "qty": "½ cup",
       "group": "Optional"
      },
@@ -9082,7 +9076,7 @@
       "stage": "",
       "lead": "Finish and serve",
       "cont": false,
-      "text": "Add ½ cup roasted nuts in a separate bowl if using. If serving the optional 6 oz deli meat, heat it until steaming (165°F) and set it on its own plate for Arielle.",
+      "text": "Add ½ cup roasted nuts in a separate bowl if using. If serving the optional 6 oz deli meat, heat it until steaming (165°F) and set it on its own plate for the household.",
       "timers": []
      }
     ]
@@ -9095,7 +9089,7 @@
    },
    {
     "name": "Any deli meat (optional)",
-    "rule": "165°F · Steaming hot before serving to Arielle"
+    "rule": "165°F · Steaming hot before serving to the household"
    }
   ]
  },

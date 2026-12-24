@@ -1,43 +1,37 @@
-# Williams Kitchen v2.0.0: Claude Luxury UI on the live add-on backend
+# Williams Kitchen v2.1.0: timer trust, honest states, and a public-safe recipe reader
 
-v2 replaces the v1 page with Claude Opus 5.6 High's luxury UI (`src/kitchen.css`, `src/kitchen.js`, `src/touch-test.*`,
-Newsreader + Geist in `src/fonts/`). The Python backend (`server.py`, `book.py`, `plan.json`, `book.json`) is unchanged in its
-Home Assistant polling, SSE stream and persistence, and now also speaks the v2 model.
+v2.1.0 keeps the luxury 1024×600 Nest Hub UI and the v2.0.1 indoor LG oven Recipe 01, and makes timers, oven readings, and taps trustworthy.
 
-- `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events` (SSE `state` events carry the v2 model)
-  and posts taps to `POST /api/action` as `{name, detail}` (`timer.start`, `timer.add`, `timer.stop`, `lights.set`, `recipe.open`, `recipe.step`, `home`).
-  The v1 `{action, label}` body is still accepted.
-- Timers (with integer ids and total length) and the open recipe, part and step are saved under `/data`, so a KeepCast recast restores them.
-- `recipes_v2.json` holds the 21 recipes in Claude's v2 reader model (parts, stages, dated stages, stage timers), parsed from the verified US-unit Markdown.
-- Production never sends `now`; the Hub uses its own clock.
-- Photos in `src/img/` are the original v1 food photos (from `src/meals.webp`, identical in the ChatGPT zip), graded with `tools/grade_photos.py`.
-- `GET /touch-test` serves Claude's touch dial, which measures real tap-to-screen latency.
+- `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events`, and posts taps to `POST /api/action`.
+- Every `/api/model` and SSE payload includes `serverNow` (epoch ms). The page counts with `performance.now()` plus that server clock, so Hub clock skew cannot turn a 5-minute timer into 17:34.
+- The add-on owns up to **4** timers under `/data`. All 4 stay visible. A fifth start is refused with “Four timers are running” and nothing is deleted.
+- The page chooses each timer id, retries failed taps, and never drops a timer because a start response was lost.
+- Recipe-step timers take the step or part name. Quick 5/10/20 min timers stay one tap; tap a timer to rename it with Rice, Pasta, Oven, Sauce, Rest, or Veg.
+- A live finish shows **Check \<Name\>** with Done and +2 min, and ignores taps for 0.8 s. After a KeepCast recast, a finished timer shows a quiet banner (`\<Name\> finished X min ago`) instead of a blocking alarm.
+- Optional local chime (off until you tap Chime on). Finish also fires Home Assistant event `williams_kitchen_timer_finished` so an automation can alert a phone or a speaker that is not the kitchen Hub. The add-on never sends TTS to the Nest Hub.
+- If the LG oven entity is `unavailable` or `unknown`, the screen says **Oven unavailable**, never **Oven Off**. If Home Assistant stops answering, the oven reading is marked disconnected instead of keeping an old setpoint.
+- Recipe 01 remains the indoor LG oven reverse sear: pull both pieces at 138–140°F, then verify BOTH ≥145°F + ≥3 min rest.
 
-Tests: `python3 -B -m unittest -v test_kitchen.py`
+Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py`
 
 ---
 
 # Williams Kitchen — Nest Hub Home Assistant Add-on
 
-A unified **1024×600** landscape kitchen dashboard and messy-hands recipe reader designed specifically for Clinton & Arielle's **1st-gen Google Nest Hub** via **KeepCast** (`mode: url`).
+A unified **1024×600** landscape kitchen dashboard and messy-hands recipe reader for a **1st-gen Google Nest Hub** via **KeepCast** (`mode: url`).
 
-Combines:
-- **Madelena-inspired across-the-room typography:** giant **148 px** tabular clock, bold **40–42 px** step text (never under 32 px), crisp bundled fonts (`DM Sans` + local Unicode fraction subset for `⅓ ⅔ ⅛ ≥ ≤ °`) — **zero external CDN calls**.
-- **Mattias-inspired solid dark restraint:** `#0B0D10` canvas, `#151920` elevated cards, crisp 1 px `#262C36` borders, warm amber `#F59E0B` active cooking/timer accent, **zero `backdrop-filter: blur`** so 1st-gen Nest Hub Cast stays silky smooth.
-- **Photographic meal tiles:** bundled `meals.webp` 3×3 sprite sheet with exact cover-crop centering.
-- **Server-Sent Events (`GET /events`):** instant live push updates + 15 s keepalive heartbeat + automatic polling fallback.
-- **Server-side persistence:** active timers and open recipe steps survive KeepCast reloads and server restarts.
-- **Zero token exposure:** inside Home Assistant OS/Supervised, authenticates automatically via `SUPERVISOR_TOKEN`. No Home Assistant token is ever sent to the Nest Hub.
-
----
+- Photography, Newsreader + Geist, and the 256 px Next dial stay on device. Fonts are bundled; there are no CDN calls and no `backdrop-filter`.
+- Server-Sent Events (`GET /events`) push live updates, with a 15 s heartbeat and polling fallback.
+- Active timers and the open recipe step survive KeepCast reloads and add-on restarts.
+- Inside Home Assistant OS/Supervised the add-on authenticates with `SUPERVISOR_TOKEN`. No Home Assistant token is sent to the Nest Hub.
 
 ## 3-Step Install
 
 ### 1. Install the Add-on (or run in Docker)
 **Home Assistant OS / Supervised:**
-1. Copy `williams_kitchen/` into `/addons/williams_kitchen/` on your HA host (or add `https://github.com/williamscli/fanily-kitchen` under **Settings → Add-ons → Add-on Store → ⋮ → Repositories** once merged).
+1. Add `https://github.com/williamscli/williams-kitchen-addon` under **Settings → Add-ons → Add-on Store → ⋮ → Repositories**.
 2. Click **Williams Kitchen → Install → Start** (enable **Start on boot** & **Watchdog**).
-3. It starts immediately on **`http://<HA-IP>:8099/`** (Preview Mode out of the box, or Live HA Mode automatically when you fill in your weather/calendar/oven entity IDs).
+3. Open **`http://<HA-IP>:8099/`**. Preview Mode works out of the box; Live HA Mode starts when weather, calendar, or oven entity IDs are filled in.
 
 **Standalone Docker alternative:**
 ```bash
@@ -51,7 +45,7 @@ docker run -d --name williams-kitchen -p 8099:8099 \
 ```
 
 ### 2. Run Step 0 Touch Test in KeepCast First
-Open **KeepCast → `keepcast.yaml`** and temporarily set `mode: url` under your existing kitchen Hub screen key:
+Open **KeepCast → `keepcast.yaml`** and temporarily set `mode: url`:
 ```yaml
 screens:
   kitchen:
@@ -59,13 +53,9 @@ screens:
     url: "http://<HA-IP>:8099/touch-test"
     reload_minutes: 360
 ```
-Tap the giant amber box on your physical Nest Hub to confirm:
-- Taps register every time (counter increments + latency readout)
-- Viewport reports **`1024×600`**
-- Live FPS is smooth and **SSE: Live** is green
+Tap the giant box on the physical Nest Hub to confirm taps register, the viewport is **1024×600**, and FPS is smooth.
 
 ### 3. Switch KeepCast to the Full Kitchen Hub
-Once Step 0 passes, change `/touch-test` to `/`:
 ```yaml
 screens:
   kitchen:
@@ -74,38 +64,44 @@ screens:
     reload_minutes: 360
 ```
 
----
-
 ## Optional Live Home Assistant Wiring
 
 In **Add-on Configuration**, wire any entities you already have (leave blank to omit):
 - `weather`: e.g. `weather.forecast_home`
-- `family_calendar`: your Family Google Calendar entity ID
+- `family_calendar`: Family calendar entity ID
 - `meals_calendar`: optional dedicated Meals calendar entity ID
-- `range_status`, `range_mode`, `range_target`: LG ThinQ entities for your **LG LSGL6335X**
-- `timer_one` … `timer_four`: optional HA `timer.*` helpers (`restore: true` recommended)
+- `range_status`, `range_mode`, `range_target`: LG ThinQ entities for the range
+- `timer_one` … `timer_four`: optional HA `timer.*` helpers (shown if something else starts them; the add-on keeps its own 4 timers)
 - `light`: optional kitchen `light.*` toggle
-- `conv_auto_conversion`: `true` shows **`Conv. enter +25°F`** in the bottom safety strip; `false` shows **`Conv. enter exact`**
+- `conv_auto_conversion`: `true` shows **enter +25°** on real convection steps; `false` shows **enter exact**
 
-> **LG LSGL6335X ThinQ Reality Check:** LG's official Home Assistant integration exposes the oven's **set temperature, mode, and state** — not live internal cavity temperature or the range's own countdown timer. The dashboard labels the readout as **Set temp** and uses Home Assistant / server-side timers for countdowns. Also verify LG **Air Fry** on the range panel (+50°F manual note) before roasting Brussels sprouts.
+Example automation (phone or a speaker that is not the kitchen Hub):
+```yaml
+alias: Kitchen timer finished
+trigger:
+  - platform: event
+    event_type: williams_kitchen_timer_finished
+action:
+  - service: notify.mobile_app_phone
+    data:
+      title: "Check {{ trigger.event.data.label }}"
+      message: "Kitchen timer finished"
+```
 
----
+> **LG ThinQ note:** the official integration exposes set temperature, mode, and state — not live cavity temperature. The dashboard labels the readout as **Set temp**. If the entity is unavailable, the Hub says **Oven unavailable**.
 
-## Verified Household Safety Accuracy
-- **Recipe 01 (Standing Rib Roast, 12 lb default):** Rain-day indoor LG oven reverse sear for both butcher-split pieces (3-bone ~9 lb and 1-bone ~3 lb). Pull each piece at **138–140°F** coldest center from the **250°F** oven, rest 45–60 min, blast at **500°F**, then verify **BOTH** pieces **≥145°F** coldest center + ≥3 min rest.
-- **Recipe 16 (Scrambled Eggs):** Preserves **160°F** firm curds, no liquid egg (USDA standard for plain scrambled eggs). Egg bakes, poultry, and reheats stay **≥165°F**.
-- **Shellfish-Free:** Highlighted in the persistent 42 px bottom safety strip across every screen.
-- **100% US Units:** `book.py` rejects accidental metric units (`g`, `kg`, `ml`, `°C`) during compilation.
-
----
+## Food safety
+- **Recipe 01 (Standing Rib Roast, 12 lb default):** indoor LG oven reverse sear for both butcher-split pieces. Pull each piece at **138–140°F**, rest, blast, then verify **BOTH** pieces **≥145°F** + ≥3 min rest.
+- **Recipe 16:** **160°F** firm curds for plain scrambled eggs. Egg bakes, poultry, and reheats stay **≥165°F**.
+- Shared collection is shellfish-free and alcohol-free. Use pasteurized dairy.
+- **100% US units.**
 
 ## Updating Recipes
-Run `sync_recipes.py` to atomically validate and copy updated `01-*.md`..`21-*.md` recipes into `/config/williams_kitchen/recipes/`, or recompile `book.json` directly:
 ```bash
 python3 book.py /path/to/recipes book.json
 ```
 
 ## Local Tests
 ```bash
-python3 -B -m unittest -v test_kitchen.py
+python3 -B -m unittest -v test_kitchen.py test_timers.py
 ```
