@@ -1,0 +1,20 @@
+{
+  "allowed_clients": "",
+  "ha_url": "",
+  "ha_token": "",
+  "weather": "weather.forecast_home",
+  "family_calendar": "calendar.family",
+  "meals_calendar": "",
+  "show_event_titles": false,
+  "range_status": "",
+  "range_mode": "",
+  "range_target": "",
+  "timer_one": "",
+  "timer_two": "",
+  "timer_three": "",
+  "timer_four": "",
+  "light": "",
+  "conv_auto_conversion": true,
+  "controls": true,
+  "preview_fallback": true
+}

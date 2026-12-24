@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0B0D10">
+  <title>Williams Kitchen — Step 0 Touch Test</title>
+  <style>
+    @font-face { font-family: 'KFont'; src: url(@regular) format('woff'); font-weight: 400; font-display: block; }
+    @font-face { font-family: 'KFont'; src: url(@bold) format('woff'); font-weight: 700; font-display: block; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #050608; color: #F4F2EA;
+      font-family: 'KFont', Arial, sans-serif;
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    #stage {
+      position: absolute; width: 1024px; height: 600px; transform-origin: 0 0;
+      background: #0B0D10; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hdr { display: flex; align-items: center; justify-content: space-between; }
+    .hdr h1 { margin: 0; font-size: 30px; letter-spacing: -0.7px; }
+    .badge {
+      padding: 6px 12px; border-radius: 9px; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.7px; text-transform: uppercase;
+      background: #151920; border: 1px solid #353D4B; color: #C7CFD9;
+    }
+    .badge.ok { border-color: #1F5B46; color: #34D399; background: #0E231C; }
+    .badge.warn { border-color: #7A5414; color: #F59E0B; background: #2A2010; }
+    .main { flex: 1; display: flex; gap: 18px; min-height: 0; }
+    .tap-zone {
+      flex: 1.2; border: 2px solid #F59E0B; border-radius: 22px;
+      background: #1A150E; color: #F4F2EA;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; cursor: pointer; touch-action: manipulation; padding: 18px;
+      text-align: center;
+    }
+    .tap-zone:active { background: #2E2210; transform: scale(0.985); }
+    .tap-count {
+      font-size: 118px; line-height: 110px; font-weight: 700;
+      color: #F59E0B; font-variant-numeric: tabular-nums;
+    }
+    .tap-label { font-size: 28px; font-weight: 700; letter-spacing: 0.5px; }
+    .tap-sub { font-size: 18px; color: #C7CFD9; }
+    .diag {
+      flex: 1; display: flex; flex-direction: column; gap: 10px;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .stat {
+      background: #151920; border: 1px solid #262C36; border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9CA6B5; text-transform: uppercase; }
+    .stat .v { font-size: 26px; font-weight: 700; color: #F4F2EA; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat .v.ok { color: #34D399; }
+    .stat .v.amber { color: #F59E0B; }
+    .ua {
+      background: #151920; border: 1px solid #262C36; border-radius: 14px;
+      padding: 10px 14px; font-size: 14px; line-height: 19px; color: #C7CFD9;
+      flex: 1; overflow: hidden; word-break: break-word;
+    }
+    .ua b { color: #7CC4FA; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .go-btn {
+      height: 82px; border-radius: 16px; background: #F59E0B; color: #1A1204;
+      font-size: 28px; font-weight: 700; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      touch-action: manipulation;
+    }
+    .go-btn:active { background: #D97706; }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px; font-weight: 700; color: #9CA6B5;
+      border-top: 1px solid #262C36; padding-top: 10px;
+    }
+    .reset-btn {
+      height: 44px; padding: 0 16px; border-radius: 10px;
+      background: #151920; border: 1px solid #353D4B; color: #F4F2EA;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="hdr">
+      <h1>Step 0 · Nest Hub Touch &amp; Diagnostic Test</h1>
+      <span class="badge ok" id="sse-badge">SSE: Connecting…</span>
+    </div>
+    <div class="main">
+      <button type="button" class="tap-zone" id="tap-btn">
+        <div class="tap-count" id="tap-count">0</div>
+        <div class="tap-label">TAP HERE TO TEST TOUCH</div>
+        <div class="tap-sub" id="tap-info">Waiting for first tap on your Nest Hub…</div>
+      </button>
+      <div class="diag">
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="k">Viewport</div>
+            <div class="v" id="vp">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Live FPS</div>
+            <div class="v amber" id="fps">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Last Latency</div>
+            <div class="v" id="lat">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Page Loads</div>
+            <div class="v" id="loads">1</div>
+          </div>
+        </div>
+        <div class="ua">
+          <b>Browser / Cast User-Agent</b>
+          <span id="ua-text">—</span>
+        </div>
+        <a class="go-btn" href="/">Open Kitchen Hub →</a>
+      </div>
+    </div>
+    <div class="bar">
+      <span>Gate: taps count every time · viewport 1024×600 · smooth FPS</span>
+      <button type="button" class="reset-btn" id="reset-btn">Reset Counter</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var stage = document.getElementById('stage');
+      function fit(){
+        var w = window.innerWidth, h = window.innerHeight;
+        var k = Math.min(w/1024, h/600);
+        stage.style.left = ((w - 1024*k)/2) + 'px';
+        stage.style.top = ((h - 600*k)/2) + 'px';
+        stage.style.transform = 'scale(' + k + ')';
+        var vp = document.getElementById('vp');
+        vp.textContent = w + '×' + h;
+        vp.className = 'v ' + (w === 1024 && h === 600 ? 'ok' : 'amber');
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      document.getElementById('ua-text').textContent = navigator.userAgent;
+
+      try {
+        var n = parseInt(localStorage.getItem('wk_loads') || '0', 10) + 1;
+        localStorage.setItem('wk_loads', String(n));
+        document.getElementById('loads').textContent = String(n);
+      } catch(e){}
+
+      var count = 0, lastDown = 0, lastEvent = '—', lastFps = 0;
+      var btn = document.getElementById('tap-btn');
+      var countEl = document.getElementById('tap-count');
+      var infoEl = document.getElementById('tap-info');
+      var latEl = document.getElementById('lat');
+
+      function ping(evtName, lat){
+        try {
+          var x = new XMLHttpRequest();
+          x.open('POST', '/api/ping', true);
+          x.setRequestHeader('Content-Type', 'application/json');
+          x.send(JSON.stringify({
+            page: 'touch-test',
+            w: window.innerWidth,
+            h: window.innerHeight,
+            fps: lastFps,
+            taps: count,
+            lastEvent: evtName,
+            latencyMs: lat,
+            ua: navigator.userAgent
+          }));
+        } catch(e){}
+      }
+
+      btn.addEventListener('pointerdown', function(){ lastDown = performance.now(); lastEvent = 'pointerdown'; });
+      btn.addEventListener('touchstart', function(){ if(!lastDown) lastDown = performance.now(); lastEvent = 'touchstart'; }, {passive: true});
+      btn.addEventListener('click', function(){
+        count++;
+        var now = performance.now();
+        var lat = lastDown ? Math.max(0, Math.round(now - lastDown)) : 0;
+        lastDown = 0;
+        countEl.textContent = String(count);
+        latEl.textContent = lat + ' ms';
+        infoEl.textContent = 'PASS · Event: ' + (lastEvent === '—' ? 'click' : lastEvent) + ' · Tap #' + count;
+        ping(lastEvent, lat);
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function(){
+        count = 0; countEl.textContent = '0'; latEl.textContent = '—';
+        infoEl.textContent = 'Counter reset. Tap the amber box to test again.';
+      });
+
+      // Live FPS meter
+      var frames = 0, fpsStart = performance.now(), fpsEl = document.getElementById('fps');
+      function tick(t){
+        frames++;
+        if (t - fpsStart >= 1000) {
+          lastFps = Math.round(frames * 1000 / (t - fpsStart));
+          fpsEl.textContent = lastFps + ' fps';
+          fpsEl.className = 'v ' + (lastFps >= 40 ? 'ok' : 'amber');
+          frames = 0; fpsStart = t;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // SSE health check
+      var sseEl = document.getElementById('sse-badge');
+      if (window.EventSource) {
+        try {
+          var es = new EventSource('/events');
+          es.addEventListener('open', function(){
+            sseEl.textContent = 'SSE: Connected';
+            sseEl.className = 'badge ok';
+          });
+          es.addEventListener('state', function(){
+            sseEl.textContent = 'SSE: Live';
+            sseEl.className = 'badge ok';
+          });
+          es.addEventListener('error', function(){
+            sseEl.textContent = 'SSE: Reconnecting…';
+            sseEl.className = 'badge warn';
+          });
+        } catch(e){
+          sseEl.textContent = 'SSE: Unavailable';
+          sseEl.className = 'badge warn';
+        }
+      } else {
+        sseEl.textContent = 'SSE: Polling Fallback';
+        sseEl.className = 'badge warn';
+      }
+    })();
+  </script>
+</body>
+</html>
