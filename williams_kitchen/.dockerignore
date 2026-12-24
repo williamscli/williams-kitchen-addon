@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!src/
+!src/*
+!server.py
+!book.py
+!build.py
+!plan.json
+!book.json
+!routes.json

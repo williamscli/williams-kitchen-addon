@@ -1,0 +1,20 @@
+# KeepCast configuration for the 1st-gen Google Nest Hub (1024x600 landscape)
+# Merge mode/url/reload_minutes under your existing discovered screen key.
+# Preserve your existing cast_id, host, and other screen fields.
+
+# --- STEP 0: RUN THE TOUCH & DIAGNOSTIC TEST FIRST ---
+# Temporarily point KeepCast to /touch-test to verify taps, viewport (1024x600),
+# browser version, SSE connection, and FPS on your physical Nest Hub:
+#
+# screens:
+#   kitchen:
+#     mode: url
+#     url: "http://<HA-IP>:8099/touch-test"
+#     reload_minutes: 360
+
+# --- STEP 1: SWITCH TO THE FULL KITCHEN HUB ---
+screens:
+  kitchen:
+    mode: url
+    url: "http://<HA-IP>:8099/"
+    reload_minutes: 360

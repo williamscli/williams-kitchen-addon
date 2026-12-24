@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0B0D10">
+  <title>Williams Kitchen</title>
+  <style>/*CSS*/</style>
+</head>
+<body>
+  <div id="stage">
+    <main id="view"></main>
+    <footer id="safety-strip">
+      <span>Beef ≥145°F + 3m rest</span>
+      <span class="sep"></span>
+      <span>Poultry/Egg Bakes/Reheats ≥165°F</span>
+      <span class="sep"></span>
+      <span class="conv-badge" id="conv-hint">Conv. enter +25°F</span>
+      <span class="sep"></span>
+      <span class="sf-badge">● Shellfish-Free</span>
+    </footer>
+    <div id="alarm" role="alertdialog" aria-live="assertive">
+      <h1>TIMER DONE</h1>
+      <p id="alarm-label">Kitchen timer finished</p>
+      <button type="button" id="alarm-dismiss">Dismiss Timer</button>
+    </div>
+    <div id="toast" role="status"></div>
+  </div>
+  <script type="application/json" id="boot">/*DATA*/</script>
+  <script>/*LOGIC*/</script>
+  <!-- Font License: /*LICENSE*/ -->
+</body>
+</html>
