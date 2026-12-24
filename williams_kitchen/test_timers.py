@@ -289,6 +289,7 @@ class TestSafetyPrivacyAndUi(unittest.TestCase):
     def test_privacy_and_food_safety(self):
         skip = {".webp", ".woff2"}
         blob = []
+        scanned = []
         for p in BASE.parent.rglob("*"):
             if not p.is_file() or p.suffix.lower() in skip or p.name == "Dockerfile":
                 if p.is_file() and p.suffix.lower() not in skip:
@@ -298,18 +299,25 @@ class TestSafetyPrivacyAndUi(unittest.TestCase):
             if p.name.startswith("test_"):
                 continue
             if p.suffix.lower() in {".py", ".js", ".html", ".css", ".json", ".yaml", ".md", ".txt"} or p.name in {"Dockerfile", "repository.yaml"}:
+                scanned.append(p)
                 blob.append(p.read_text(encoding="utf-8", errors="ignore"))
+        self.assertTrue(
+            any(path.as_posix().endswith("williams_kitchen/tools/parse_guide.py") for path in scanned),
+            "zero-PII scan must include tools/parse_guide.py",
+        )
         text = "\n".join(blob)
         import base64
         banned = [base64.b64decode(x).decode("utf-8") for x in (
             "VGV3a3NidXJ5", "QXJpZWxsZQ==", "Q2xpbnRvbiBXaWxsaWFtcw==", "Q2xpbnRvbiAm",
             "Ym91cmJvbg==", "Qm91cmJvbg==", "UHJlZ25hbmN5", "ZHVlIGRhdGU=", "cGVyIHR3aW4=", "ZWFjaCB0d2lu",
+            "MTc3IE1hcnNoYWxs",
         )]
         for word in banned:
             self.assertNotIn(word, text, "banned token")
         recipes = (BASE / "recipes_v2.json").read_text(encoding="utf-8")
         book = (BASE / "book.json").read_text(encoding="utf-8")
-        for src in (recipes, book):
+        details = (BASE / "recipe_details.json").read_text(encoding="utf-8")
+        for src in (recipes, book, details):
             self.assertNotIn("128°F", src)
             self.assertNotRegex(src, r"(?i)(?<!alcohol-free )(?<!zero-alcohol )\b(wine|beer|vodka|whiskey|cocktail smash)\b")
             self.assertNotIn("shellfish stock", src.lower())

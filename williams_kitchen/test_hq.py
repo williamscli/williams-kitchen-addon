@@ -376,6 +376,7 @@ class TestPrivacyAndUi(unittest.TestCase):
         banned = [base64.b64decode(x).decode("utf-8") for x in (
             "VGV3a3NidXJ5", "QXJpZWxsZQ==", "Q2xpbnRvbiBXaWxsaWFtcw==", "Q2xpbnRvbiAm",
             "Ym91cmJvbg==", "Qm91cmJvbg==", "UHJlZ25hbmN5", "ZHVlIGRhdGU=", "cGVyIHR3aW4=", "ZWFjaCB0d2lu",
+            "MTc3IE1hcnNoYWxs",
         )]
         phone = re.compile(r"\b(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b")
         skip = {".webp", ".woff2"}
@@ -419,7 +420,56 @@ class TestPrivacyAndUi(unittest.TestCase):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.2.1"', cfg)
+        self.assertIn('version: "2.3.0"', cfg)
+
+    def test_yaml_safe_load_all_yaml_files(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML is required for yaml.safe_load checks")
+        root = BASE.parent
+        files = list(root.rglob("*.yaml")) + list(root.rglob("*.yml"))
+        self.assertTrue(files, "no YAML files found")
+        for path in files:
+            with path.open(encoding="utf-8") as fh:
+                loaded = yaml.safe_load(fh)
+            self.assertIsNotNone(loaded, path.name)
+
+    def test_full_guide_sections_for_all_recipes(self):
+        details = json.loads((BASE / "recipe_details.json").read_text(encoding="utf-8"))
+        recipes = json.loads((BASE / "recipes_v2.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(details), [r["id"] for r in recipes])
+        self.assertEqual(len(details), 21)
+        for rec in recipes:
+            guide = details[rec["id"]]
+            self.assertTrue(guide.get("sections"), rec["id"])
+            self.assertEqual(len(guide.get("parts") or []), len(rec["parts"]), rec["id"])
+            titles = " ".join(s["title"] for s in guide["sections"]).lower()
+            self.assertTrue(guide.get("glance") or "glance" in titles or guide.get("headline"), rec["id"])
+        r01 = details["01"]
+        blob = json.dumps(r01, ensure_ascii=False)
+        for needle in (
+            "Master timeline",
+            "LG LSGL6335X oven settings",
+            "Dry-brine salt calculator",
+            "Kitchen safety standards",
+            "Contingency plan",
+            "mise en place",
+            "Leftover reservations",
+            "Plating",
+            "Equipment allocation",
+            "275°F",
+            "Diamond Crystal",
+            "138–140°F",
+            "≥145°F",
+        ):
+            self.assertIn(needle, blob, needle)
+        js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
+        self.assertIn("Full Guide", js)
+        self.assertIn("Mise en place", js)
+        self.assertIn("Oven & Prep", js)
+        self.assertIn("Contingency & Plating", js)
+        self.assertIn("guideScroll", js)
 
     def test_dockerfile_copy_sources_exist_and_are_not_dockerignored(self):
         """Every Dockerfile COPY source must be on disk and allowed by .dockerignore."""

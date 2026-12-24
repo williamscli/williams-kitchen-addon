@@ -1,9 +1,10 @@
-# Williams Kitchen v2.2.0: recipe library, favorites, and read-only Kitchen HQ widgets
+# Williams Kitchen v2.3.0: Full Guide recipe details on the Nest Hub reader
 
-v2.2.0 keeps the luxury 1024×600 Nest Hub UI, trusted timers, and the v2.0.1 indoor LG oven Recipe 01, and adds a recipe library, persistent favorites, and honest read-only Home Assistant widgets.
+v2.3.0 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores Family Chef's full recipe details for all 21 recipes.
 
 - Browse all 21 recipes from Home, with All / Favorites / Dinner / Breakfast / Sides / Sweets/Drinks chips and a ♥ favorite toggle. Favorites persist in `/data/favorites.json` across KeepCast recasts.
 - Home shows Menu: calendar events only, weather with high/low, a read-only shopping list, and LocalThings washer/dryer status. Each source has its own freshness. Unavailable sources never fake Off, Done, or a holiday title.
+- Recipe reader tabs: **Steps**, **Ingredients**, and **Full Guide**. Steps and Ingredients show the active part's mise en place, overview, and oven note. Full Guide includes at-a-glance, safety, oven settings, salt calculator, timelines, contingency, leftovers, plating, equipment, and nutrition, with jump pills for Timeline, Safety, Oven & Prep, and Contingency & Plating.
 - Recipe reader: checkable ingredients with Reset, ½× / 1× / 1½× / 2× US-unit scaling, and one primary timer per step.
 - Calendar, weather, shopping, and laundry are read-only. The add-on never operates the oven, washer, or dryer and never writes calendar events.
 

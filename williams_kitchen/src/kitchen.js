@@ -102,13 +102,14 @@ function convHint(step, convAuto) {
 function mount(el, model, opt) {
   opt = opt || {};
   const M = Object.assign({ meals: [], recipes: [], timers: [], photos: 'img/', convAuto: true }, model);
-  const V = { view: 'home', recipe: null, part: {}, pos: {}, sheet: null, filter: 'All', scale: 1 };
+  const V = { view: 'home', recipe: null, part: {}, pos: {}, sheet: null, filter: 'All', scale: 1, tab: 'steps', miseOpen: true, guideScroll: 0, ingScroll: 0, jump: null };
   const clock = { server: typeof M.serverNow === 'number' ? M.serverNow : null, perf: performance.now() };
   const now = () => clock.server != null ? clock.server + (performance.now() - clock.perf) : performance.now();
   const route = id => (M.routes && M.routes[id]) || { recipe: id, part: 0 };
   const rec = id => { const rid = route(id).recipe; return (M.recipes || []).filter(r => r.id === rid)[0]; };
   const tell = (name, d, cb) => opt.onAction && opt.onAction(name, d || {}, cb);
   let uid = 1, alarm = null, lastMin = '', alarmAt = 0, notice = '', sheetScroll = 0, finger = false, deferred = null;
+  const JUMPS = [['timeline', 'Timeline'], ['safety', 'Safety'], ['oven', 'Oven & Prep'], ['contingency', 'Contingency & Plating']];
   let seenLive = false, chimeOn = false, audioCtx = null, chimed = {};
   try { chimeOn = localStorage.getItem('kitchen-chime') === '1'; } catch (e) {}
   el.classList.add('kitchen');
@@ -255,20 +256,77 @@ function mount(el, model, opt) {
     return 0;
   }
   const cur = () => { const r = rec(V.recipe), pi = V.part[r.id] || 0, p = r.parts[pi], k = r.id + '.' + pi; if (V.pos[k] == null) V.pos[k] = firstStep(p); return { r, pi, p, k, i: V.pos[k], s: p.steps[V.pos[k]] }; };
+  const guideOf = r => (r && r.guide) || {};
+  function tabs(active, wide) {
+    return '<div class="at tabs' + (wide ? ' wide' : '') + '">' + [['steps', 'Steps'], ['ingredients', 'Ingredients'], ['guide', 'Full Guide']].map(t => '<button class="tab' + (t[0] === active ? ' on' : '') + '" data-a="tab:' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+  }
+  function miseCard(p) {
+    if (!p) return '';
+    const has = p.mise || p.overview || p.ovenNote;
+    if (!has) return '';
+    const open = V.miseOpen !== false;
+    return '<div class="at mise' + (open ? ' open' : '') + (V.tab && V.tab !== 'steps' ? ' wide' : '') + '"><button class="misebtn" data-a="mise"><span>' + (p.mise ? 'Mise en place' : 'Part notes') + '</span><span class="g">' + (open ? 'Hide' : 'Show') + '</span></button>'
+      + (open ? '<div class="misebody">'
+        + (p.mise ? '<p>' + rich(p.mise) + '</p>' : (p.overview ? '<p class="ov">' + rich(p.overview) + '</p>' : ''))
+        + (p.ovenNote ? '<p class="ovenote">' + rich(p.ovenNote) + '</p>' : '')
+        + '</div>' : '') + '</div>';
+  }
+  function blockHtml(b) {
+    if (!b) return '';
+    if (b.type === 'p') return '<p class="gp">' + rich(b.text) + '</p>';
+    if (b.type === 'list') return '<div class="gcard">' + (b.items || []).map(x => '<p>' + rich(x) + '</p>').join('') + '</div>';
+    if (b.type === 'steps') return '<ol class="gsteps">' + (b.items || []).map(x => '<li>' + rich(x) + '</li>').join('') + '</ol>';
+    if (b.type === 'table') {
+      const heads = b.headers || [];
+      const hideHead = heads.length === 2 && /^at a glance$/i.test(heads[0] || '') && !(heads[1] || '').trim();
+      return '<div class="gtable">' + (hideHead ? '' : '<div class="grow head">' + heads.map(h => '<span>' + esc(h) + '</span>').join('') + '</div>')
+        + (b.rows || []).map(row => '<div class="grow">' + row.map((c, i) => '<span' + (i === 0 ? ' class="k"' : '') + '>' + rich(c) + '</span>').join('') + '</div>').join('')
+        + '</div>';
+    }
+    return '';
+  }
+  function ingredientsView() {
+    const c = cur(); let g = null;
+    const checked = ((M.checks || {})[c.r.id + '.' + c.pi] || []);
+    return '<div class="at side plain"></div>' + banners()
+      + '<div class="at bar-top wide">' + key(I.back, '', 'tab:steps', 's') + '<button class="ttl" ' + (c.r.parts.length > 1 ? 'data-a="sheet:parts"' : 'disabled') + '><span class="d">' + esc(c.r.short || c.r.title) + '</span><span class="p">Ingredients</span></button>' + heartBtn(c.r.id, (M.favorites || []).indexOf(c.r.id) >= 0) + '</div>'
+      + tabs('ingredients', true)
+      + miseCard(c.p)
+      + '<div class="at inglist"><div class="scaler">' + SCALES.map(s => '<button class="chip' + (+s[0] === +V.scale ? ' on' : '') + '" data-a="scale:' + s[0] + '">' + s[1] + '</button>').join('')
+      + '<button class="chip" data-a="resetchecks">Reset</button></div>'
+      + c.p.ingredients.map((x, i) => { const h = x.group !== g && x.group && !/^ingredients/i.test(x.group) ? '<p class="grp">' + esc(x.group) + '</p>' : ''; g = x.group; const on = checked.indexOf(i) >= 0; return h + '<button class="row check' + (on ? ' on' : '') + '" data-a="check:' + i + '"><span class="k">' + esc(scaleQty(x.qty, +V.scale || 1)) + '</span><span>' + esc(x.name) + '</span></button>'; }).join('')
+      + '</div>' + SAFETY();
+  }
+  function guideView() {
+    const r = rec(V.recipe), g = guideOf(r);
+    const sections = g.sections || [];
+    const body = sections.map(sec => '<section class="gsec" id="g-' + esc(sec.id) + '" data-jump="' + esc(sec.jump || 'overview') + '"><h2>' + esc(sec.title) + '</h2>' + (sec.blocks || []).map(blockHtml).join('') + '</section>').join('');
+    return banners()
+      + '<div class="at bar-top wide">' + key(I.back, '', 'tab:steps', 's') + '<span class="libttl">' + esc(r.short || r.title) + '</span></div>'
+      + tabs('guide', true)
+      + '<div class="at jumps">' + JUMPS.map(j => '<button class="chip" data-a="jump:' + j[0] + '">' + j[1] + '</button>').join('') + '<button class="chip" data-a="sheet:temps">Temps</button></div>'
+      + '<div class="at guide"><div class="list">' + (g.headline ? '<p class="gp lead">' + rich(g.headline) + '</p>' : '') + (body || '<p class="gp">No guide details listed.</p>') + '</div></div>'
+      + SAFETY();
+  }
 
   function reader() {
+    const tab = V.tab || 'steps';
+    if (tab === 'ingredients') return ingredientsView();
+    if (tab === 'guide') return guideView();
     const { r, pi, p, i, s } = cur(), g = place(p, i), last = i === p.steps.length - 1, more = pi < r.parts.length - 1, T = M.timers || [];
     const hint = convHint(s, M.convAuto), st = (s.timers || [])[0];
     const mins = st && st.min / 60, big = st && (mins >= 60 ? +(mins / 60).toFixed(1) : +mins.toFixed(1)), unit = mins >= 60 ? 'hr' : 'min';
     const stage = s.note ? 'Good to know' : (g.stage || 'Method').replace(/\s*\([^)]*\)$/, '');
     const favOn = (M.favorites || []).indexOf(r.id) >= 0;
+    const miseOpen = V.miseOpen !== false && (p.mise || p.overview || p.ovenNote);
     return '<div class="at side ' + (r.photo ? '' : 'plain') + '" style="' + photo(r.photo, 'side') + '"></div>'
       + banners()
       + '<div class="at bar-top">' + key(I.back, '', 'home', 's') + '<button class="ttl" ' + (r.parts.length > 1 ? 'data-a="sheet:parts"' : 'disabled') + '><span class="d" data-shrink="32,24">' + esc(r.short || r.title) + '</span>' + (r.parts.length > 1 ? '<span class="p">' + esc(p.short || p.name) + ', part ' + (pi + 1) + ' of ' + r.parts.length + '</span>' : '') + '</button>'
-      + heartBtn(r.id, favOn)
-      + '<button class="txt" data-a="sheet:ingredients"><span>Ingredients</span></button><button class="txt" data-a="sheet:temps"><span>Temps</span></button></div>'
-      + '<div class="at stage"><span>' + esc(stage) + '</span>' + (s.note ? '' : '<b class="n">' + g.at + ' of ' + g.n + (s.cont ? ', continued' : '') + '</b>') + '</div>'
-      + '<div class="at step ' + (s.note ? 'aside' : '') + (T.length > 2 ? ' short' : '') + '"><p data-fit>' + (s.lead ? '<b class="lead">' + esc(s.lead) + '.</b> ' : '') + rich(s.text) + '</p>' + hint + '</div>'
+      + heartBtn(r.id, favOn) + '</div>'
+      + tabs('steps')
+      + miseCard(p)
+      + '<div class="at stage' + (miseOpen ? ' low' : '') + '"><span>' + esc(stage) + '</span>' + (s.note ? '' : '<b class="n">' + g.at + ' of ' + g.n + (s.cont ? ', continued' : '') + '</b>') + '</div>'
+      + '<div class="at step ' + (s.note ? 'aside' : '') + (T.length > 2 ? ' short' : '') + (miseOpen ? ' miseon' : '') + '"><p data-fit>' + (s.lead ? '<b class="lead">' + esc(s.lead) + '.</b> ' : '') + rich(s.text) + '</p>' + hint + '</div>'
       + '<div class="at tray' + (T.length > 2 ? ' many' : '') + '">' + T.map(timer).join('') + (st ? key('' + big, unit, 'start', 'hot') + (T.length ? '' : '<span class="lbl">Start ' + big + ' ' + unit + '</span>') : T.length > 1 ? '' : [5, 10, 20].map(m => key('' + m, 'min', 'quick:' + m, 's')).join('')) + '</div>'
       + dial(last ? (more ? 'Next<br>part' : 'Done') : 'Next', last ? (more ? 'part:' + (pi + 1) : 'home') : 'next', g.n, g.at - 1, 'at')
       + '<button class="at key prev" data-a="prev" ' + (i ? '' : 'disabled') + ' aria-label="Previous step">' + I.back + '</button>' + SAFETY();
@@ -321,6 +379,10 @@ function mount(el, model, opt) {
     if (finger) { deferred = true; return; }
     const list = el.querySelector('.sheet .list');
     if (list) sheetScroll = list.scrollTop;
+    const glist = el.querySelector('.guide .list');
+    if (glist) V.guideScroll = glist.scrollTop;
+    const ilist = el.querySelector('.inglist');
+    if (ilist) V.ingScroll = ilist.scrollTop;
     markFinished();
     const liveAlarm = (M.timers || []).filter(t => (t.finished_at || t.end <= now()) && !t._quiet)[0] || null;
     if (liveAlarm && (!alarm || alarm.id !== liveAlarm.id)) alarmAt = performance.now();
@@ -340,6 +402,19 @@ function mount(el, model, opt) {
       if (V.sheet === 'recipes' && !sheetScroll) { const g = el.querySelector('[data-today]'); if (g) L.scrollTop = g.offsetTop; }
       else L.scrollTop = sheetScroll;
     }
+    const GL = el.querySelector('.guide .list');
+    if (GL) {
+      if (V.jump) {
+        const prefer = { oven: /oven settings|salt calculator|oven configuration/i, safety: /safety/i, timeline: /timeline|calendar|countdown/i, contingency: /contingency|plating/i };
+        const nodes = Array.from(el.querySelectorAll('.gsec[data-jump="' + V.jump + '"]'));
+        const rule = prefer[V.jump];
+        const node = (rule && nodes.filter(n => rule.test((n.querySelector('h2') || {}).textContent || ''))[0]) || nodes[0];
+        if (node) GL.scrollTop = Math.max(0, node.offsetTop - 8);
+        V.jump = null;
+      } else GL.scrollTop = V.guideScroll || 0;
+    }
+    const IL = el.querySelector('.inglist');
+    if (IL) IL.scrollTop = V.ingScroll || 0;
     tick();
     seenLive = true;
   }
@@ -389,7 +464,7 @@ function mount(el, model, opt) {
   }
   const move = d => { const c = cur(); V.pos[c.k] = Math.max(0, Math.min(c.p.steps.length - 1, c.i + d)); tell('recipe.step', { recipe: c.r.id, part: c.pi, step: V.pos[c.k] }); };
   const act = {
-    open(id) { const rt = route(id), r = rec(id); if (!r) return; V.recipe = r.id; if (rt.part) V.part[r.id] = rt.part; V.view = 'recipe'; V.sheet = null; tell('recipe.open', { recipe: id }); },
+    open(id) { const rt = route(id), r = rec(id); if (!r) return; V.recipe = r.id; if (rt.part) V.part[r.id] = rt.part; V.view = 'recipe'; V.sheet = null; V.tab = 'steps'; V.guideScroll = 0; V.ingScroll = 0; tell('recipe.open', { recipe: id }); },
     home() { V.view = 'home'; V.sheet = null; tell('home'); },
     library() { V.view = 'library'; V.sheet = null; },
     filter(name) { V.filter = name; V.view = 'library'; },
@@ -398,7 +473,7 @@ function mount(el, model, opt) {
       M.favorites = ids.indexOf(id) >= 0 ? ids.filter(x => x !== id) : ids.concat([id]);
       tell('favorite.toggle', { recipe: id });
     },
-    scale(n) { V.scale = +n || 1; V.sheet = 'ingredients'; },
+    scale(n) { V.scale = +n || 1; V.tab = 'ingredients'; V.sheet = null; },
     check(i) {
       const c = cur(); const key = c.r.id + '.' + c.pi;
       M.checks = M.checks || {};
@@ -414,7 +489,10 @@ function mount(el, model, opt) {
       tell('checks.reset', { recipe: c.r.id, part: c.pi });
     },
     close() { V.sheet = null; notice = ''; },
-    sheet(k) { V.sheet = k; sheetScroll = 0; },
+    sheet(k) { if (k === 'ingredients') { V.tab = 'ingredients'; V.sheet = null; V.ingScroll = 0; return; } V.sheet = k; sheetScroll = 0; },
+    tab(name) { V.tab = name || 'steps'; V.sheet = null; if (name === 'guide') V.guideScroll = V.guideScroll || 0; },
+    mise() { V.miseOpen = V.miseOpen === false; },
+    jump(name) { V.tab = 'guide'; V.jump = name; V.sheet = null; },
     part(i) { V.part[V.recipe] = +i; V.sheet = null; const k = V.recipe + '.' + (+i); tell('recipe.step', { recipe: V.recipe, part: +i, step: V.pos[k] == null ? firstStep(rec(V.recipe).parts[+i]) : V.pos[k] }); },
     next() { move(1); }, prev() { move(-1); },
     lights() { M.lights.on = !M.lights.on; tell('lights.set', { on: M.lights.on }); },

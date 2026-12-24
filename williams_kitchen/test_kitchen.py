@@ -241,7 +241,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.2.1"', cfg)
+        self.assertIn('version: "2.3.0"', cfg)
 
     def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")
@@ -315,7 +315,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_zero_metric_units_everywhere(self):
         metric = re.compile(r"\d+(?:\.\d+)?\s?(?:kg|g|mg|ml|cl|cm|mm|km|°C)")
-        files = [BASE / "recipes_v2.json", BASE / "book.json", BASE / "plan.json"] + sorted((BASE / "src").rglob("*.js")) + sorted((BASE / "src").rglob("*.html"))
+        files = [BASE / "recipes_v2.json", BASE / "recipe_details.json", BASE / "book.json", BASE / "plan.json"] + sorted((BASE / "src").rglob("*.js")) + sorted((BASE / "src").rglob("*.html"))
         for f in files:
             hit = metric.search(f.read_text(encoding="utf-8"))
             self.assertIsNone(hit, f"Metric unit {hit.group(0) if hit else ''} in {f.name}")
