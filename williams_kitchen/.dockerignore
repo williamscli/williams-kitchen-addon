@@ -5,6 +5,7 @@
 !server.py
 !book.py
 !build.py
+!hq.py
 !plan.json
 !book.json
 !routes.json
