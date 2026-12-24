@@ -26,6 +26,7 @@ _N7 = _d("cHJlZ25hbnQ=")
 _N8 = _d("ZHVlIGRhdGU=")
 _N9 = _d("dHdpbg==")
 _N10 = _d("dHdpbnM=")
+_N11 = _d("MTc3IE1hcnNoYWxs")
 
 SKIP_HEADING = re.compile(r"^(rating)$", re.I)
 FOOTER = re.compile(
@@ -131,7 +132,7 @@ def scrub(text: str) -> str:
         (r"\b[Pp]regnan(?:t|cy)\b", "household food-safety"),
         (n8, "service date"),
         (n3, "the kitchen"),
-        (r"177 Marshall(?: Street| St\.?)?", "the kitchen"),
+        (_N11 + r"(?: Street| St\.?)?", "the kitchen"),
         (r"each " + n9 + r" designs", "each child designs"),
         (r"Each " + n9 + r":", "Each child:"),
         (r"each " + n9 + r":", "each child:"),
@@ -518,7 +519,7 @@ def main(argv: list[str]) -> int:
     for rid, path in files:
         rec = parse_recipe(path.read_text(encoding="utf-8"), rid)
         blob = json.dumps(rec, ensure_ascii=False)
-        for banned in (_N1, _N2, _N3, "177 Marshall", _N4, _N5, _N7, _N6, _N8):
+        for banned in (_N1, _N2, _N3, _N11, _N4, _N5, _N7, _N6, _N8):
             if banned in blob:
                 raise SystemExit(f"{path.name} still contains {banned}")
         if re.search(r"\b" + _N9 + r"s?\b", blob, re.I):

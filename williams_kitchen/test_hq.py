@@ -376,6 +376,7 @@ class TestPrivacyAndUi(unittest.TestCase):
         banned = [base64.b64decode(x).decode("utf-8") for x in (
             "VGV3a3NidXJ5", "QXJpZWxsZQ==", "Q2xpbnRvbiBXaWxsaWFtcw==", "Q2xpbnRvbiAm",
             "Ym91cmJvbg==", "Qm91cmJvbg==", "UHJlZ25hbmN5", "ZHVlIGRhdGU=", "cGVyIHR3aW4=", "ZWFjaCB0d2lu",
+            "MTc3IE1hcnNoYWxs",
         )]
         phone = re.compile(r"\b(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b")
         skip = {".webp", ".woff2"}
