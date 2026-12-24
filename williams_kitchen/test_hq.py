@@ -1,4 +1,4 @@
-"""Kitchen HQ v2.3.1: favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.3.2: favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
@@ -108,7 +108,7 @@ class TestScalerAndFilters(unittest.TestCase):
         self.assertEqual(scale_quantity("2 lb", 0.5), "1 lb")
         self.assertEqual(scale_quantity("12 oz", 1.5), "18 oz")
         self.assertEqual(scale_quantity("1–1½ cups", 2), "2–3 cups")
-        self.assertEqual(scale_quantity("3-bone ~9 lb and 1-bone ~3 lb (12 lb total)", 2), "3-bone ~18 lb and 1-bone ~6 lb (24 lb total)")
+        self.assertEqual(scale_quantity("12 lb total: 2×5 lb + 1×2 lb (two 5 lb roasts + one 2 lb roast)", 2), "24 lb total: 2×10 lb + 1×4 lb (two 10 lb roasts + one 4 lb roast)")
         self.assertEqual(scale_quantity("10 cloves", 0.5), "5 cloves")
         self.assertIn("1%", scale_quantity("1% of roast weight (12 lb default: 6 tbsp Diamond Crystal or 4 tbsp Morton)", 2))
         scaled = scale_quantity("2 cups", 2)
@@ -425,9 +425,10 @@ class TestPrivacyAndUi(unittest.TestCase):
         multi = [s for r in recipes for p in r["parts"] for s in p["steps"] if len(s.get("timers") or []) > 1]
         self.assertEqual(multi, [])
         blob = json.dumps(recipes, ensure_ascii=False)
-        self.assertIn("250°F actual", blob)
-        self.assertIn("275°F", blob)
+        self.assertIn("275°F actual", blob)
+        self.assertIn("300°F", blob)
         self.assertIn("≥145°F", blob)
+        self.assertNotRegex(blob, "(?i)slow[ -]?" + "cooker|crock" + "[ -]?pots?")
         self.assertIn("≥3 min", blob.replace("at least 3 minutes", "≥3 min") or blob)
         self.assertIn("at least 3 minutes", blob)
 
@@ -435,7 +436,7 @@ class TestPrivacyAndUi(unittest.TestCase):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.3.1"', cfg)
+        self.assertIn('version: "2.3.2"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:
@@ -474,9 +475,11 @@ class TestPrivacyAndUi(unittest.TestCase):
             "Plating",
             "Equipment allocation",
             "275°F",
+            "300°F",
             "Diamond Crystal",
-            "138–140°F",
+            "2×5 lb + 1×2 lb",
             "≥145°F",
+            "stovetop",
         ):
             self.assertIn(needle, blob, needle)
         js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")

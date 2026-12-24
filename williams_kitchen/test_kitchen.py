@@ -44,16 +44,33 @@ class TestBookAndSafety(unittest.TestCase):
                 self.assertTrue(not m or m in ROUTES, f"Unknown meal key {m} on {day}")
 
     def test_verified_safety_accuracy(self):
-        # Recipe 01 indoor rain pivot: both pieces pull at 138–140°F and finish ≥145°F + ≥3 min rest
+        # Recipe 01 staggered indoor plan: 2×5 lb + 1×2 lb, 300°F ProBake = 275°F actual,
+        # no-thermometer cues, stovetop jus simmer to ≥145°F, 100% stovetop mash.
         r01_txt = json.dumps(SEED["01"], ensure_ascii=False)
-        self.assertIn("138–140°F", r01_txt)
+        self.assertIn("2×5 lb + 1×2 lb", r01_txt)
+        self.assertIn("275°F", r01_txt)
         self.assertIn("145°F", r01_txt)
-        self.assertIn("BOTH", r01_txt)
+        self.assertIn("jus", r01_txt.lower())
         self.assertNotIn("128°F", r01_txt)
         self.assertNotIn("118–120°F", r01_txt)
+        self.assertNotIn("138–140°F", r01_txt)
         self.assertNotIn("Masterbuilt", r01_txt)
         self.assertIn("12 lb roast default", SEED["01"]["meta"])
         self.assertIn("6 tbsp Diamond Crystal", SEED["01"]["meta"])
+        recipes = (BASE / "recipes_v2.json").read_text(encoding="utf-8")
+        details = (BASE / "recipe_details.json").read_text(encoding="utf-8")
+        for src in (r01_txt, recipes, details):
+            self.assertIn("2×5 lb + 1×2 lb", src)
+            self.assertIn("300°F", src)
+            self.assertIn("275°F actual", src)
+            self.assertIn("stovetop", src.lower())
+        repo = BASE.parent
+        slow = re.compile("(?i)slow[ -]?" + "cooker|crock" + "[ -]?pots?")
+        for p in repo.rglob("*"):
+            if not p.is_file() or p.suffix.lower() not in {".py", ".js", ".html", ".css", ".json", ".yaml", ".yml", ".md", ".txt"}:
+                continue
+            hit = slow.search(p.read_text(encoding="utf-8", errors="ignore"))
+            self.assertIsNone(hit, f"forbidden appliance mention in {p}: {hit.group(0) if hit else ''}")
 
         # Recipe 16 preserves 160°F firm curds (USDA plain scrambled eggs) while clarifying bakes ≥165°F
         r16_txt = json.dumps(SEED["16"], ensure_ascii=False)
@@ -241,7 +258,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.3.1"', cfg)
+        self.assertIn('version: "2.3.2"', cfg)
 
     def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")
@@ -255,7 +272,7 @@ class TestV2LuxuryModel(unittest.TestCase):
         # Rib roast: yesterday's dry-brine stage is dated, so the reader can skip it
         r01 = m["recipes"][0]
         self.assertEqual(r01["parts"][0]["steps"][0]["day"], "2026-12-23")
-        self.assertEqual(r01["parts"][0]["steps"][8]["stage"], "Temper and season (12:15–12:30 PM)")
+        self.assertEqual(r01["parts"][0]["steps"][8]["stage"], "Season with the garlic-pepper rub (~2:30–2:50 PM)")
 
     def test_sse_sends_v2_model(self):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)

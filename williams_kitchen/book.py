@@ -2,10 +2,12 @@
 Python 3.11+ required. Zero external dependencies.
 
 Verified household safety notes preserved faithfully:
-- Recipe 01 (Standing Rib Roast): indoor LG oven reverse sear for both pieces
-  (3-bone ~9 lb and 1-bone ~3 lb). Pull each piece at 138–140°F coldest center
-  from the 250°F oven, rest 45–60 min, blast at 500°F, then verify BOTH pieces
-  ≥145°F coldest center + ≥3 min rest.
+- Recipe 01 (Standing Rib Roast): indoor LG oven reverse sear for 2×5 lb + 1×2 lb.
+  ProBake Convection Roast set to 300°F runs at 275°F actual. Two 5 lb roasts
+  go in at 3:00 PM and the 2 lb roast at 3:50 PM; all three finish ~5:00–5:10 PM,
+  rest 35–45 min, then sear at 500°F standard Bake. No meat thermometer: use
+  timing and visual cues, then simmer sensitive diners' slices 1–2 min in hot
+  stovetop jus until ≥145°F, and rest ≥3 min.
 - Recipe 16 (Scrambled Eggs): preserves 160°F firm curds, no liquid egg
   (USDA standard for plain eggs), while egg bakes / poultry / reheats stay ≥165°F.
 - Rejects accidental metric units (g, kg, ml, °C) so the Hub stays 100% US-unit.
@@ -170,7 +172,7 @@ def parse(path: Path) -> dict:
         # Annotate LG ProBake convection instruction clearly (never overwrite source markdown)
         note = False
         if num == "01" and "≥145°F" in step and (
-            "both" in step.lower() or "coldest center" in step.lower() or "3-bone" in step.lower() or "1-bone" in step.lower()
+            "jus" in step.lower() or "sensitive diners" in step.lower() or "coldest center" in step.lower()
         ):
             note = True
         if num == "16" and "160°F" in step:
@@ -190,9 +192,10 @@ def parse(path: Path) -> dict:
     temps = parse_temps(source)
     if num == "01":
         temps = [
-            ["3-bone roast (~9 lb)", "Pull 138–140°F · Finish ≥145°F · Rest ≥3 min"],
-            ["1-bone roast (~3 lb)", "Pull 138–140°F · Finish ≥145°F · Rest ≥3 min"],
-            ["Pommes purée / jus holding", "≥140°F (purée target 145–155°F)"],
+            ["Two 5 lb roasts", "In 3:00 PM · Out ~5:00–5:10 PM · Finish ≥145°F"],
+            ["One 2 lb roast", "In 3:50 PM · Out ~5:00–5:10 PM · Finish ≥145°F"],
+            ["Sensitive diners / children", "Jus simmer 1–2 min until steaming, ≥145°F"],
+            ["Mashed potatoes / jus holding", "Served hot; jus steaming (165°F+)"],
             ["Maple-Dijon sprouts & carrots", "425°F actual · optional Air Fry 400°F"],
         ]
     elif num == "16":
@@ -204,7 +207,7 @@ def parse(path: Path) -> dict:
 
     meta = ""
     if num == "01":
-        meta = "12 lb roast default: 6 tbsp Diamond Crystal or 4 tbsp Morton kosher salt (split 3-bone + 1-bone)."
+        meta = "12 lb roast default: 6 tbsp Diamond Crystal or 4 tbsp Morton kosher salt (2×5 lb + 1×2 lb)."
 
     return {
         "title": clean(title_match[1]),
