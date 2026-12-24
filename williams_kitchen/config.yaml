@@ -1,7 +1,7 @@
 name: Williams Kitchen
-version: "2.1.0"
+version: "2.2.0"
 slug: williams_kitchen
-description: "v2.1 Kitchen HQ — 1024x600 Nest Hub dashboard with trusted timers, honest oven states, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
+description: "v2.2 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
 url: https://github.com/williamscli/williams-kitchen-addon
 arch:
   - aarch64
@@ -22,8 +22,13 @@ options:
   ha_url: ""
   ha_token: ""
   weather: ""
+  weather_entity: ""
   family_calendar: ""
   meals_calendar: ""
+  calendar_entity: ""
+  todo_entity: ""
+  washer_entity_prefix: ""
+  dryer_entity_prefix: ""
   show_event_titles: false
   range_status: ""
   range_mode: ""
@@ -41,8 +46,13 @@ schema:
   ha_url: "str?"
   ha_token: "password?"
   weather: "str?"
+  weather_entity: "str?"
   family_calendar: "str?"
   meals_calendar: "str?"
+  calendar_entity: "str?"
+  todo_entity: "str?"
+  washer_entity_prefix: "str?"
+  dryer_entity_prefix: "str?"
   show_event_titles: bool
   range_status: "str?"
   range_mode: "str?"

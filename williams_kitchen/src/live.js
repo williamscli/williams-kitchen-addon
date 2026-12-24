@@ -35,6 +35,11 @@
     else if (recipes) m.recipes = recipes;
     if (m.routes) routes = m.routes;
     else if (routes) m.routes = routes;
+    if (ui) {
+      var prev = ui.model();
+      if (m.favorites == null && prev.favorites) m.favorites = prev.favorites;
+      if (m.checks == null && prev.checks) m.checks = prev.checks;
+    }
     syncClock(m);
     lastOk = performance.now();
     if (lost) { lost = false; m.stale = m.stale || null; }
