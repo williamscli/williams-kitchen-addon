@@ -3,6 +3,7 @@ Run with: python3 -B -m unittest -v test_hq.py
 """
 import base64
 import datetime as dt
+import fnmatch
 import json
 import re
 import tempfile
@@ -418,7 +419,90 @@ class TestPrivacyAndUi(unittest.TestCase):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.2.0"', cfg)
+        self.assertIn('version: "2.2.1"', cfg)
+
+    def test_dockerfile_copy_sources_exist_and_are_not_dockerignored(self):
+        """Every Dockerfile COPY source must be on disk and allowed by .dockerignore."""
+        dockerfile = (BASE / "Dockerfile").read_text(encoding="utf-8")
+        dockerignore = (BASE / ".dockerignore").read_text(encoding="utf-8")
+        sources = _dockerfile_copy_sources(dockerfile)
+        self.assertTrue(sources, "Dockerfile has no COPY sources")
+        rules = _parse_dockerignore(dockerignore)
+        missing = []
+        ignored = []
+        for src in sources:
+            path = BASE / src
+            if not path.exists():
+                missing.append(src)
+                continue
+            files = [path] if path.is_file() else [p for p in path.rglob("*") if p.is_file()]
+            if path.is_dir() and not files:
+                missing.append(src)
+                continue
+            for file_path in files:
+                rel = file_path.relative_to(BASE).as_posix()
+                if _dockerignore_excludes(rel, rules):
+                    ignored.append(rel)
+        self.assertEqual(missing, [], f"COPY sources missing on disk: {missing}")
+        self.assertEqual(ignored, [], f"COPY sources excluded by .dockerignore: {ignored}")
+
+
+def _dockerfile_copy_sources(dockerfile_text):
+    sources = []
+    for raw in dockerfile_text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not re.match(r"COPY\s+", line, re.I):
+            continue
+        tokens = line.split()
+        args = [tok for tok in tokens[1:] if not tok.startswith("--")]
+        if len(args) < 2:
+            continue
+        sources.extend(args[:-1])
+    return sources
+
+
+def _parse_dockerignore(text):
+    rules = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        negated = line.startswith("!")
+        pattern = line[1:] if negated else line
+        pattern = pattern.strip().lstrip("/")
+        if pattern:
+            rules.append((pattern, negated))
+    return rules
+
+
+def _dockerignore_excludes(rel_path, rules):
+    # Docker applies rules in order; the last match wins. `*` ignores the context
+    # unless a later `!` exception re-includes the path.
+    excluded = False
+    for pattern, negated in rules:
+        if _dockerignore_match(pattern, rel_path):
+            excluded = not negated
+    return excluded
+
+
+def _dockerignore_match(pattern, rel_path):
+    rel_path = rel_path.replace("\\", "/").lstrip("./")
+    pat = pattern.rstrip("/")
+    if pat in {"*", "**", "**/*"}:
+        return True
+    if fnmatch.fnmatch(rel_path, pat) or fnmatch.fnmatch(Path(rel_path).name, pat):
+        return True
+    if rel_path == pat or rel_path.startswith(pat + "/"):
+        return True
+    if pat.endswith("/**"):
+        prefix = pat[:-3]
+        return rel_path == prefix or rel_path.startswith(prefix + "/")
+    if "**" in pat:
+        regex = "^" + re.escape(pat).replace(r"\*\*", ".*").replace(r"\*", "[^/]*") + "$"
+        return re.match(regex, rel_path) is not None
+    return False
 
 
 if __name__ == "__main__":
