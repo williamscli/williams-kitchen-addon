@@ -1,5 +1,5 @@
 name: Williams Kitchen
-version: "2.0.0"
+version: "2.0.1"
 slug: williams_kitchen
 description: "v2 Luxury UI — 1024x600 Nest Hub kitchen dashboard, SSE live state, and 21-recipe reader (KeepCast compatible, zero token exposed to display)."
 url: https://github.com/williamscli/williams-kitchen-addon

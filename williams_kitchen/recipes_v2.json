@@ -9,16 +9,16 @@
   "ord": 3,
   "parts": [
    {
-    "name": "Apple-wood smoked standing rib roast",
+    "name": "Indoor LG oven reverse-sear standing rib roast",
     "ingredients": [
      {
-      "name": "Four-bone standing rib roast",
-      "qty": "10 lb nominal",
+      "name": "Standing rib roast, butcher-split",
+      "qty": "3-bone ~9 lb and 1-bone ~3 lb (12 lb total)",
       "group": "Ingredients"
      },
      {
       "name": "Kosher salt",
-      "qty": "1% of roast weight (≈5 tbsp Diamond Crystal or ≈3 tbsp + 1 tsp Morton for 10 lb)",
+      "qty": "1% of roast weight (12 lb default: 6 tbsp Diamond Crystal or 4 tbsp Morton)",
       "group": "Ingredients"
      },
      {
@@ -37,6 +37,11 @@
       "group": "Ingredients"
      },
      {
+      "name": "Smoked paprika (optional)",
+      "qty": "½ tsp",
+      "group": "Ingredients"
+     },
+     {
       "name": "Fresh rosemary, finely minced",
       "qty": "2 tbsp",
       "group": "Ingredients"
@@ -50,16 +55,6 @@
       "name": "Refined avocado oil",
       "qty": "2 tbsp",
       "group": "Ingredients"
-     },
-     {
-      "name": "Masterbuilt lump charcoal",
-      "qty": "12–16 lb available",
-      "group": "Ingredients"
-     },
-     {
-      "name": "Apple wood",
-      "qty": "4 oz, max ½ lb at a time, only in a manufacturer-approved location",
-      "group": "Ingredients"
      }
     ],
     "steps": [
@@ -68,7 +63,7 @@
       "stage": "Dry-brine (December 23, 12:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Pat both roasts (the butcher-split 3-bone and 1-bone pieces of your rib roast; the recipe assumes ~10 lb nominal) completely dry with paper towels.",
+      "text": "Pat both dry-brined pieces completely dry with paper towels: the 3-bone roast (~9 lb) and the 1-bone roast (~3 lb).",
       "timers": [],
       "day": "2026-12-23"
      },
@@ -129,134 +124,140 @@
      {
       "note": true,
       "stage": "Dry-brine (December 23, 12:00 PM)",
-      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. (For a full 24-hour brine before the noon smoker start, begin at noon on Dec 23 rather than the evening.)",
+      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. (For a full 24-hour brine before the 12:15 PM indoor start, begin at 12:15 PM on Dec 23 rather than the evening.)",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 1,
-      "stage": "Prepare the smoker",
+      "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
-      "text": "Inspect the charcoal grate, grease tray and ash bin.",
-      "timers": []
+      "text": "Remove both dry-brined pieces from the refrigerator: the 3-bone roast (~9 lb) and the 1-bone roast (~3 lb). Temper 15 minutes.",
+      "timers": [
+       {
+        "min": 900,
+        "max": 900,
+        "label": "15 minutes"
+       }
+      ]
      },
      {
       "n": 2,
-      "stage": "Prepare the smoker",
+      "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
-      "text": "Remove accumulated grease and ash.",
+      "text": "Season both pieces with coarsely ground black pepper, granulated garlic and granulated onion. Optional: add ½ tsp smoked paprika.",
       "timers": []
      },
      {
       "n": 3,
-      "stage": "Prepare the smoker",
+      "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
-      "text": "Fill the hopper with lump charcoal (12–16 lb available).",
+      "text": "Reserve the fresh rosemary and thyme for right before the 500°F crust blast.",
       "timers": []
      },
      {
       "n": 4,
-      "stage": "Prepare the smoker",
+      "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
-      "text": "Ignite the smoker outdoors (never in a garage).",
+      "text": "Coat both pieces lightly with 1 tbsp of the 2 tbsp avocado oil.",
       "timers": []
      },
      {
       "n": 5,
-      "stage": "Prepare the smoker",
+      "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
-      "text": "Set the controller to 250°F.",
-      "timers": []
-     },
-     {
-      "n": 6,
-      "stage": "Prepare the smoker",
-      "lead": null,
-      "cont": false,
-      "text": "Allow the chamber temperature to stabilize.",
-      "timers": []
-     },
-     {
-      "n": 7,
-      "stage": "Prepare the smoker",
-      "lead": null,
-      "cont": false,
-      "text": "Introduce the apple wood (4 oz of apple-wood chunks, never more than ½ lb at a time) using the manufacturer-approved method for your model.",
-      "timers": []
-     },
-     {
-      "note": true,
-      "stage": "Prepare the smoker",
-      "text": "Aim for light, clean smoke rather than thick white smoke. Apple wood should perfume the beef, not overwhelm it.",
+      "text": "Insert a temperature probe into the coldest center of each piece, avoiding bones and large fat pockets.",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "Season and smoke the beef",
+      "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Remove both roasts from the refrigerator immediately before preparation.",
+      "text": "Preheat the LG LSGL6335X oven to 250°F actual: enter 275°F on ProBake Convection with Auto Conversion ON, or 250°F on standard Bake.",
       "timers": []
      },
      {
       "n": 2,
-      "stage": "Season and smoke the beef",
+      "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Combine the 2 tbsp coarsely ground black pepper, 1 tbsp granulated garlic and 1 tbsp granulated onion.",
+      "text": "Prep the 1½ lb carrots and 1½ lb Brussels sprouts while the oven heats.",
       "timers": []
      },
      {
       "n": 3,
-      "stage": "Season and smoke the beef",
+      "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Combine the 2 tbsp minced fresh rosemary and 2 tbsp fresh thyme leaves in a separate bowl for the finishing stage.",
+      "text": "Start the slow-cooker Yukon Gold pommes purée (3 lb potatoes). Hold on Warm at ≥140°F, target 145–155°F.",
+      "timers": []
+     },
+     {
+      "n": 1,
+      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Line a roasting pan with foil and set a wire rack inside.",
+      "timers": []
+     },
+     {
+      "n": 2,
+      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Place both pieces on the rack, bone-side down and fat cap up.",
+      "timers": []
+     },
+     {
+      "n": 3,
+      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Set the pan on the lower-middle rack of the 250°F oven.",
+      "timers": []
+     },
+     {
+      "n": 1,
+      "stage": "Pull and rest (138–140°F)",
+      "lead": null,
+      "cont": false,
+      "text": "Pull each piece from the 250°F oven when its coldest center reaches 138–140°F.",
+      "timers": []
+     },
+     {
+      "n": 2,
+      "stage": "Pull and rest (138–140°F)",
+      "lead": null,
+      "cont": false,
+      "text": "The smaller 1-bone piece typically reaches 138–140°F first, at about 1¾–2¼ hours.",
+      "timers": [
+       {
+        "min": 6300,
+        "max": 8100,
+        "label": "1¾–2¼ hours"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "stage": "Pull and rest (138–140°F)",
+      "lead": null,
+      "cont": false,
+      "text": "The larger 3-bone piece is expected around 4:45–5:00 PM.",
       "timers": []
      },
      {
       "n": 4,
-      "stage": "Season and smoke the beef",
+      "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
-      "text": "Coat both roasts lightly with 1 tablespoon of avocado oil in total.",
-      "timers": []
-     },
-     {
-      "n": 5,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Distribute the dry seasoning mixture (2 tbsp pepper, 1 tbsp granulated garlic and 1 tbsp granulated onion) proportionally between the roasts.",
-      "timers": []
-     },
-     {
-      "n": 6,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Insert a temperature probe into the geometric center of each roast, avoiding bones and large fat pockets.",
-      "timers": []
-     },
-     {
-      "n": 7,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Place the three-bone roast on the smoker, bone-side down. Close the lid.",
-      "timers": []
-     },
-     {
-      "n": 8,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Add the one-bone roast approximately 45–60 minutes later.",
+      "text": "Move each pulled piece to a platter and tent loosely with foil for 45–60 minutes.",
       "timers": [
        {
         "min": 2700,
@@ -266,151 +267,131 @@
       ]
      },
      {
-      "n": 9,
-      "stage": "Season and smoke the beef",
+      "n": 5,
+      "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
-      "text": "Maintain the smoker at 250°F.",
-      "timers": []
-     },
-     {
-      "n": 10,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Begin monitoring temperature trends closely after two hours.",
-      "timers": []
-     },
-     {
-      "n": 11,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Remove the three-bone roast when its center reaches 118–120°F and transfer it to its designated clean wire rack.",
-      "timers": []
-     },
-     {
-      "n": 12,
-      "stage": "Season and smoke the beef",
-      "lead": null,
-      "cont": false,
-      "text": "Continue cooking the one-bone roast toward 138–140°F.",
+      "text": "Skim the pan drippings and reserve them for the alcohol-free mushroom-shallot jus.",
       "timers": []
      },
      {
       "note": true,
-      "stage": "Season and smoke the beef",
-      "text": "The smaller roast may cook considerably faster than expected. Thickness, starting temperature and bone configuration matter more than total weight.",
+      "stage": "Pull and rest (138–140°F)",
+      "text": "Thickness, starting temperature and bone configuration matter more than total weight. Keep probing the coldest center of each piece.",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "Reverse sear",
+      "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Allow the three-bone roast to rest uncovered while the smoker heats.",
+      "text": "Raise the LG oven to 425°F actual: enter 450°F on ProBake Auto Conversion, or 425°F on standard Bake.",
       "timers": []
      },
      {
       "n": 2,
-      "stage": "Reverse sear",
+      "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Increase the Masterbuilt temperature to 600°F when both roasts are approaching their respective targets.",
+      "text": "Roast the carrots and Brussels sprouts, and pull them by about 5:40 PM.",
       "timers": []
      },
      {
       "n": 3,
-      "stage": "Reverse sear",
+      "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Blot away excess surface moisture with paper towels.",
+      "text": "Optional: short Air Fry at 400°F for 3–6 minutes to crisp the vegetables.",
+      "timers": [
+       {
+        "min": 180,
+        "max": 360,
+        "label": "3–6 minutes"
+       }
+      ]
+     },
+     {
+      "n": 1,
+      "stage": "500°F crust blast (~5:40–5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Brush the rested roasts with the remaining 1 tbsp avocado oil.",
+      "timers": []
+     },
+     {
+      "n": 2,
+      "stage": "500°F crust blast (~5:40–5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Press the reserved rosemary and thyme onto both pieces.",
+      "timers": []
+     },
+     {
+      "n": 3,
+      "stage": "500°F crust blast (~5:40–5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Set the LG oven to 500°F standard Bake and turn the range hood on high.",
       "timers": []
      },
      {
       "n": 4,
-      "stage": "Reverse sear",
+      "stage": "500°F crust blast (~5:40–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Brush the remaining tablespoon of avocado oil over both roasts.",
-      "timers": []
-     },
-     {
-      "n": 5,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Return each roast to the hot grill when ready.",
-      "timers": []
-     },
-     {
-      "n": 6,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Sear each exposed meat surface for approximately 45–90 seconds, rotating with long tongs.",
-      "timers": []
-     },
-     {
-      "n": 7,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Monitor the center temperature frequently with an instant-read thermometer.",
-      "timers": []
-     },
-     {
-      "n": 8,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Remove the three-bone roast at approximately 128°F.",
-      "timers": []
-     },
-     {
-      "n": 9,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Remove the one-bone roast only after its coldest measured center reaches at least 145°F.",
-      "timers": []
-     },
-     {
-      "n": 10,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Sprinkle the 2 tbsp minced rosemary and 2 tbsp thyme over the hot crusts.",
-      "timers": []
-     },
-     {
-      "n": 11,
-      "stage": "Reverse sear",
-      "lead": null,
-      "cont": false,
-      "text": "Rest both roasts on their separately designated clean boards for 5–10 minutes (minimum 3 minutes for the ≥145°F roast).",
+      "text": "Blast the roasts uncovered for 8–10 minutes (~5:45–5:55 PM) for a mahogany crust.",
       "timers": [
        {
-        "min": 300,
+        "min": 480,
         "max": 600,
-        "label": "5–10 minutes"
-       },
+        "label": "8–10 minutes"
+       }
+      ]
+     },
+     {
+      "n": 1,
+      "stage": "Safety verification (~5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Verify the coldest center of BOTH pieces reads ≥145°F with an instant-read thermometer.",
+      "timers": []
+     },
+     {
+      "n": 2,
+      "stage": "Safety verification (~5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "If either piece is under 145°F, return it to a 325°F oven until the coldest center reaches ≥145°F.",
+      "timers": []
+     },
+     {
+      "n": 3,
+      "stage": "Safety verification (~5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Rest at least 3 minutes after both pieces reach ≥145°F (5–10 minutes preferred for the smaller roast).",
+      "timers": [
        {
         "min": 180,
         "max": 180,
         "label": "3 minutes"
+       },
+       {
+        "min": 300,
+        "max": 600,
+        "label": "5–10 minutes"
        }
       ]
      },
      {
       "note": true,
-      "stage": "Reverse sear",
-      "text": "If the crust is finished before the smaller roast reaches 145°F, immediately transfer it to a 325°F oven and continue cooking until it reaches the required temperature. Begin its final three-minute minimum rest only after that point.",
+      "stage": "Safety verification (~5:55 PM)",
+      "text": "CRITICAL: do not carve until both the 3-bone and 1-bone pieces read ≥145°F at the coldest center and have rested at least 3 minutes.",
       "timers": []
      },
      {
       "n": 1,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Remove the butcher's twine.",
@@ -418,15 +399,15 @@
      },
      {
       "n": 2,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Separate the rib bones from the meat with a long carving knife.",
+      "text": "Separate the rib bones from the meat with a long carving knife. Save the rib bones for the Dec 27 soup.",
       "timers": []
      },
      {
       "n": 3,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Slice across the grain into ½–¾-inch adult portions.",
@@ -434,7 +415,7 @@
      },
      {
       "n": 4,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Slice the children's portions approximately ¼ inch thick.",
@@ -442,7 +423,7 @@
      },
      {
       "n": 5,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Arrange the two preparations on separate warmed platters.",
@@ -450,7 +431,7 @@
      },
      {
       "n": 6,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Serve the mushroom jus alongside rather than over the entire crust.",
@@ -458,7 +439,7 @@
      },
      {
       "note": true,
-      "stage": "Carve and present",
+      "stage": "Carve and present (6:00 PM)",
       "text": "Chef's principle: preserve the contrast between the crisp, intensely savory exterior and the succulent interior.",
       "timers": []
      }
@@ -535,7 +516,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Place the 3 lb peeled Yukon Gold potatoes in a large pot; add the ~12¾ cups cold water and the 4 tsp of cooking salt.",
+      "text": "At 12:30 PM, while the oven preheats, place the 3 lb peeled Yukon Gold potatoes in a large pot; add the ~12¾ cups cold water and the 4 tsp of cooking salt.",
       "timers": []
      },
      {
@@ -670,7 +651,7 @@
     "short": "Potato purée"
    },
    {
-    "name": "Maple-Dijon Brussels sprouts & carrots (LG ProBake + Air Fry)",
+    "name": "Maple-Dijon Brussels sprouts & carrots (LG oven + Air Fry)",
     "ingredients": [
      {
       "name": "Brussels sprouts, trimmed",
@@ -741,15 +722,15 @@
     "steps": [
      {
       "n": 1,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Preheat the LG oven using Convection Roast to an effective chamber temperature of 400°F.",
+      "text": "After both roasts are pulled and resting, raise the LG oven to 425°F actual: enter 450°F on ProBake Auto Conversion, or 425°F on standard Bake.",
       "timers": []
      },
      {
       "n": 2,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Toss the 1½ lb carrots with 1½ tbsp avocado oil (half of the 3 tbsp); toss the 1½ lb Brussels sprouts with the remaining 1½ tbsp avocado oil.",
@@ -757,7 +738,7 @@
      },
      {
       "n": 3,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Divide the 1 tsp fine sea salt, 1 tsp ground black pepper and 1 tsp granulated garlic evenly between the vegetables.",
@@ -765,7 +746,7 @@
      },
      {
       "n": 4,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Spread the carrots across a large rimmed sheet pan and roast for 10 minutes.",
@@ -779,7 +760,7 @@
      },
      {
       "n": 5,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Arrange the Brussels sprouts cut-side down on a second sheet pan and place in the oven.",
@@ -787,21 +768,15 @@
      },
      {
       "n": 6,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Roast both trays for another 18–22 minutes, until interiors are tender and exposed surfaces are deeply golden.",
-      "timers": [
-       {
-        "min": 1080,
-        "max": 1320,
-        "label": "18–22 minutes"
-       }
-      ]
+      "text": "Roast both trays until interiors are tender and exposed surfaces are deeply golden, and pull the vegetables by about 5:40 PM.",
+      "timers": []
      },
      {
       "note": true,
-      "stage": "ProBake convection roast",
+      "stage": "Roast at 425°F (~5:00–5:40 PM)",
       "text": "Use the actual displayed temperature when accounting for the LG automatic convection conversion feature.",
       "timers": []
      },
@@ -810,7 +785,7 @@
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
-      "text": "Switch the oven to Air Fry at a selected setting of 400°F (no separate preheat needed).",
+      "text": "Optional: switch the oven to Air Fry at a selected setting of 400°F (no separate preheat needed).",
       "timers": []
      },
      {
@@ -840,7 +815,7 @@
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
-      "text": "Remove when the edges are crisp and mahogany-colored.",
+      "text": "Remove when the edges are crisp and mahogany-colored, keeping the 5:40 PM vegetable pull.",
       "timers": []
      },
      {
@@ -983,11 +958,19 @@
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
-      "text": "Heat a wide stainless-steel skillet over medium-high heat; add 1 tbsp avocado oil (half of the 2 tbsp).",
+      "text": "Skim the reserved roasting-pan drippings and keep them for the jus.",
       "timers": []
      },
      {
       "n": 2,
+      "stage": "Build the fond",
+      "lead": null,
+      "cont": false,
+      "text": "Heat a wide stainless-steel skillet over medium-high heat; add 1 tbsp avocado oil (half of the 2 tbsp).",
+      "timers": []
+     },
+     {
+      "n": 3,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1001,7 +984,7 @@
       ]
      },
      {
-      "n": 3,
+      "n": 4,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1009,7 +992,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 5,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1017,7 +1000,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 6,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1025,7 +1008,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 7,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1039,7 +1022,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 8,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1047,7 +1030,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 9,
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
@@ -1285,12 +1268,12 @@
     "rule": "Pasteurized only"
    },
    {
-    "name": "3-bone roast (adults who choose medium-rare)",
-    "rule": "Smoke to 118–120°F, reverse sear, pull at ~128°F, rest 5–10 min (expected 130–135°F)"
+    "name": "3-bone roast (~9 lb)",
+    "rule": "Pull at 138–140°F coldest center from the 250°F oven, rest 45–60 min, 500°F crust blast, then verify ≥145°F and rest ≥3 min"
    },
    {
-    "name": "1-bone roast (Arielle & twins)",
-    "rule": "Coldest center ≥145°F before removal from heat, then at least 3 min rest (preferably 5–10)"
+    "name": "1-bone roast (~3 lb)",
+    "rule": "Pull at 138–140°F coldest center (typically 1¾–2¼ hr), rest 45–60 min, 500°F crust blast, then verify ≥145°F and rest ≥3 min (5–10 min preferred)"
    },
    {
     "name": "Pommes purée / jus holding",

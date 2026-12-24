@@ -44,11 +44,14 @@ class TestBookAndSafety(unittest.TestCase):
                 self.assertTrue(not m or m in ROUTES, f"Unknown meal key {m} on {day}")
 
     def test_verified_safety_accuracy(self):
-        # Recipe 01 preserves BOTH the 3-bone adult medium-rare (~128°F) AND Arielle's ≥145°F 1-bone split
+        # Recipe 01 indoor rain pivot: both pieces pull at 138–140°F and finish ≥145°F + ≥3 min rest
         r01_txt = json.dumps(SEED["01"], ensure_ascii=False)
-        self.assertIn("128°F", r01_txt)
-        self.assertIn("Adults only", r01_txt)
+        self.assertIn("138–140°F", r01_txt)
         self.assertIn("145°F", r01_txt)
+        self.assertIn("BOTH", r01_txt)
+        self.assertNotIn("128°F", r01_txt)
+        self.assertNotIn("118–120°F", r01_txt)
+        self.assertNotIn("Masterbuilt", r01_txt)
         self.assertIn("12 lb roast default", SEED["01"]["meta"])
         self.assertIn("6 tbsp Diamond Crystal", SEED["01"]["meta"])
 
@@ -237,7 +240,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.0.0"', cfg)
+        self.assertIn('version: "2.0.1"', cfg)
 
     def test_model_shape_and_no_now(self):
         st, m = self._req("GET", "/api/model")
@@ -250,7 +253,7 @@ class TestV2LuxuryModel(unittest.TestCase):
         # Rib roast: yesterday's dry-brine stage is dated, so the reader can skip it
         r01 = m["recipes"][0]
         self.assertEqual(r01["parts"][0]["steps"][0]["day"], "2026-12-23")
-        self.assertEqual(r01["parts"][0]["steps"][8]["stage"], "Prepare the smoker")
+        self.assertEqual(r01["parts"][0]["steps"][8]["stage"], "Temper and season (12:15–12:30 PM)")
 
     def test_sse_sends_v2_model(self):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)

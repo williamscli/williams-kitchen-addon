@@ -92,7 +92,7 @@ In **Add-on Configuration**, wire any entities you already have (leave blank to 
 ---
 
 ## Verified Household Safety Accuracy
-- **Recipe 01 (Standing Rib Roast, 12 lb default):** Preserves the two-roast butcher split — 3-bone adult medium-rare (~128°F sear pull / 130–135°F rest, labeled **Adults only**) and Arielle & twins' separate 1-bone roast (**≥145°F** coldest center + ≥3 min rest).
+- **Recipe 01 (Standing Rib Roast, 12 lb default):** Rain-day indoor LG oven reverse sear for both butcher-split pieces (3-bone ~9 lb and 1-bone ~3 lb). Pull each piece at **138–140°F** coldest center from the **250°F** oven, rest 45–60 min, blast at **500°F**, then verify **BOTH** pieces **≥145°F** coldest center + ≥3 min rest.
 - **Recipe 16 (Scrambled Eggs):** Preserves **160°F** firm curds, no liquid egg (USDA standard for plain scrambled eggs). Egg bakes, poultry, and reheats stay **≥165°F**.
 - **Shellfish-Free:** Highlighted in the persistent 42 px bottom safety strip across every screen.
 - **100% US Units:** `book.py` rejects accidental metric units (`g`, `kg`, `ml`, `°C`) during compilation.
