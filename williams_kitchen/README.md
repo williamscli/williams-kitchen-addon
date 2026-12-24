@@ -1,3 +1,49 @@
+# Williams Kitchen v2.4.0: Live Recipe Sync
+
+Add or edit recipes without a commit or a rebuild. Synced recipes live in `/data/recipes/` on the device, so personal recipes never need to be in this public repository.
+
+## Live Recipe Sync
+
+The add-on reads `recipes_v2.json`, `recipe_details.json`, and `plan.json` from `/data/recipes/` when each is present and valid, and uses the bundled file otherwise. Changes apply without a restart, and the Nest Hub reloads by itself. The Recipe Library header has a **Refresh** button and shows the last sync time, **Bundled**, or **Sync error** with the reason.
+
+Both sync paths take one JSON bundle:
+
+```json
+{
+  "recipes": [
+    {"id": "01", "title": "Skillet eggs", "cats": ["Breakfast"],
+     "parts": [{"name": "Skillet",
+                "ingredients": [{"name": "Eggs", "qty": "4 large"}],
+                "steps": [{"text": "Cook until firm, 160°F."}]}]}
+  ],
+  "details": {},
+  "plan": {"2027-01-02": {"meals": ["01", "", ""], "prep": []}}
+}
+```
+
+- `recipes` is required and has the shape of `recipes_v2.json`: 1 to 100 recipes, each with a two-digit `id`.
+- `details` (shape of `recipe_details.json`) and `plan` (shape of `plan.json`) are optional.
+- **A bundle replaces the whole overlay.** Leaving out `details` or `plan` removes the earlier synced one.
+- Bundled guides and bundled plan days apply only to recipes that keep the bundled `id` and `title`.
+- The **Shellfish-free** and **Alcohol-free** labels are hidden while synced recipes are showing, because the add-on cannot verify them.
+- A failed or invalid sync keeps the last good recipes. The limit is 5 MB.
+
+### Option A: pull from a URL or Google Drive
+Set `recipe_sync_url` to a link that returns the bundle. A Google Drive share link (`https://drive.google.com/file/d/<ID>/view`) works if it is shared with **anyone with the link**, which also means anyone who has the link can read your recipes. `recipe_sync_interval_min` (default `30`) sets how often to check; `0` turns polling off, and **Refresh** still pulls.
+
+### Option B: push from your computer
+Set `recipe_sync_token` to a long random string (push is disabled while it is empty), then:
+
+```bash
+curl -X POST "http://<HA-IP>:8099/api/recipes/sync" \
+  -H "Authorization: Bearer <token>" \
+  --data-binary @bundle.json
+```
+
+`X-Sync-Token: <token>` works too. The connection is plain HTTP, so push only over your home network. If `allowed_clients` is set, it must include the computer you push from. If `recipe_sync_url` is also set, the next pull replaces what you pushed, so use one path.
+
+---
+
 # Williams Kitchen v2.3.2: Full Guide recipe details on the Nest Hub reader
 
 v2.3.2 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores the full recipe details for all 21 recipes.
@@ -104,7 +150,7 @@ action:
 - Shared collection is shellfish-free and alcohol-free. Use pasteurized dairy.
 - **100% US units.**
 
-## Updating Recipes
+## Updating the bundled recipes
 ```bash
 python3 book.py /path/to/recipes book.json
 ```

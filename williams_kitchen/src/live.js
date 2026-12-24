@@ -12,6 +12,7 @@
   var ui = null, restored = false, lastOk = performance.now(), lost = false, pollTimer = null;
   var finger = false, deferred = null, recipes = null, routes = null;
   var queue = [], pumping = false, seq = 1;
+  var loadedRecipes = null, reloading = false, sync = null;
 
   function syncClock(m) {
     if (m && typeof m.serverNow === 'number') {
@@ -30,11 +31,19 @@
 
   function apply(m) {
     if (!m || typeof m !== 'object') return;
-    if (finger) { deferred = m; return; }
-    if (m.recipes) recipes = m.recipes;
-    else if (recipes) m.recipes = recipes;
+    /* Cache the catalog before any deferral, so a later slim update cannot drop it. */
+    if (m.recipes) { recipes = m.recipes; loadedRecipes = m.recipesVersion; }
     if (m.routes) routes = m.routes;
-    else if (routes) m.routes = routes;
+    /* A slow action reply must not overwrite a newer sync result. */
+    if (m.recipeSync) {
+      if (sync && (m.recipeSync.lastAttempt || 0) < (sync.lastAttempt || 0)) m.recipeSync = sync;
+      else sync = m.recipeSync;
+    }
+    /* Recipes changed on the server: fetch the full model once. */
+    if (!m.recipes && loadedRecipes && m.recipesVersion && m.recipesVersion !== loadedRecipes) reloadRecipes();
+    if (finger) { deferred = m; return; }
+    if (recipes) m.recipes = recipes;
+    if (routes) m.routes = routes;
     if (ui) {
       var prev = ui.model();
       if (m.favorites == null && prev.favorites) m.favorites = prev.favorites;
@@ -63,6 +72,14 @@
   function load() {
     return fetch('api/model', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) { apply(m); })
       .catch(function () { setTimeout(load, 3000); });
+  }
+
+  function reloadRecipes() {
+    if (reloading) return;
+    reloading = true;
+    fetch('api/model', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (m) { reloading = false; apply(m); })
+      .catch(function () { reloading = false; /* the next state update retries */ });
   }
 
   function onAction(name, detail, done) {
