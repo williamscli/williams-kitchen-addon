@@ -1,7 +1,7 @@
 name: Williams Kitchen
-version: "1.0.0"
+version: "2.0.0"
 slug: williams_kitchen
-description: Unified 1024x600 Nest Hub kitchen dashboard, SSE live state, and 21-recipe reader (KeepCast compatible, zero token exposed to display).
+description: v2 Luxury UI: 1024x600 Nest Hub kitchen dashboard, SSE live state, and 21-recipe reader (KeepCast compatible, zero token exposed to display).
 url: https://github.com/williamscli/fanily-kitchen
 arch:
   - aarch64

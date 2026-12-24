@@ -65,13 +65,14 @@ class TestBookAndSafety(unittest.TestCase):
 
     def test_zero_hardcoded_secrets_or_cdn_or_blur(self):
         src_dir = BASE / "src"
-        for name in ("index.html", "kitchen.css", "kitchen.js", "touch_test.html"):
+        for name in ("index.html", "kitchen.css", "kitchen.js", "live.js", "touch-test.html", "touch-test.js"):
             txt = (src_dir / name).read_text(encoding="utf-8")
-            self.assertNotIn("backdrop-filter", txt, f"backdrop-filter forbidden in {name}")
+            no_comments = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+            self.assertNotIn("backdrop-filter", no_comments, f"backdrop-filter forbidden in {name}")
             self.assertNotIn("fonts.googleapis.com", txt, f"External CDN font forbidden in {name}")
             self.assertNotIn("https://cdn.", txt, f"External CDN script forbidden in {name}")
         srv_txt = (BASE / "server.py").read_text(encoding="utf-8")
-        self.assertNotIn("eyJhbGci", srv_txt)
+        self.assertNotIn("eyJhbG" "ci", srv_txt)
 
     def test_temp_conversion_helper(self):
         self.assertEqual(fmt_temp({"state": "200", "attributes": {"unit_of_measurement": "°C"}}), "392°F")
@@ -113,19 +114,33 @@ class TestLiveServerAndPersistence(unittest.TestCase):
         st, hdrs, body = self._req("GET", "/")
         self.assertEqual(st, 200)
         html = body.decode("utf-8")
-        self.assertIn("Beef ≥145°F + 3m rest", html)
-        self.assertIn("Poultry/Egg Bakes/Reheats ≥165°F", html)
-        self.assertIn("Conv. enter +25°F", html)
-        self.assertIn("Shellfish-Free", html)
-        self.assertIn("data:image/webp;base64,", html)
-        self.assertIn("data:font/woff;base64,", html)
+        # v2 serves Claude's page plus its assets (fonts, photos, scripts) as separate files
+        self.assertIn('src="kitchen.js"', html)
+        self.assertIn('src="live.js"', html)
+        self.assertIn('href="kitchen.css"', html)
+        js = self._req("GET", "/kitchen.js")[2].decode("utf-8")
+        self.assertIn("Whole beef <b>≥145° + 3 min</b>", js)
+        self.assertIn("Ground <b>≥160°</b>", js)
+        self.assertIn("Poultry, egg, reheat <b>≥165°</b>", js)
+        self.assertIn("Convection <b>enter +25°</b>", js)
+        self.assertIn("No shellfish", js)
+        css = self._req("GET", "/kitchen.css")[2].decode("utf-8")
+        for hexcode in ("#151310", "#f1eadc", "#cfb07c", "#e2805a", "#a9b894", "#a9c0c6"):
+            self.assertIn(hexcode, css)
+        for asset, ctype in (("/fonts/geist.woff2", "font/woff2"), ("/fonts/newsreader.woff2", "font/woff2"),
+                             ("/img/dinner-hero.webp", "image/webp"), ("/live.js", "javascript")):
+            st_a, h_a, body_a = self._req("GET", asset)
+            self.assertEqual(st_a, 200, asset)
+            self.assertIn(ctype, h_a.get("Content-Type", ""))
+            self.assertGreater(len(body_a), 100)
 
         st2, _, body2 = self._req("GET", "/touch-test")
         self.assertEqual(st2, 200)
         t_html = body2.decode("utf-8")
-        self.assertIn("TAP HERE TO TEST TOUCH", t_html)
-        self.assertIn("1024×600", t_html)
-        self.assertIn("/events", t_html)
+        self.assertIn("touch-test.js", t_html)
+        tt = self._req("GET", "/touch-test.js")[2].decode("utf-8")
+        self.assertIn("Tap anywhere, 10 times", tt)
+        self.assertIn("performance.now() - t", tt)   # measures real tap-to-screen latency
 
     def test_api_state_and_health(self):
         st, _, raw = self._req("GET", "/api/state")
@@ -174,10 +189,10 @@ class TestLiveServerAndPersistence(unittest.TestCase):
         try:
             state = svc2.get_state()
             self.assertEqual(len(state["timers"]), 1)
-            self.assertEqual(state["timers"][0]["name"], "Rib Roast")
+            self.assertEqual(state["timers"][0]["label"], "Rib Roast")
             self.assertGreater(state["timers"][0]["end"], time.time() * 1000 + 500_000)
             self.assertEqual(state["resume"]["id"], "01")
-            self.assertEqual(state["resume"]["pos"], 7)
+            self.assertEqual(state["resume"]["steps"], {"01.0": 7})
             self.assertTrue(state["resume"]["open"])
         finally:
             srv2.server_close()
@@ -195,6 +210,117 @@ class TestLiveServerAndPersistence(unittest.TestCase):
         health = json.loads(self._req("GET", "/api/health")[2])
         self.assertEqual(health["lastDiag"]["taps"], 3)
         self.assertEqual(health["lastDiag"]["w"], 1024)
+
+
+class TestV2LuxuryModel(unittest.TestCase):
+    """v2.0.0: Claude luxury UI wired to the live backend."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.data = Path(self.tmp.name) / "data"
+        self.srv, self.svc = create_server(host="127.0.0.1", port=0, data_dir=self.data, config_dir=Path(self.tmp.name) / "config")
+        self.port = self.srv.server_address[1]
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.addCleanup(self.srv.shutdown)
+        self.addCleanup(self.srv.server_close)
+
+    def _req(self, method, path, body=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            raw = json.dumps(body).encode() if body is not None else None
+            conn.request(method, path, body=raw, headers={"Content-Type": "application/json"} if raw else {})
+            resp = conn.getresponse()
+            return resp.status, json.loads(resp.read() or b"null")
+        finally:
+            conn.close()
+
+    def test_version_is_2(self):
+        cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
+        self.assertIn('version: "2.0.0"', cfg)
+
+    def test_model_shape_and_no_now(self):
+        st, m = self._req("GET", "/api/model")
+        self.assertEqual(st, 200)
+        self.assertNotIn("now", m)
+        self.assertEqual(len(m["recipes"]), 21)
+        for key in ("weather", "event", "meals", "tonight", "tomorrow", "prep", "oven", "lights", "timers", "stale", "resume", "routes"):
+            self.assertIn(key, m)
+        self.assertEqual(m["routes"]["02b"], {"recipe": "02", "part": 3})
+        # Rib roast: yesterday's dry-brine stage is dated, so the reader can skip it
+        r01 = m["recipes"][0]
+        self.assertEqual(r01["parts"][0]["steps"][0]["day"], "2026-12-23")
+        self.assertEqual(r01["parts"][0]["steps"][8]["stage"], "Prepare the smoker")
+
+    def test_sse_sends_v2_model(self):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            conn.request("GET", "/events")
+            resp = conn.getresponse()
+            self.assertEqual(resp.fp.readline().strip(), b"event: state")
+            m = json.loads(resp.fp.readline()[6:])
+            self.assertIn("recipes", m)
+            self.assertNotIn("now", m)
+        finally:
+            conn.close()
+
+    def test_v2_timers_and_recipe_step_persist(self):
+        st, j = self._req("POST", "/api/action", {"name": "timer.start", "detail": {"label": "Mushroom jus", "seconds": 600, "id": 1001}})
+        self.assertEqual(st, 200)
+        self.assertEqual(len(j["model"]["timers"]), 1)
+        tid = j["model"]["timers"][0]["id"]
+        self.assertIsInstance(tid, int)
+        st, j = self._req("POST", "/api/action", {"name": "timer.add", "detail": {"id": tid, "seconds": 60}})
+        self.assertEqual(st, 200)
+        self.assertGreater(j["model"]["timers"][0]["end"], time.time() * 1000 + 600_000)
+        self.assertEqual(self._req("POST", "/api/action", {"name": "recipe.open", "detail": {"recipe": "02b"}})[0], 200)
+        self.assertEqual(self._req("POST", "/api/action", {"name": "recipe.step", "detail": {"recipe": "02", "part": 3, "step": 2}})[0], 200)
+
+        srv2, svc2 = create_server(host="127.0.0.1", port=0, data_dir=self.data, config_dir=Path(self.tmp.name) / "config")
+        try:
+            m = svc2.get_model()
+            self.assertEqual(len(m["timers"]), 1)
+            self.assertEqual(m["timers"][0]["label"], "Mushroom jus")
+            self.assertEqual(m["timers"][0]["id"], tid)
+            self.assertTrue(m["resume"]["open"])
+            self.assertEqual(m["resume"]["recipe"], "02")
+            self.assertEqual(m["resume"]["part"], {"02": 3})
+            self.assertEqual(m["resume"]["pos"], {"02.3": 2})
+        finally:
+            srv2.server_close()
+
+        self.assertEqual(self._req("POST", "/api/action", {"name": "home", "detail": {}})[0], 200)
+        self.assertFalse(self.svc.get_model()["resume"]["open"])
+        st, j = self._req("POST", "/api/action", {"name": "timer.stop", "detail": {"id": tid}})
+        self.assertEqual(st, 200)
+        self.assertEqual(j["model"]["timers"], [])
+
+    def test_v2_action_allowlist(self):
+        self.assertEqual(self._req("POST", "/api/action", {"name": "oven.set", "detail": {}})[0], 400)
+        self.assertEqual(self._req("POST", "/api/action", {"name": "timer.start", "detail": {"seconds": -5}})[0], 400)
+        self.assertEqual(self._req("POST", "/api/action", {"name": "recipe.open", "detail": {"recipe": "../../x"}})[0], 400)
+
+    def test_static_path_traversal_blocked(self):
+        for p in ("/../server.py", "/fonts/../../server.py", "/src/server.py", "/tools/grade_photos.py"):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+            conn.request("GET", p)
+            self.assertEqual(conn.getresponse().status, 404, p)
+            conn.close()
+
+    def test_zero_metric_units_everywhere(self):
+        metric = re.compile(r"\d+(?:\.\d+)?\s?(?:kg|g|mg|ml|cl|cm|mm|km|°C)")
+        files = [BASE / "recipes_v2.json", BASE / "book.json", BASE / "plan.json"] + sorted((BASE / "src").rglob("*.js")) + sorted((BASE / "src").rglob("*.html"))
+        for f in files:
+            hit = metric.search(f.read_text(encoding="utf-8"))
+            self.assertIsNone(hit, f"Metric unit {hit.group(0) if hit else ''} in {f.name}")
+        m = json.dumps(self.svc.get_model(), ensure_ascii=False)
+        self.assertIsNone(metric.search(m))
+
+    def test_zero_secrets_or_addresses(self):
+        secret = re.compile(r"eyJhbG" "ci|BEGIN [A-Z ]*PRIVATE KEY|password\s*[:=]\s*\S+|\b\d{1,5}\s+[A-Z][a-z]+\s+(?:Street|St|Road|Rd|Avenue|Ave|Lane|Drive)\b")
+        for f in [p for p in BASE.rglob("*") if p.is_file() and p.suffix in (".py", ".js", ".html", ".css", ".json", ".yaml", ".md", ".txt") or p.name == "Dockerfile"]:
+            hit = secret.search(f.read_text(encoding="utf-8", errors="ignore"))
+            self.assertIsNone(hit, f"Secret/address pattern in {f}")
 
 
 if __name__ == "__main__":
