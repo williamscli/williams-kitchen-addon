@@ -30,6 +30,23 @@ from zoneinfo import ZoneInfo
 
 from book import compile_book, encode, version
 from build import STATIC_TYPES, load, render, render_touch_test, static_path
+from hq import (
+    CALENDAR_STALE_MS,
+    TODO_STALE_MS,
+    WEATHER_STALE_MS,
+    discover_calendar,
+    discover_laundry,
+    discover_todo,
+    discover_weather,
+    laundry_snapshot,
+    menu_events_only,
+    menu_title,
+    parse_forecast_high_low,
+    pick_today_menu,
+    recipe_categories,
+    source_status,
+    todo_items,
+)
 
 RECIPES_V2 = load("recipes_v2.json")
 SLOT_NAMES = ["Breakfast", "Lunch", "Dinner"]
@@ -45,12 +62,8 @@ ROUTE_TARGET = {
     "09a": ("09", 0),
     "10a": ("10", 0), "10b": ("10", 0), "10c": ("10", 1),
 }
-EVENT_BY_DAY = {
-    "2026-12-24": "Christmas Eve dinner",
-    "2026-12-25": "Christmas Day",
-    "2026-12-31": "New Year's Eve",
-    "2027-01-01": "New Year's Day",
-}
+# Home event line comes only from calendar summaries that start with "Menu:".
+# Missing or unavailable calendars stay blank instead of inventing a holiday title.
 TIMER_KEYS = ("timer_one", "timer_two", "timer_three", "timer_four")
 MAX_TIMERS = 4
 FINISH_KEEP_MS = 86_400_000
@@ -248,6 +261,27 @@ class KitchenService:
         self.ha_lost_since: int | None = None
         self.last_finish_event: dict | None = None
 
+        self.favorites_file = self.data_dir / "favorites.json"
+        self.checks_file = self.data_dir / "checks.json"
+        self.laundry_file = self.data_dir / "laundry.json"
+        fav = self._load_json(self.favorites_file, {"ids": []})
+        ids = fav.get("ids") if isinstance(fav, dict) else fav
+        self.favorites: list[str] = [x for x in (ids or []) if isinstance(x, str) and re.fullmatch(r"\d\d", x)]
+        checks = self._load_json(self.checks_file, {})
+        self.checks: dict = checks if isinstance(checks, dict) else {}
+        laundry = self._load_json(self.laundry_file, {})
+        self.laundry_mem: dict = laundry if isinstance(laundry, dict) else {}
+        self.states_cache: dict = {}
+        self.source_ok_at: dict[str, int] = {}
+        self.source_errors: set[str] = set()
+        self.hq = {
+            "calendar": {"status": "preview", "event": "", "events": []},
+            "weather": {},
+            "todo": {"status": "preview", "count": 0, "items": []},
+            "washer": {"status": "preview", "state": "", "label": "Washer"},
+            "dryer": {"status": "preview", "state": "", "label": "Dryer"},
+        }
+
         self.touch_html = render_touch_test()
         self.refresh(dt.datetime.now(TZ), fetch_cal=False)
         self.index_html = render(self.book, self.get_state())
@@ -274,7 +308,7 @@ class KitchenService:
         except ValueError:
             return False
 
-    def _ha_api(self, path: str, payload: dict | None = None):
+    def _ha_api(self, path: str, payload: dict | None = None, want_json: bool = False):
         if not self.has_ha:
             raise RuntimeError("HA not configured")
         headers = {
@@ -286,10 +320,18 @@ class KitchenService:
             headers=headers,
             data=None if payload is None else encode(payload),
         )
-        with request.build_opener(request.ProxyHandler({}), _NoRedirect).open(req, timeout=4) as r:
-            if payload is not None:
+        timeout = 8 if path.startswith("states") else 4
+        with request.build_opener(request.ProxyHandler({}), _NoRedirect).open(req, timeout=timeout) as r:
+            raw = r.read(8 * 1024 * 1024)
+            if payload is not None and not want_json:
                 return True
-            return json.loads(r.read(1024 * 1024))
+            if not raw:
+                return {} if (want_json or payload is None) else True
+            return json.loads(raw)
+
+    def _ha_service(self, domain: str, service: str, payload: dict):
+        """Read-only HA service call that returns a response body. Never used for appliance control."""
+        return self._ha_api(f"services/{domain}/{service}?return_response", payload, want_json=True)
 
     def _scan_recipes(self) -> None:
         folder = self.config_dir / "recipes"
@@ -483,6 +525,176 @@ class KitchenService:
         timers.sort(key=lambda t: t.get("end", float("inf")))
         return timers
 
+    def _mark_source(self, name: str, ok: bool) -> None:
+        if ok:
+            self.source_ok_at[name] = int(time.time() * 1000)
+            self.source_errors.discard(name)
+        else:
+            self.source_errors.add(name)
+
+    def _service_response(self, payload, entity_id: str):
+        if not isinstance(payload, dict):
+            return payload
+        sr = payload.get("service_response")
+        if isinstance(sr, dict):
+            if entity_id and entity_id in sr:
+                return sr[entity_id]
+            if len(sr) == 1:
+                return next(iter(sr.values()))
+            return sr
+        return payload
+
+    def _refresh_hq(self, now: dt.datetime) -> None:
+        now_ms = int(time.time() * 1000)
+        day = now.astimezone(TZ).date().isoformat()
+        if not self.has_ha:
+            self.hq = {
+                "calendar": {"status": "preview", "event": "", "events": []},
+                "weather": {"status": "preview", "temp": 36, "text": "Partly cloudy", "high": 42, "low": 28},
+                "todo": {"status": "preview", "count": 0, "items": []},
+                "washer": {"kind": "washer", "label": "Washer", "status": "preview", "state": "Preview", "detail": ""},
+                "dryer": {"kind": "dryer", "label": "Dryer", "status": "preview", "state": "Preview", "detail": ""},
+            }
+            return
+
+        try:
+            states = self._ha_api("states")
+            if isinstance(states, list):
+                self.states_cache = {str(x.get("entity_id")): x for x in states if isinstance(x, dict) and x.get("entity_id")}
+                self.raw_ha.update(self.states_cache)
+        except Exception:
+            states = None
+
+        cache = self.states_cache or {}
+        cal_ent = discover_calendar(
+            cache,
+            self.opts.get("calendar_entity") or self.opts.get("meals_calendar") or self.opts.get("family_calendar") or "",
+        )
+        weather_ent = discover_weather(cache, self.opts.get("weather_entity") or self.opts.get("weather") or "")
+        todo_ent = discover_todo(cache, self.opts.get("todo_entity") or "")
+        washer_ents = discover_laundry(cache, "washer", self.opts.get("washer_entity_prefix") or "")
+        dryer_ents = discover_laundry(cache, "dryer", self.opts.get("dryer_entity_prefix") or "")
+
+        # Calendar: calendar.get_events, Menu: only.
+        cal = {"status": "missing", "event": "", "events": [], "entity": cal_ent}
+        if cal_ent:
+            start = now.astimezone(TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+            try:
+                raw = self._ha_service("calendar", "get_events", {
+                    "entity_id": cal_ent,
+                    "start_date_time": start.isoformat(),
+                    "end_date_time": (start + DAY * 2).isoformat(),
+                })
+                body = self._service_response(raw, cal_ent)
+                events = body.get("events") if isinstance(body, dict) else body
+                if not isinstance(events, list):
+                    events = []
+                menus = menu_events_only(events)
+                today = pick_today_menu(menus, day)
+                title = menu_title((today or {}).get("summary") or "") if today else ""
+                self._mark_source("calendar", True)
+                cal = {
+                    "status": "ok",
+                    "event": title,
+                    "events": [{"summary": menu_title(e.get("summary") or ""), "start": e.get("start")} for e in menus[:6]],
+                    "entity": cal_ent,
+                }
+            except Exception:
+                self._mark_source("calendar", False)
+                last_ok = self.source_ok_at.get("calendar")
+                status = source_status(True, True, last_ok, True, now_ms, CALENDAR_STALE_MS)
+                cal = {"status": status if status != "ok" else "unavailable", "event": "", "events": [], "entity": cal_ent}
+        else:
+            cal = {"status": "missing", "event": "", "events": []}
+        if cal.get("status") in ("unavailable", "missing", "stale"):
+            cal["event"] = ""
+        self.hq["calendar"] = cal
+
+        # Weather: current state + weather.get_forecasts for high/low.
+        weather = {"status": "missing"}
+        if weather_ent:
+            try:
+                w_obj = self.raw_ha.get(weather_ent) or self._ha_api(f"states/{weather_ent}")
+                if isinstance(w_obj, dict):
+                    self.raw_ha[weather_ent] = w_obj
+                state = clean_text((w_obj or {}).get("state"), 32)
+                if state.lower() in ("unavailable", "unknown", ""):
+                    self._mark_source("weather", False)
+                    weather = {"status": "unavailable" if state.lower() == "unavailable" else "unknown", "label": "Weather unavailable"}
+                else:
+                    high = low = None
+                    try:
+                        fc = self._ha_service("weather", "get_forecasts", {"entity_id": weather_ent, "type": "daily"})
+                        high, low = parse_forecast_high_low(self._service_response(fc, weather_ent), day)
+                    except Exception:
+                        high = low = None
+                    temp_s = fmt_temp(w_obj, weather=True)
+                    temp = None
+                    if temp_s:
+                        try:
+                            temp = int(round(float(temp_s.replace("°", "").strip())))
+                        except ValueError:
+                            temp = None
+                    self._mark_source("weather", True)
+                    weather = {
+                        "status": "ok",
+                        "temp": temp,
+                        "text": pretty_state(w_obj),
+                        "high": high,
+                        "low": low,
+                    }
+            except Exception:
+                self._mark_source("weather", False)
+                last_ok = self.source_ok_at.get("weather")
+                status = source_status(True, True, last_ok, True, now_ms, WEATHER_STALE_MS)
+                weather = {"status": "stale" if status == "stale" else "unavailable", "label": "Weather unavailable"}
+        last_ok = self.source_ok_at.get("weather")
+        if weather.get("status") == "ok" and last_ok and now_ms - last_ok > WEATHER_STALE_MS:
+            weather["status"] = "stale"
+            weather["label"] = "Weather stale"
+        self.hq["weather"] = weather
+
+        # Shopping list: todo.get_items, read-only.
+        todo = {"status": "missing", "count": 0, "items": []}
+        if todo_ent:
+            try:
+                raw = self._ha_service("todo", "get_items", {"entity_id": todo_ent})
+                items = todo_items(self._service_response(raw, todo_ent))
+                self._mark_source("todo", True)
+                todo = {"status": "ok" if items else "empty", "count": len(items), "items": items, "entity": todo_ent}
+            except Exception:
+                self._mark_source("todo", False)
+                last_ok = self.source_ok_at.get("todo")
+                status = source_status(True, True, last_ok, True, now_ms, TODO_STALE_MS)
+                todo = {"status": "stale" if status == "stale" else "unavailable", "count": 0, "items": [], "label": "List unavailable"}
+        self.hq["todo"] = todo
+
+        # LocalThings laundry: state reads only.
+        laundry_ok = True
+        for kind, ents in (("washer", washer_ents), ("dryer", dryer_ents)):
+            for eid in ents.values():
+                obj = cache.get(eid) or self.raw_ha.get(eid)
+                if obj is None:
+                    try:
+                        obj = self._ha_api(f"states/{eid}")
+                    except Exception:
+                        obj = None
+                        laundry_ok = False
+                if isinstance(obj, dict):
+                    self.raw_ha[eid] = obj
+            if ents:
+                self._mark_source(kind, laundry_ok or any((self.raw_ha.get(e) or {}).get("state") not in (None, "unavailable") for e in ents.values()))
+            snap = laundry_snapshot(
+                kind, ents, self.raw_ha, self.source_ok_at.get(kind), kind in self.source_errors, now_ms, self.laundry_mem
+            )
+            if not ents:
+                snap = {"kind": kind, "label": "Washer" if kind == "washer" else "Dryer", "status": "missing", "state": ("Washer" if kind == "washer" else "Dryer") + " unavailable", "detail": "Not found"}
+            self.hq[kind] = snap
+        try:
+            self._save_json(self.laundry_file, self.laundry_mem)
+        except Exception:
+            pass
+
     def refresh(self, now: dt.datetime, fetch_cal: bool = False) -> None:
         if self.has_ha:
             tasks: dict[str, str] = {}
@@ -490,6 +702,9 @@ class KitchenService:
                 ent = self.opts.get(k)
                 if ent:
                     tasks[ent] = f"states/{ent}"
+            w_ent = self.opts.get("weather_entity") or self.opts.get("weather")
+            if w_ent:
+                tasks[w_ent] = f"states/{w_ent}"
             if fetch_cal:
                 start = now.astimezone(TZ).replace(hour=0, minute=0, second=0, microsecond=0)
                 q = parse.urlencode({"start": start.isoformat(), "end": (start + DAY * 2).isoformat()})
@@ -524,24 +739,17 @@ class KitchenService:
             bool(self.opts.get("show_event_titles", False)),
         )
 
-        # Weather
-        w_ent = self.opts.get("weather")
-        if self.has_ha and w_ent and w_ent in self.raw_ha:
-            w_obj = self.raw_ha[w_ent]
-            weather = {"temp": fmt_temp(w_obj, weather=True), "condition": pretty_state(w_obj)}
-        else:
-            weather = {"temp": "36°", "condition": "Partly cloudy"} if not self.has_ha else {}
-
         oven = self._oven_snapshot()
-
-        if not self.has_ha and not composed["events"]:
-            composed["events"] = [["All day", "Holiday dinner"]]
+        self._refresh_hq(now)
 
         light_ent = self.opts.get("light")
         light_state = pretty_state(self.raw_ha.get(light_ent, {})).lower() if (self.has_ha and light_ent) else ""
 
-        # Unavailable/unknown oven entities are honest range states, not an HA outage.
-        ha_stale = bool(self.has_ha and (self.errors or oven.get("status") == "stale"))
+        # Oven staleness is independent of weather/calendar/todo/laundry failures.
+        oven_ents = [self.opts.get(k) for k in ("range_status", "range_mode", "range_target") if self.opts.get(k)]
+        oven_failed = bool(oven_ents) and all(e in self.errors for e in oven_ents)
+        ha_stale = bool(self.has_ha and (oven.get("status") == "stale" or oven_failed))
+        weather = self.hq.get("weather") or {}
         snap = {
             **composed,
             "mode": "live" if self.has_ha else "preview",
@@ -549,6 +757,9 @@ class KitchenService:
             "haStale": ha_stale,
             "weather": weather,
             "oven": oven,
+            "hq": copy.deepcopy(self.hq),
+            "favorites": list(self.favorites),
+            "checks": copy.deepcopy(self.checks),
             "timers": self._build_timers_payload(),
             "light": light_state if light_state in ("on", "off") else "",
             "canLight": bool(self.has_ha and light_ent and self.opts.get("controls", True)),
@@ -630,20 +841,17 @@ class KitchenService:
                 tom_titles.append(ROUTES[key][0])
         tomorrow_line = ", ".join(t.replace(" away", "") for t in tom_titles[:3])
 
-        # Weather (always deg F on the Hub)
-        w = st.get("weather") or {}
-        weather = None
-        if w.get("temp"):
-            try:
-                weather = {"temp": int(round(float(str(w["temp"]).replace("°", "").strip()))), "text": w.get("condition", "")}
-            except ValueError:
-                weather = None
-
-        events = st.get("events") or []
-        if self.opts.get("show_event_titles") and events:
-            event = events[0][1]
+        hq = st.get("hq") or self.hq
+        weather = hq.get("weather") if isinstance(hq.get("weather"), dict) else None
+        if weather and weather.get("status") in ("ok", "preview", "stale") and weather.get("temp") is not None:
+            pass
+        elif weather and weather.get("status") in ("unavailable", "missing", "unknown", "stale"):
+            pass
         else:
-            event = EVENT_BY_DAY.get(day, events[0][1] if events and events[0][1] != "Family event" else "")
+            weather = weather or None
+
+        cal = hq.get("calendar") or {}
+        event = cal.get("event") or ""
 
         o = st.get("oven") or {}
         status = str(o.get("status") or "")
@@ -707,6 +915,12 @@ class KitchenService:
             "tomorrowDay": tomorrow,
             "weather": weather,
             "event": event,
+            "calendar": cal,
+            "todo": hq.get("todo") or {},
+            "washer": hq.get("washer") or {},
+            "dryer": hq.get("dryer") or {},
+            "favorites": list(st.get("favorites") or self.favorites),
+            "checks": st.get("checks") or self.checks,
             "meals": meals,
             "tonight": tonight,
             "tomorrow": tomorrow_line,
@@ -724,7 +938,12 @@ class KitchenService:
             "emptyMenu": not meals,
         }
         if full:
-            model["recipes"] = self.recipes_v2
+            recipes = []
+            for rec in self.recipes_v2:
+                item = dict(rec)
+                item["cats"] = recipe_categories(rec)
+                recipes.append(item)
+            model["recipes"] = recipes
             model["routes"] = routes
         return model
 
@@ -915,6 +1134,60 @@ class KitchenService:
 
         if name == "lights.set":
             return self.handle_action("light_on" if detail.get("on") else "light_off")
+
+        if name == "favorite.toggle":
+            rid = detail.get("recipe")
+            if isinstance(rid, str) and rid in ROUTES:
+                rid = self._route_target(rid)[0] or rid
+            if not isinstance(rid, str) or not re.fullmatch(r"\d\d", rid) or rid not in self.book:
+                return False, "Unknown recipe"
+            with self.lock:
+                if rid in self.favorites:
+                    self.favorites = [x for x in self.favorites if x != rid]
+                else:
+                    self.favorites.append(rid)
+                self._save_json(self.favorites_file, {"ids": self.favorites})
+                if req:
+                    self._remember_req(req)
+            self.broadcast("state", self.get_state())
+            return True, "Favorite updated"
+
+        if name == "checks.toggle":
+            rid = detail.get("recipe")
+            part = detail.get("part", 0)
+            idx = detail.get("index")
+            if not isinstance(rid, str) or rid not in self.book:
+                return False, "Unknown recipe"
+            if not isinstance(part, int) or not isinstance(idx, int) or idx < 0:
+                return False, "Bad ingredient"
+            key = f"{rid}.{part}"
+            with self.lock:
+                cur = list(self.checks.get(key) or [])
+                if idx in cur:
+                    cur = [x for x in cur if x != idx]
+                else:
+                    cur.append(idx)
+                    cur.sort()
+                self.checks[key] = cur
+                self._save_json(self.checks_file, self.checks)
+                if req:
+                    self._remember_req(req)
+            self.broadcast("state", self.get_state())
+            return True, "Ingredient updated"
+
+        if name == "checks.reset":
+            rid = detail.get("recipe")
+            part = detail.get("part", 0)
+            if not isinstance(rid, str) or rid not in self.book or not isinstance(part, int):
+                return False, "Unknown recipe"
+            key = f"{rid}.{part}"
+            with self.lock:
+                self.checks.pop(key, None)
+                self._save_json(self.checks_file, self.checks)
+                if req:
+                    self._remember_req(req)
+            self.broadcast("state", self.get_state())
+            return True, "Ingredients reset"
 
         if name in ("recipe.open", "recipe.step", "home"):
             with self.lock:

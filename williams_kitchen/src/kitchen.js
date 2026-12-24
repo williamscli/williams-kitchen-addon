@@ -12,8 +12,13 @@ const I = {
   back: '<svg class="i" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
   cloud: '<svg class="i" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.2 3.4 3.4 0 0 1-.2 6.8z"/></svg>',
   bulb: '<svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M8.5 14.5a6 6 0 1 1 7 0c-.7.6-1 1.200-1 2h-5c0-.8-.3-1.400-1-2z"/></svg>',
-  close: '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  close: '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  heart: '<svg class="i heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>'
 };
+const FILTERS = ['All', 'Favorites', 'Dinner', 'Breakfast', 'Sides', 'Sweets/Drinks'];
+const SCALES = [['0.5', '½×'], ['1', '1×'], ['1.5', '1½×'], ['2', '2×']];
+const FRAC = {'½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1/3, '⅔': 2/3, '⅛': 0.125, '⅜': 0.375, '⅝': 0.625, '⅞': 0.875};
+const GLYPH = [[0.125, '⅛'], [0.25, '¼'], [1/3, '⅓'], [0.375, '⅜'], [0.5, '½'], [0.625, '⅝'], [2/3, '⅔'], [0.75, '¾'], [0.875, '⅞']];
 /* Amounts, times and temperatures read brighter than the words around them. */
 const QTY = /(~?(?:\d[\d,.]*\s?[½¼¾⅓⅔⅛⅜⅝⅞]?|[½¼¾⅓⅔⅛⅜⅝⅞])(?:\s?[–-]\s?(?:\d[\d.]*[½¼¾⅓⅔⅛⅜⅝⅞]?|[½¼¾⅓⅔⅛⅜⅝⅞]))?[\s-]?(?:packed )?(?:cups?|tbsp|tablespoons?|tsp|teaspoons?|lb|pounds?|fl oz|oz|qt|quarts?|cloves?|slices?|sprigs?|seconds?|minutes?|min|hours?|hr|inch(?:es)?|°F)(?![a-z]))/g;
 const rich = t => esc(t).replace(/([≥≤])\s?/g, '$1').replace(QTY, '<b>$1</b>');
@@ -34,6 +39,52 @@ function scale(n, at, size, r, cls) {
 const dial = (label, action, n, at, cls) => '<button class="dial ' + (cls || '') + '" data-a="' + action + '">' + scale(n, at, 256, 105, cls === 'ringing' ? 'ring' : '') + '<span class="cap"><span>' + label + '</span></span></button>';
 const key = (big, small, action, cls) => '<button class="key ' + (cls || '') + '" data-a="' + action + '">' + (big[0] === '<' ? big : '<b class="n">' + big + '</b>') + (small ? '<small>' + small + '</small>' : '') + '</button>';
 
+function parseAmt(tok) {
+  tok = String(tok || '').trim();
+  if (FRAC[tok] != null) return FRAC[tok];
+  let m = /^(\d+)([½¼¾⅓⅔⅛⅜⅝⅞])$/.exec(tok);
+  if (m) return (+m[1]) + FRAC[m[2]];
+  m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(tok);
+  if (m) return (+m[1]) + (+m[2]) / (+m[3]);
+  m = /^(\d+)\/(\d+)$/.exec(tok);
+  if (m) return (+m[1]) / (+m[2]);
+  if (/^\d+(?:\.\d+)?$/.test(tok)) return +tok;
+  return null;
+}
+function formatAmt(n) {
+  if (!(n > 0)) return '0';
+  const whole = Math.floor(n + 1e-9), frac = n - whole;
+  if (frac < 0.04) return String(whole);
+  let best = GLYPH[0], dist = 9;
+  GLYPH.forEach(g => { const d = Math.abs(g[0] - frac); if (d < dist) { dist = d; best = g; } });
+  if (1 - frac < dist) return String(whole + 1);
+  return whole ? (whole + best[1]) : best[1];
+}
+function scaleQty(qty, factor) {
+  const text = String(qty || '');
+  if (!text || factor === 1) return text;
+  if (/%|to taste|as needed|adjust|of roast weight/i.test(text)) return text;
+  return text.replace(/((?:\d+\s+\d+\/\d+)|(?:\d+[½¼¾⅓⅔⅛⅜⅝⅞])|(?:\d+\/\d+)|(?:\d+(?:\.\d+)?)|[½¼¾⅓⅔⅛⅜⅝⅞])(\s*[–-]\s*(?:(?:\d+\s+\d+\/\d+)|(?:\d+[½¼¾⅓⅔⅛⅜⅝⅞])|(?:\d+\/\d+)|(?:\d+(?:\.\d+)?)|[½¼¾⅓⅔⅛⅜⅝⅞]))?(\s*(?:fl oz|cups?|tbsp|tablespoons?|tsp|teaspoons?|lb|pounds?|oz|qt|quarts?|cloves?|slices?|sprigs?|large|medium|small|meatballs?|rolls?|pieces?|leaves|leaf|lemons?|limes?|cakes?|tortillas?|cans?|bags?))/gi, (all, num, range, unit) => {
+    const a = parseAmt(num); if (a == null) return all;
+    let out = formatAmt(a * factor);
+    if (range) {
+      const other = parseAmt(range.replace(/^\s*[–-]\s*/, ''));
+      if (other != null) out += '–' + formatAmt(other * factor);
+    }
+    if (unit) {
+      const u = unit.trim().toLowerCase();
+      const scaled = a * factor;
+      if (u === 'cup' || u === 'cups') unit = scaled <= 1 ? ' cup' : ' cups';
+    }
+    return out + (unit || '');
+  });
+}
+function catsOf(r) {
+  if (r && r.cats && r.cats.length) return r.cats;
+  if (r && r.slot === 'Lunch') return ['Sides'];
+  return r && r.slot ? [r.slot] : [];
+}
+
 function convHint(step, convAuto) {
   if (!step || step.note) return '';
   const text = step.text || '';
@@ -51,7 +102,7 @@ function convHint(step, convAuto) {
 function mount(el, model, opt) {
   opt = opt || {};
   const M = Object.assign({ meals: [], recipes: [], timers: [], photos: 'img/', convAuto: true }, model);
-  const V = { view: 'home', recipe: null, part: {}, pos: {}, sheet: null };
+  const V = { view: 'home', recipe: null, part: {}, pos: {}, sheet: null, filter: 'All', scale: 1 };
   const clock = { server: typeof M.serverNow === 'number' ? M.serverNow : null, perf: performance.now() };
   const now = () => clock.server != null ? clock.server + (performance.now() - clock.perf) : performance.now();
   const route = id => (M.routes && M.routes[id]) || { recipe: id, part: 0 };
@@ -82,11 +133,11 @@ function mount(el, model, opt) {
     if (o && o.status === 'unavailable') {
       return '<div class="at oven off"><div><p class="m">Oven unavailable</p><p class="s">Check the range itself</p></div></div>';
     }
-    if (M.stale || M.haStale) {
-      return '<div class="at oven off"><div><p class="m">Oven disconnected</p><p class="s">Home Assistant is not answering</p></div></div>';
-    }
     if (o && o.status === 'stale') {
       return '<div class="at oven off"><div><p class="m">Oven disconnected</p><p class="s">Last reading is stale</p></div></div>';
+    }
+    if ((M.stale || M.haStale) && !(o && (o.set || o.status === 'off' || o.status === 'ok'))) {
+      return '<div class="at oven off"><div><p class="m">Oven disconnected</p><p class="s">Home Assistant is not answering</p></div></div>';
     }
     if (o && o.status === 'off') {
       return '<div class="at oven off"><p class="m">Oven</p><p class="m q">Off</p></div>';
@@ -109,6 +160,49 @@ function mount(el, model, opt) {
     return h;
   }
 
+  function weatherLine() {
+    const w = M.weather || {};
+    const st = w.status || (w.temp != null ? 'ok' : 'missing');
+    if (st === 'unavailable' || st === 'missing' || st === 'unknown') {
+      return '<p class="at sky bad">' + I.cloud + '<span>Weather unavailable</span></p>';
+    }
+    if (w.temp == null) return '<p class="at sky bad">' + I.cloud + '<span>Weather unavailable</span></p>';
+    const hl = (w.high != null || w.low != null) ? '<span class="hl">H ' + (w.high != null ? w.high : '–') + '°  L ' + (w.low != null ? w.low : '–') + '°</span>' : '';
+    const badge = st === 'stale' ? '<b class="badge">Stale</b>' : '';
+    return '<p class="at sky">' + I.cloud + '<b class="n">' + w.temp + '°</b>' + esc(w.text || '') + hl + badge + '</p>';
+  }
+  function eventLine() {
+    const cal = M.calendar || {};
+    if (cal.status === 'unavailable' || cal.status === 'stale') return '<p class="at event q">Menu calendar unavailable</p>';
+    if (M.event) return '<p class="at event">' + esc(M.event) + '</p>';
+    return '<p class="at event q">No menu event</p>';
+  }
+  function laundryCard(kind) {
+    const x = M[kind] || {};
+    const label = kind === 'washer' ? 'Washer' : 'Dryer';
+    const st = x.status || 'missing';
+    let state = x.state || (label + ' unavailable');
+    if (st === 'unavailable' || st === 'missing') state = label + ' unavailable';
+    if (st === 'unknown') state = label + ' unknown';
+    if (st === 'stale') state = label + ' stale';
+    const detail = (st === 'running' || st === 'done') ? (x.detail || '') : (x.detail && st === 'idle' ? '' : (x.detail || ''));
+    return '<div class="hqcard ' + st + '"><p class="h">' + label + (st === 'stale' || st === 'unavailable' ? ' · ' + st : '') + '</p><p class="b">' + esc(state) + '</p>' + (detail ? '<p class="s">' + esc(detail) + '</p>' : '') + '</div>';
+  }
+  function shopCard() {
+    const t = M.todo || {};
+    const st = t.status || 'missing';
+    let line = 'List unavailable';
+    if (st === 'ok') line = t.count + (t.count === 1 ? ' item' : ' items');
+    else if (st === 'empty') line = 'List empty';
+    else if (st === 'stale') line = 'List stale';
+    else if (st === 'preview') line = 'No list';
+    return '<button class="hqcard shop" data-a="sheet:shop"><p class="h">Shopping</p><p class="b">' + esc(line) + '</p></button>';
+  }
+  function favs() { return (M.favorites || []).map(id => rec(id)).filter(Boolean); }
+  function heartBtn(id, on) {
+    return '<button class="heartbtn' + (on ? ' on' : '') + '" data-a="fav:' + id + '" aria-label="Favorite">' + I.heart + '</button>';
+  }
+
   function home() {
     const d = new Date(now()), h = d.getHours() + d.getMinutes() / 60;
     const meals = M.meals || [];
@@ -116,21 +210,36 @@ function mount(el, model, opt) {
     const T = M.timers || [];
     const act = m => m.recipe ? 'data-a="open:' + m.recipe + '"' : 'disabled';
     const empty = !meals.length;
+    const F = favs();
     return (next ? '<button class="hero" ' + act(next) + ' style="' + photo(next.photo, 'hero') + '"><span class="t"><span class="slot">' + next.slot + (next.time ? ', ' + next.time : '') + '</span><span class="dish" data-hero>' + esc(next.title) + '</span></span></button>' : '<div class="hero empty"><span class="t"><span class="slot">Today</span><span class="dish">No menu for today</span></span></div>')
       + banners()
       + '<p class="at date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</p><time class="at clock n" data-clock>' + hm(d) + '</time>'
-      + (M.weather ? '<p class="at sky">' + I.cloud + '<b class="n">' + M.weather.temp + '°</b>' + esc(M.weather.text) + '</p>' : '')
-      + (M.event ? '<p class="at event">' + esc(M.event) + '</p>' : '')
-      + '<i class="rule" style="left:36px;top:300px;width:320px"></i>'
+      + weatherLine()
+      + eventLine()
       + ovenBlock()
+      + '<div class="at hqrow">' + shopCard() + laundryCard('washer') + laundryCard('dryer') + '</div>'
       + '<p class="at cap-t">Timer</p><div class="at keys">' + [5, 10, 20].map(m => key('' + m, 'min', 'quick:' + m)).join('') + key(chimeOn ? 'On' : 'Off', 'chime', 'chime', chimeOn ? 'on' : '') + (M.lights && M.lights.show ? key(I.bulb, '', 'lights', M.lights.on ? 'on' : '') : '') + '</div>'
       + (T.length ? '<div class="at also timers' + (T.length > 2 ? ' many' : '') + '">' + T.map(timer).join('') + '</div>'
         : empty ? '<div class="at also"><p class="empty-note">No meals planned for this day.</p></div>'
         : '<div class="at also">' + rest.map(m => '<button class="m1" ' + act(m) + '>' + (m.photo ? '<i style="' + photo(m.photo, 'thumb') + '"></i>' : '') + '<span><span class="slot">' + m.slot + (m.time ? ', ' + m.time : '') + '</span><span class="dish" data-shrink="27,21">' + esc(m.title) + '</span></span></button>').join('') + '</div>')
-      + (T.length ? '<div class="at notes slim">' + key('All', (M.recipes || []).length, 'sheet:recipes', 's') + '</div>'
-        : '<div class="at notes">' + (M.tonight ? '<button class="note" data-a="sheet:prep"><p class="h cold">Tonight</p><p class="b" data-shrink="21,18">' + esc(M.tonight) + '</p></button>' : '')
-        + (M.tomorrow ? '<button class="note" data-a="sheet:recipes"><p class="h">Tomorrow</p><p class="b" data-shrink="21,18">' + esc(M.tomorrow) + '</p></button>' : '')
-        + key('All', (M.recipes || []).length, 'sheet:recipes', 's') + '</div>') + SAFETY();
+      + (F.length ? '<div class="at favrow"><p class="h">Favorites</p>' + F.slice(0, 3).map(r => '<button class="favchip" data-a="open:' + r.id + '"><span>' + esc(r.short || r.title) + '</span></button>').join('') + '</div>' : '')
+      + '<div class="at notes">' + (M.tonight && !T.length ? '<button class="note" data-a="sheet:prep"><p class="h cold">Tonight</p><p class="b" data-shrink="21,18">' + esc(M.tonight) + '</p></button>' : '')
+      + '<button class="note recipes-jump" data-a="library"><p class="h">Recipes</p><p class="b">Browse all ' + (M.recipes || []).length + '</p></button></div>' + SAFETY();
+  }
+
+  function library() {
+    const fav = {}; (M.favorites || []).forEach(id => { fav[id] = 1; });
+    const filter = V.filter || 'All';
+    const list = (M.recipes || []).filter(r => {
+      if (filter === 'All') return true;
+      if (filter === 'Favorites') return !!fav[r.id];
+      return catsOf(r).indexOf(filter) >= 0;
+    });
+    return banners()
+      + '<div class="at bar-top lib"><button class="key s" data-a="home">' + I.back + '</button><span class="libttl">Recipes</span></div>'
+      + '<div class="at chips">' + FILTERS.map(f => '<button class="chip' + (f === filter ? ' on' : '') + '" data-a="filter:' + f + '">' + f + '</button>').join('') + '</div>'
+      + '<div class="at cards">' + (list.length ? list.map(r => '<div class="card"><button class="cardmain" data-a="open:' + r.id + '"><span class="slot">' + esc((r.cats || catsOf(r)).join(' · ')) + '</span><span class="dish">' + esc(r.short || r.title) + '</span></button>' + heartBtn(r.id, !!fav[r.id]) + '</div>').join('') : '<p class="empty-note">No recipes in this filter.</p>') + '</div>'
+      + SAFETY();
   }
 
   function place(p, i) {
@@ -152,9 +261,11 @@ function mount(el, model, opt) {
     const hint = convHint(s, M.convAuto), st = (s.timers || [])[0];
     const mins = st && st.min / 60, big = st && (mins >= 60 ? +(mins / 60).toFixed(1) : +mins.toFixed(1)), unit = mins >= 60 ? 'hr' : 'min';
     const stage = s.note ? 'Good to know' : (g.stage || 'Method').replace(/\s*\([^)]*\)$/, '');
+    const favOn = (M.favorites || []).indexOf(r.id) >= 0;
     return '<div class="at side ' + (r.photo ? '' : 'plain') + '" style="' + photo(r.photo, 'side') + '"></div>'
       + banners()
       + '<div class="at bar-top">' + key(I.back, '', 'home', 's') + '<button class="ttl" ' + (r.parts.length > 1 ? 'data-a="sheet:parts"' : 'disabled') + '><span class="d" data-shrink="32,24">' + esc(r.short || r.title) + '</span>' + (r.parts.length > 1 ? '<span class="p">' + esc(p.short || p.name) + ', part ' + (pi + 1) + ' of ' + r.parts.length + '</span>' : '') + '</button>'
+      + heartBtn(r.id, favOn)
       + '<button class="txt" data-a="sheet:ingredients"><span>Ingredients</span></button><button class="txt" data-a="sheet:temps"><span>Temps</span></button></div>'
       + '<div class="at stage"><span>' + esc(stage) + '</span>' + (s.note ? '' : '<b class="n">' + g.at + ' of ' + g.n + (s.cont ? ', continued' : '') + '</b>') + '</div>'
       + '<div class="at step ' + (s.note ? 'aside' : '') + (T.length > 2 ? ' short' : '') + '"><p data-fit>' + (s.lead ? '<b class="lead">' + esc(s.lead) + '.</b> ' : '') + rich(s.text) + '</p>' + hint + '</div>'
@@ -166,7 +277,22 @@ function mount(el, model, opt) {
   function sheet() {
     const [k, a] = V.sheet.split(':'); let t = '', b = '';
     if (k === 'parts') { const r = rec(V.recipe); t = r.short || r.title; b = r.parts.map((p, i) => '<button class="row ' + (i === (V.part[r.id] || 0) ? 'now' : '') + '" data-a="part:' + i + '"><span class="f">' + esc(p.short || p.name) + '</span><span class="g">' + p.steps.filter(x => !x.note && !x.cont).length + ' steps</span></button>').join(''); }
-    if (k === 'ingredients') { let g = null; t = 'Ingredients'; b = cur().p.ingredients.map(x => { const h = x.group !== g && x.group && !/^ingredients/i.test(x.group) ? '<p class="grp">' + esc(x.group) + '</p>' : ''; g = x.group; return h + '<div class="row"><span class="k">' + esc(x.qty) + '</span><span>' + esc(x.name) + '</span></div>'; }).join(''); }
+    if (k === 'ingredients') {
+      const c = cur(); let g = null; t = 'Ingredients';
+      const checked = ((M.checks || {})[c.r.id + '.' + c.pi] || []);
+      b = '<div class="scaler">' + SCALES.map(s => '<button class="chip' + (+s[0] === +V.scale ? ' on' : '') + '" data-a="scale:' + s[0] + '">' + s[1] + '</button>').join('')
+        + '<button class="chip" data-a="resetchecks">Reset</button></div>'
+        + c.p.ingredients.map((x, i) => { const h = x.group !== g && x.group && !/^ingredients/i.test(x.group) ? '<p class="grp">' + esc(x.group) + '</p>' : ''; g = x.group; const on = checked.indexOf(i) >= 0; return h + '<button class="row check' + (on ? ' on' : '') + '" data-a="check:' + i + '"><span class="k">' + esc(scaleQty(x.qty, +V.scale || 1)) + '</span><span>' + esc(x.name) + '</span></button>'; }).join('');
+    }
+    if (k === 'shop') {
+      t = 'Shopping list';
+      const items = ((M.todo || {}).items) || [];
+      const st = (M.todo || {}).status;
+      if (st === 'unavailable' || st === 'missing') b = '<div class="row q">Shopping list unavailable</div>';
+      else if (st === 'stale') b = '<div class="row q">Shopping list stale</div>';
+      else if (!items.length) b = '<div class="row q">Shopping list empty</div>';
+      else b = items.map(x => '<div class="row"><span>' + esc(x.summary) + '</span></div>').join('');
+    }
     if (k === 'temps') { t = 'Temperatures'; b = cur().r.targets.map(x => '<div class="row"><span class="k dim">' + esc(x.name) + '</span><span>' + rich(x.rule) + '</span></div>').join(''); }
     if (k === 'prep') { t = 'Prep and thaw'; b = (M.prep || []).map(x => '<div class="row"><span>' + esc(x) + '</span></div>').join(''); }
     if (k === 'recipes') { t = 'Recipes'; let d = ''; b = (M.recipes || []).slice().sort((x, y) => (x.on + x.ord < y.on + y.ord ? -1 : 1)).map(r => { const h = r.on !== d ? '<p class="grp"' + (r.on === iso(new Date(now())) ? ' data-today' : '') + '>' + new Date(r.on + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</p>' : ''; d = r.on; return h + '<button class="row" data-a="open:' + r.id + '"><span class="f">' + esc(r.short || r.title) + '</span><span class="g">' + esc(r.slot || '') + '</span></button>'; }).join(''); }
@@ -202,7 +328,7 @@ function mount(el, model, opt) {
     let h;
     if (alarm) h = up(alarm);
     else if (V.view === 'night') h = '<button class="at night" data-a="home"><span class="c n" data-clock>' + hm(new Date(now())) + '</span><span class="m">' + esc(M.tomorrow || '') + '</span></button>';
-    else h = (V.view === 'recipe' ? reader() : home()) + (V.sheet ? sheet() : '');
+    else h = (V.view === 'recipe' ? reader() : V.view === 'library' ? library() : home()) + (V.sheet ? sheet() : '');
     el.innerHTML = h;
     const p = el.querySelector('[data-fit]');
     if (p) for (let z = 54; z >= 30; z -= 2) { p.style.fontSize = z + 'px'; const c = p.parentNode; if (c.scrollHeight <= c.clientHeight && c.scrollWidth <= c.clientWidth) break; }
@@ -265,6 +391,28 @@ function mount(el, model, opt) {
   const act = {
     open(id) { const rt = route(id), r = rec(id); if (!r) return; V.recipe = r.id; if (rt.part) V.part[r.id] = rt.part; V.view = 'recipe'; V.sheet = null; tell('recipe.open', { recipe: id }); },
     home() { V.view = 'home'; V.sheet = null; tell('home'); },
+    library() { V.view = 'library'; V.sheet = null; },
+    filter(name) { V.filter = name; V.view = 'library'; },
+    fav(id) {
+      const ids = M.favorites || [];
+      M.favorites = ids.indexOf(id) >= 0 ? ids.filter(x => x !== id) : ids.concat([id]);
+      tell('favorite.toggle', { recipe: id });
+    },
+    scale(n) { V.scale = +n || 1; V.sheet = 'ingredients'; },
+    check(i) {
+      const c = cur(); const key = c.r.id + '.' + c.pi;
+      M.checks = M.checks || {};
+      const curc = (M.checks[key] || []).slice();
+      const n = +i;
+      M.checks[key] = curc.indexOf(n) >= 0 ? curc.filter(x => x !== n) : curc.concat([n]);
+      tell('checks.toggle', { recipe: c.r.id, part: c.pi, index: n });
+    },
+    resetchecks() {
+      const c = cur();
+      M.checks = M.checks || {};
+      delete M.checks[c.r.id + '.' + c.pi];
+      tell('checks.reset', { recipe: c.r.id, part: c.pi });
+    },
     close() { V.sheet = null; notice = ''; },
     sheet(k) { V.sheet = k; sheetScroll = 0; },
     part(i) { V.part[V.recipe] = +i; V.sheet = null; const k = V.recipe + '.' + (+i); tell('recipe.step', { recipe: V.recipe, part: +i, step: V.pos[k] == null ? firstStep(rec(V.recipe).parts[+i]) : V.pos[k] }); },
@@ -286,6 +434,7 @@ function mount(el, model, opt) {
     if (alarm && performance.now() - alarmAt < GUARD_MS) return;
     const raw = b.dataset.a; const [f, ...a] = raw.split(':');
     if (f === 'rename') { act.rename(a[0], a.slice(1).join(':')); render(); return; }
+    if (f === 'filter') { act.filter(a.join(':')); render(); return; }
     if (act[f]) { act[f](...a); render(); }
   });
   const beat = setInterval(() => {

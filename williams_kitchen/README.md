@@ -1,6 +1,11 @@
-# Williams Kitchen v2.1.0: timer trust, honest states, and a public-safe recipe reader
+# Williams Kitchen v2.2.0: recipe library, favorites, and read-only Kitchen HQ widgets
 
-v2.1.0 keeps the luxury 1024×600 Nest Hub UI and the v2.0.1 indoor LG oven Recipe 01, and makes timers, oven readings, and taps trustworthy.
+v2.2.0 keeps the luxury 1024×600 Nest Hub UI, trusted timers, and the v2.0.1 indoor LG oven Recipe 01, and adds a recipe library, persistent favorites, and honest read-only Home Assistant widgets.
+
+- Browse all 21 recipes from Home, with All / Favorites / Dinner / Breakfast / Sides / Sweets/Drinks chips and a ♥ favorite toggle. Favorites persist in `/data/favorites.json` across KeepCast recasts.
+- Home shows Menu: calendar events only, weather with high/low, a read-only shopping list, and LocalThings washer/dryer status. Each source has its own freshness. Unavailable sources never fake Off, Done, or a holiday title.
+- Recipe reader: checkable ingredients with Reset, ½× / 1× / 1½× / 2× US-unit scaling, and one primary timer per step.
+- Calendar, weather, shopping, and laundry are read-only. The add-on never operates the oven, washer, or dryer and never writes calendar events.
 
 - `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events`, and posts taps to `POST /api/action`.
 - Every `/api/model` and SSE payload includes `serverNow` (epoch ms). The page counts with `performance.now()` plus that server clock, so Hub clock skew cannot turn a 5-minute timer into 17:34.
@@ -12,7 +17,7 @@ v2.1.0 keeps the luxury 1024×600 Nest Hub UI and the v2.0.1 indoor LG oven Reci
 - If the LG oven entity is `unavailable` or `unknown`, the screen says **Oven unavailable**, never **Oven Off**. If Home Assistant stops answering, the oven reading is marked disconnected instead of keeping an old setpoint.
 - Recipe 01 remains the indoor LG oven reverse sear: pull both pieces at 138–140°F, then verify BOTH ≥145°F + ≥3 min rest.
 
-Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py`
+Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py`
 
 ---
 
@@ -67,9 +72,11 @@ screens:
 ## Optional Live Home Assistant Wiring
 
 In **Add-on Configuration**, wire any entities you already have (leave blank to omit):
-- `weather`: e.g. `weather.forecast_home`
-- `family_calendar`: Family calendar entity ID
+- `weather` / `weather_entity`: e.g. `weather.forecast_home` (blank auto-discovers the first `weather.*`)
+- `family_calendar` / `calendar_entity`: calendar used for **Menu:** events only
 - `meals_calendar`: optional dedicated Meals calendar entity ID
+- `todo_entity`: shopping/grocery `todo.*` (blank auto-discovers a shopping or grocery list)
+- `washer_entity_prefix` / `dryer_entity_prefix`: optional LocalThings prefixes; blank auto-discovers washer/dryer entities
 - `range_status`, `range_mode`, `range_target`: LG ThinQ entities for the range
 - `timer_one` … `timer_four`: optional HA `timer.*` helpers (shown if something else starts them; the add-on keeps its own 4 timers)
 - `light`: optional kitchen `light.*` toggle
@@ -103,5 +110,5 @@ python3 book.py /path/to/recipes book.json
 
 ## Local Tests
 ```bash
-python3 -B -m unittest -v test_kitchen.py test_timers.py
+python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py
 ```

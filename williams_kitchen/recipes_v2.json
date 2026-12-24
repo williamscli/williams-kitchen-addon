@@ -129,7 +129,7 @@
       "day": "2026-12-23"
      },
      {
-      "n": 1,
+      "n": 8,
       "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
@@ -143,7 +143,7 @@
       ]
      },
      {
-      "n": 2,
+      "n": 9,
       "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
@@ -151,7 +151,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 10,
       "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
@@ -159,7 +159,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 11,
       "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
@@ -167,7 +167,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 12,
       "stage": "Temper and season (12:15–12:30 PM)",
       "lead": null,
       "cont": false,
@@ -175,7 +175,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 13,
       "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
@@ -183,7 +183,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 14,
       "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
@@ -191,7 +191,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 15,
       "stage": "Preheat and start sides (12:30–1:00 PM)",
       "lead": null,
       "cont": false,
@@ -199,7 +199,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 16,
       "stage": "Low oven roast (~1:00–1:15 PM)",
       "lead": null,
       "cont": false,
@@ -207,7 +207,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 17,
       "stage": "Low oven roast (~1:00–1:15 PM)",
       "lead": null,
       "cont": false,
@@ -215,7 +215,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 18,
       "stage": "Low oven roast (~1:00–1:15 PM)",
       "lead": null,
       "cont": false,
@@ -223,7 +223,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 19,
       "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
@@ -231,7 +231,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 20,
       "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
@@ -245,7 +245,7 @@
       ]
      },
      {
-      "n": 3,
+      "n": 21,
       "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
@@ -253,7 +253,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 22,
       "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
@@ -267,7 +267,7 @@
       ]
      },
      {
-      "n": 5,
+      "n": 23,
       "stage": "Pull and rest (138–140°F)",
       "lead": null,
       "cont": false,
@@ -281,7 +281,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 24,
       "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
@@ -289,7 +289,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 25,
       "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
@@ -297,7 +297,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 26,
       "stage": "Roast vegetables (~5:00–5:40 PM)",
       "lead": null,
       "cont": false,
@@ -311,7 +311,7 @@
       ]
      },
      {
-      "n": 1,
+      "n": 27,
       "stage": "500°F crust blast (~5:40–5:55 PM)",
       "lead": null,
       "cont": false,
@@ -319,7 +319,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 28,
       "stage": "500°F crust blast (~5:40–5:55 PM)",
       "lead": null,
       "cont": false,
@@ -327,7 +327,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 29,
       "stage": "500°F crust blast (~5:40–5:55 PM)",
       "lead": null,
       "cont": false,
@@ -335,7 +335,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 30,
       "stage": "500°F crust blast (~5:40–5:55 PM)",
       "lead": null,
       "cont": false,
@@ -349,7 +349,7 @@
       ]
      },
      {
-      "n": 1,
+      "n": 31,
       "stage": "Safety verification (~5:55 PM)",
       "lead": null,
       "cont": false,
@@ -357,7 +357,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 32,
       "stage": "Safety verification (~5:55 PM)",
       "lead": null,
       "cont": false,
@@ -365,17 +365,26 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 33,
       "stage": "Safety verification (~5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Rest at least 3 minutes after both pieces reach ≥145°F (5–10 minutes preferred for the smaller roast).",
+      "text": "Rest at least 3 minutes after both pieces reach ≥145°F.",
       "timers": [
        {
         "min": 180,
         "max": 180,
         "label": "3 minutes"
-       },
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "stage": "Safety verification (~5:55 PM)",
+      "lead": null,
+      "cont": true,
+      "text": "Optional longer rest: 5–10 minutes preferred for the smaller roast. Both pieces must already read ≥145°F.",
+      "timers": [
        {
         "min": 300,
         "max": 600,
@@ -390,7 +399,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 34,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -398,7 +407,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 35,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -406,7 +415,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 36,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -414,7 +423,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 37,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -422,7 +431,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 38,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -430,7 +439,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 39,
       "stage": "Carve and present (6:00 PM)",
       "lead": null,
       "cont": false,
@@ -781,7 +790,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 7,
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
@@ -789,7 +798,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 8,
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
@@ -797,7 +806,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 9,
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
@@ -811,7 +820,7 @@
       ]
      },
      {
-      "n": 4,
+      "n": 10,
       "stage": "Air Fry crisp finish",
       "lead": null,
       "cont": false,
@@ -819,7 +828,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 11,
       "stage": "Maple-Dijon glaze",
       "lead": null,
       "cont": false,
@@ -827,7 +836,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 12,
       "stage": "Maple-Dijon glaze",
       "lead": null,
       "cont": false,
@@ -841,7 +850,7 @@
       ]
      },
      {
-      "n": 3,
+      "n": 13,
       "stage": "Maple-Dijon glaze",
       "lead": null,
       "cont": false,
@@ -849,7 +858,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 14,
       "stage": "Maple-Dijon glaze",
       "lead": null,
       "cont": false,
@@ -857,7 +866,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 15,
       "stage": "Maple-Dijon glaze",
       "lead": null,
       "cont": false,
@@ -1050,7 +1059,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 10,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1058,7 +1067,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 11,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1066,7 +1075,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 12,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1074,7 +1083,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 13,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1082,7 +1091,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 14,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1090,7 +1099,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 15,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1104,7 +1113,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 16,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1112,7 +1121,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 17,
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
@@ -1120,7 +1129,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 18,
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
@@ -1128,7 +1137,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 19,
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
@@ -1136,7 +1145,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 20,
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
@@ -1144,7 +1153,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 21,
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
@@ -1291,6 +1300,9 @@
     "name": "Alcohol",
     "rule": "None in sauces, custards, extracts or desserts"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -1472,7 +1484,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 7,
       "stage": "Assemble the custard",
       "lead": null,
       "cont": false,
@@ -1480,7 +1492,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 8,
       "stage": "Assemble the custard",
       "lead": null,
       "cont": false,
@@ -1488,7 +1500,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 9,
       "stage": "Assemble the custard",
       "lead": null,
       "cont": false,
@@ -1496,7 +1508,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 10,
       "stage": "Assemble the custard",
       "lead": null,
       "cont": false,
@@ -1504,7 +1516,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 11,
       "stage": "Assemble the custard",
       "lead": null,
       "cont": false,
@@ -1518,7 +1530,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 12,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1526,7 +1538,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 13,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1534,7 +1546,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 14,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1542,7 +1554,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 15,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1550,7 +1562,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 16,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1558,7 +1570,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 17,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1566,7 +1578,7 @@
       "timers": []
      },
      {
-      "n": 7,
+      "n": 18,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1574,7 +1586,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 19,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1582,7 +1594,7 @@
       "timers": []
      },
      {
-      "n": 9,
+      "n": 20,
       "stage": "Assemble the split casserole",
       "lead": null,
       "cont": false,
@@ -1813,7 +1825,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 11,
       "stage": "Final garnish",
       "lead": null,
       "cont": false,
@@ -1821,7 +1833,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 12,
       "stage": "Final garnish",
       "lead": null,
       "cont": false,
@@ -1829,7 +1841,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 13,
       "stage": "Final garnish",
       "lead": null,
       "cont": false,
@@ -1837,7 +1849,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 14,
       "stage": "Final garnish",
       "lead": null,
       "cont": false,
@@ -1845,7 +1857,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 15,
       "stage": "Final garnish",
       "lead": null,
       "cont": false,
@@ -2100,6 +2112,10 @@
     "name": "Alcohol",
     "rule": "None: use alcohol-free vanilla flavoring, not vanilla extract"
    }
+  ],
+  "cats": [
+   "Breakfast",
+   "Sweets/Drinks"
   ]
  },
  {
@@ -2315,13 +2331,22 @@
       "stage": "",
       "lead": "Sweat the aromatics (10–12 min, medium-low)",
       "cont": false,
-      "text": "Melt 2 tbsp butter with 2 tbsp olive oil. Cook the 2 cups minced yellow onion 8 min until translucent and sweet. Add the 10 cloves minced garlic and 2 tsp ground fennel seed for 60 sec. Spread on a shallow plate and chill briefly.",
+      "text": "Melt 2 tbsp butter with 2 tbsp olive oil. Cook the 2 cups minced yellow onion 8 min until translucent and sweet.",
       "timers": [
        {
         "min": 480,
         "max": 480,
         "label": "8 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 1,
+      "stage": "",
+      "lead": "Sweat the aromatics (10–12 min, medium-low)",
+      "cont": true,
+      "text": "Add the 10 cloves minced garlic and 2 tsp ground fennel seed for 60 sec. Spread on a shallow plate and chill briefly.",
+      "timers": [
        {
         "min": 60,
         "max": 60,
@@ -2380,13 +2405,22 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Roast for a Maillard crust (16–22 min per load, actual 425°F convection). Roast two racks at a time; swap racks and rotate pans after 10 min.",
+      "text": "Roast for a Maillard crust (16–22 min per load, actual 425°F convection). Roast two racks at a time.",
       "timers": [
        {
         "min": 960,
         "max": 1320,
         "label": "16–22 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "",
+      "lead": null,
+      "cont": true,
+      "text": "Swap racks and rotate pans after 10 min. Keep the oven at 425°F convection.",
+      "timers": [
        {
         "min": 600,
         "max": 600,
@@ -2399,13 +2433,22 @@
       "stage": "",
       "lead": null,
       "cont": true,
-      "text": "Check from 15 min, probing the largest meatballs through the center. Pull each load only at 165°F; rest 3–5 min. Roast the third tray separately and keep it refrigerated while waiting.",
+      "text": "Check from 15 min, probing the largest meatballs through the center. Pull each load only at 165°F.",
       "timers": [
        {
         "min": 900,
         "max": 900,
         "label": "15 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "",
+      "lead": null,
+      "cont": true,
+      "text": "Rest 3–5 min. Roast the third tray separately and keep it refrigerated while waiting. Hold 165°F.",
+      "timers": [
        {
         "min": 180,
         "max": 300,
@@ -2617,7 +2660,7 @@
     ],
     "steps": [
      {
-      "n": 6,
+      "n": 1,
       "stage": "",
       "lead": "Flavor base",
       "cont": false,
@@ -2645,7 +2688,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 2,
       "stage": "",
       "lead": "Recover the fond",
       "cont": false,
@@ -2653,7 +2696,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 3,
       "stage": "",
       "lead": "Reduce (40–50 min)",
       "cont": false,
@@ -2675,7 +2718,7 @@
       ]
      },
      {
-      "n": 9,
+      "n": 4,
       "stage": "",
       "lead": "Finish and split",
       "cont": false,
@@ -3157,6 +3200,9 @@
     "name": "Hot holding",
     "rule": "≥140°F · —"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -3589,13 +3635,22 @@
       "stage": "Steps",
       "lead": "Carnitas edges",
       "cont": false,
-      "text": "Spread tonight's 2.3 lb pork on two sheet pans; toss with 1 tbsp oil. Broil one pan at a time, 6–8 inches from the element, 3–5 min; toss and broil 2–3 min more, watching closely.",
+      "text": "Spread tonight's 2.3 lb pork on two sheet pans; toss with 1 tbsp oil. Broil one pan at a time, 6–8 inches from the element, 3–5 min.",
       "timers": [
        {
         "min": 180,
         "max": 300,
         "label": "3–5 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "stage": "Steps",
+      "lead": "Carnitas edges",
+      "cont": true,
+      "text": "Toss and broil 2–3 min more, watching closely.",
+      "timers": [
        {
         "min": 120,
         "max": 180,
@@ -3662,6 +3717,9 @@
     "name": "Hot holding",
     "rule": "≥140°F · —"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  },
  {
@@ -4040,7 +4098,7 @@
     ],
     "steps": [
      {
-      "n": 4,
+      "n": 1,
       "stage": "",
       "lead": "Cook barley separately (25–35 min)",
       "cont": false,
@@ -4048,7 +4106,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 2,
       "stage": "",
       "lead": "Vegetable base (8–10 min)",
       "cont": false,
@@ -4064,7 +4122,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 3,
       "stage": "",
       "lead": "Second savory layer (8–10 min)",
       "cont": false,
@@ -4078,7 +4136,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 4,
       "stage": "",
       "lead": "Combine and reheat (15–20 min)",
       "cont": false,
@@ -4092,7 +4150,7 @@
       ]
      },
      {
-      "n": 8,
+      "n": 5,
       "stage": "",
       "lead": "Finish with brightness",
       "cont": false,
@@ -4120,6 +4178,9 @@
     "name": "Hot holding",
     "rule": "≥140°F · —"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  },
  {
@@ -4688,7 +4749,7 @@
     ],
     "steps": [
      {
-      "n": 4,
+      "n": 1,
       "stage": "Steps",
       "lead": "Prep chicken",
       "cont": false,
@@ -4696,22 +4757,40 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 2,
       "stage": "Steps",
       "lead": "Convection roast (22–30 min, actual 425°F)",
       "cont": false,
-      "text": "Roast on two racks; rotate and swap pans after 12–15 min. Probe the thickest thighs from 20 min. Target 175°F for tenderness (165°F minimum). If cooked but pale, broil 1–3 min.",
+      "text": "Roast on two racks; rotate and swap pans after 12–15 min.",
       "timers": [
        {
         "min": 720,
         "max": 900,
         "label": "12–15 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "Steps",
+      "lead": "Convection roast (22–30 min, actual 425°F)",
+      "cont": true,
+      "text": "Probe the thickest thighs from 20 min. Target 175°F for tenderness (165°F minimum).",
+      "timers": [
        {
         "min": 1200,
         "max": 1200,
         "label": "20 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "Steps",
+      "lead": "Convection roast (22–30 min, actual 425°F)",
+      "cont": true,
+      "text": "If cooked but pale, broil 1–3 min. Keep 165°F minimum.",
+      "timers": [
        {
         "min": 60,
         "max": 180,
@@ -4720,7 +4799,7 @@
       ]
      },
      {
-      "n": 6,
+      "n": 3,
       "stage": "Steps",
       "lead": "Golden rice",
       "cont": false,
@@ -4752,13 +4831,22 @@
       "stage": "Steps",
       "lead": null,
       "cont": true,
-      "text": "Add the 3½ cups low-sodium chicken stock, ¾ tsp fine sea salt and 1 bay leaf; boil, cover tightly, cook on low 15–17 min. Rest covered off heat 10 min; fluff and finish with the 1 tbsp fresh lemon juice.",
+      "text": "Add the 3½ cups low-sodium chicken stock, ¾ tsp fine sea salt and 1 bay leaf; boil, cover tightly, cook on low 15–17 min.",
       "timers": [
        {
         "min": 900,
         "max": 1020,
         "label": "15–17 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "stage": "Steps",
+      "lead": null,
+      "cont": true,
+      "text": "Rest covered off heat 10 min; fluff and finish with the 1 tbsp fresh lemon juice.",
+      "timers": [
        {
         "min": 600,
         "max": 600,
@@ -4767,7 +4855,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 4,
       "stage": "Steps",
       "lead": "White sauce",
       "cont": false,
@@ -4789,7 +4877,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 5,
       "stage": "Steps",
       "lead": "Salad",
       "cont": false,
@@ -4805,7 +4893,7 @@
       "timers": []
      },
      {
-      "n": 9,
+      "n": 6,
       "stage": "Steps",
       "lead": "Rest, slice, reserve",
       "cont": false,
@@ -4938,6 +5026,9 @@
     "name": "Hot holding",
     "rule": "≥140°F · —"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -5753,6 +5844,9 @@
     "name": "Pizza stone",
     "rule": "610–635°F"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -6021,7 +6115,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 3,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6029,7 +6123,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 4,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6043,7 +6137,7 @@
       ]
      },
      {
-      "n": 3,
+      "n": 5,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6051,7 +6145,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 6,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6065,7 +6159,7 @@
       ]
      },
      {
-      "n": 5,
+      "n": 7,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6079,7 +6173,7 @@
       ]
      },
      {
-      "n": 6,
+      "n": 8,
       "stage": "Cilantro-lime rice · 25 min",
       "lead": null,
       "cont": false,
@@ -6093,7 +6187,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 9,
       "stage": "Reheat and crisp the pulled pork · 15–25 min",
       "lead": null,
       "cont": false,
@@ -6101,7 +6195,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 10,
       "stage": "Reheat and crisp the pulled pork · 15–25 min",
       "lead": null,
       "cont": false,
@@ -6109,7 +6203,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 11,
       "stage": "Reheat and crisp the pulled pork · 15–25 min",
       "lead": "Option A · LG Air Fry",
       "cont": false,
@@ -6123,17 +6217,26 @@
       ]
      },
      {
-      "n": 4,
+      "n": 12,
       "stage": "Reheat and crisp the pulled pork · 15–25 min",
       "lead": "Option B · High broiler (preferred for this quantity)",
       "cont": false,
-      "text": "spread pork on one or two rimmed sheet pans 5–7 in below the broiler. Broil 3–5 min, toss, broil 2–3 min more. Watch constantly at the end.",
+      "text": "Spread pork on one or two rimmed sheet pans 5–7 in below the broiler. Broil 3–5 min.",
       "timers": [
        {
         "min": 180,
         "max": 300,
         "label": "3–5 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "stage": "Reheat and crisp the pulled pork · 15–25 min",
+      "lead": "Option B · High broiler (preferred for this quantity)",
+      "cont": true,
+      "text": "Toss, broil 2–3 min more. Watch constantly at the end.",
+      "timers": [
        {
         "min": 120,
         "max": 180,
@@ -6142,7 +6245,7 @@
       ]
      },
      {
-      "n": 5,
+      "n": 13,
       "stage": "Reheat and crisp the pulled pork · 15–25 min",
       "lead": null,
       "cont": false,
@@ -6156,7 +6259,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 14,
       "stage": "Warm beans · 8 min",
       "lead": null,
       "cont": false,
@@ -6184,7 +6287,7 @@
       "timers": []
      },
      {
-      "n": 6,
+      "n": 15,
       "stage": "Char the corn · 6–8 min",
       "lead": null,
       "cont": false,
@@ -6212,7 +6315,7 @@
       "timers": []
      },
      {
-      "n": 7,
+      "n": 16,
       "stage": "Build the bowls",
       "lead": null,
       "cont": false,
@@ -6245,6 +6348,9 @@
     "name": "Fridge",
     "rule": "≤40°F"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -6709,7 +6815,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 7,
       "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6717,7 +6823,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 8,
       "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6725,7 +6831,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 9,
       "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6733,7 +6839,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 10,
       "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6741,7 +6847,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 11,
       "stage": "B. The Scarlet Garden · Household mocktail (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6761,7 +6867,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 12,
       "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
@@ -6777,7 +6883,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 13,
       "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
@@ -6785,7 +6891,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 14,
       "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
@@ -6793,7 +6899,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 15,
       "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
@@ -6801,7 +6907,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 16,
       "stage": "C. The Winter Reserve · alcohol-free cranberry smash (3 drinks)",
       "lead": null,
       "cont": false,
@@ -6815,7 +6921,7 @@
       "timers": []
      },
      {
-      "n": 1,
+      "n": 17,
       "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6823,7 +6929,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 18,
       "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6839,7 +6945,7 @@
       "timers": []
      },
      {
-      "n": 3,
+      "n": 19,
       "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6847,7 +6953,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 20,
       "stage": "D. The Midnight Spark · Kids' fizz (2 drinks)",
       "lead": null,
       "cont": false,
@@ -6887,6 +6993,9 @@
     "name": "Fridge",
     "rule": "≤40°F"
    }
+  ],
+  "cats": [
+   "Dinner"
   ]
  },
  {
@@ -7130,7 +7239,7 @@
       "day": "2026-12-27"
      },
      {
-      "n": 1,
+      "n": 10,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7139,7 +7248,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 2,
+      "n": 11,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7154,7 +7263,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 3,
+      "n": 12,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7169,7 +7278,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 4,
+      "n": 13,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7184,7 +7293,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 5,
+      "n": 14,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7193,7 +7302,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 6,
+      "n": 15,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7202,7 +7311,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 7,
+      "n": 16,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7220,7 +7329,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 8,
+      "n": 17,
       "stage": "Egg Bake No. 2 · The New Year's Sunrise (Fri Jan 1)",
       "lead": null,
       "cont": false,
@@ -7236,7 +7345,7 @@
       "day": "2027-01-01"
      },
      {
-      "n": 1,
+      "n": 18,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7244,7 +7353,7 @@
       "timers": []
      },
      {
-      "n": 2,
+      "n": 19,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7258,7 +7367,7 @@
       ]
      },
      {
-      "n": 3,
+      "n": 20,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7266,7 +7375,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 21,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7280,7 +7389,7 @@
       ]
      },
      {
-      "n": 5,
+      "n": 22,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7294,7 +7403,7 @@
       ]
      },
      {
-      "n": 6,
+      "n": 23,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7308,7 +7417,7 @@
       ]
      },
      {
-      "n": 7,
+      "n": 24,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7316,7 +7425,7 @@
       "timers": []
      },
      {
-      "n": 8,
+      "n": 25,
       "stage": "Morning-of baking (both)",
       "lead": null,
       "cont": false,
@@ -7494,13 +7603,22 @@
       "stage": "Chili steps",
       "lead": "Aromatics · 8 min",
       "cont": false,
-      "text": "Medium heat; the 2 medium yellow onions, 1 large red bell pepper and 1 large green bell pepper (diced); 6–8 min until soft and lightly golden. The 6–8 cloves minced garlic in the last 60 sec.",
+      "text": "Medium heat; the 2 medium yellow onions, 1 large red bell pepper and 1 large green bell pepper (diced); 6–8 min until soft and lightly golden.",
       "timers": [
        {
         "min": 360,
         "max": 480,
         "label": "6–8 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "stage": "Chili steps",
+      "lead": "Aromatics · 8 min",
+      "cont": true,
+      "text": "The 6–8 cloves minced garlic in the last 60 sec.",
+      "timers": [
        {
         "min": 60,
         "max": 60,
@@ -7567,13 +7685,22 @@
       "stage": "Chili steps",
       "lead": "Simmer · 45–60 min",
       "cont": false,
-      "text": "Lid partly ajar. After 25–30 min add the 2¾ cups drained beans (one 15 oz can kidney beans and one 15 oz can black beans, rinsed); simmer 20–30 min more until the sauce clings. Gentle bubbles, not a rolling boil.",
+      "text": "Lid partly ajar. After 25–30 min add the 2¾ cups drained beans (one 15 oz can kidney beans and one 15 oz can black beans, rinsed).",
       "timers": [
        {
         "min": 1500,
         "max": 1800,
         "label": "25–30 min"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "Chili steps",
+      "lead": "Simmer · 45–60 min",
+      "cont": true,
+      "text": "Simmer 20–30 min more until the sauce clings. Gentle bubbles, not a rolling boil.",
+      "timers": [
        {
         "min": 1200,
         "max": 1800,
@@ -7834,6 +7961,9 @@
     "name": "Cornbread center",
     "rule": "200–205°F"
    }
+  ],
+  "cats": [
+   "Breakfast"
   ]
  },
  {
@@ -7965,6 +8095,10 @@
     "name": "Refrigerator",
     "rule": "≤40°F · Refrigerate leftovers within 2 hours"
    }
+  ],
+  "cats": [
+   "Breakfast",
+   "Sweets/Drinks"
   ]
  },
  {
@@ -8136,7 +8270,7 @@
     ],
     "steps": [
      {
-      "n": 3,
+      "n": 1,
       "stage": "",
       "lead": "Prep the bread",
       "cont": false,
@@ -8144,7 +8278,7 @@
       "timers": []
      },
      {
-      "n": 4,
+      "n": 2,
       "stage": "",
       "lead": "Layer the cheese",
       "cont": false,
@@ -8152,7 +8286,7 @@
       "timers": []
      },
      {
-      "n": 5,
+      "n": 3,
       "stage": "",
       "lead": "Griddle low and slow",
       "cont": false,
@@ -8178,6 +8312,9 @@
     "name": "Grilled cheese",
     "rule": "Cheese fully melted · Deep golden crust"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  },
  {
@@ -8286,6 +8423,10 @@
     "name": "Cold board items",
     "rule": "≤40°F · Set out just before lunch"
    }
+  ],
+  "cats": [
+   "Sides",
+   "Sweets/Drinks"
   ]
  },
  {
@@ -8357,13 +8498,22 @@
       "stage": "",
       "lead": "Reheat",
       "cont": false,
-      "text": "Bake the covered casserole for 15–20 minutes, until the center reads 165°F. Remove the foil for the last 3 minutes to re-crisp the top.",
+      "text": "Bake the covered casserole for 15–20 minutes, until the center reads 165°F.",
       "timers": [
        {
         "min": 900,
         "max": 1200,
         "label": "15–20 minutes"
-       },
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "stage": "",
+      "lead": "Reheat",
+      "cont": true,
+      "text": "Remove the foil for the last 3 minutes to re-crisp the top. Center stays 165°F.",
+      "timers": [
        {
         "min": 180,
         "max": 180,
@@ -8405,6 +8555,9 @@
     "name": "Refrigerator",
     "rule": "≤40°F · Keep casserole covered until reheating"
    }
+  ],
+  "cats": [
+   "Breakfast"
   ]
  },
  {
@@ -8499,6 +8652,10 @@
     "name": "Toast",
     "rule": "Golden · Butter while warm"
    }
+  ],
+  "cats": [
+   "Breakfast",
+   "Sweets/Drinks"
   ]
  },
  {
@@ -8617,6 +8774,9 @@
     "name": "Refrigerator",
     "rule": "≤40°F · Keep eggs cold until cooking"
    }
+  ],
+  "cats": [
+   "Breakfast"
   ]
  },
  {
@@ -8704,6 +8864,9 @@
     "name": "Bagels",
     "rule": "Toasted golden · Split before toasting"
    }
+  ],
+  "cats": [
+   "Breakfast"
   ]
  },
  {
@@ -8822,6 +8985,9 @@
     "name": "Salad",
     "rule": "Cold · Dress just before serving"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  },
  {
@@ -8950,13 +9116,22 @@
       "stage": "",
       "lead": "Cook the pancakes",
       "cont": false,
-      "text": "Pour about ⅓ cup batter per pancake. Cook 2–3 minutes until bubbles form and the edges look set, then flip and cook 1–2 minutes more until golden and the center springs back.",
+      "text": "Pour about ⅓ cup batter per pancake. Cook 2–3 minutes until bubbles form and the edges look set.",
       "timers": [
        {
         "min": 120,
         "max": 180,
         "label": "2–3 minutes"
-       },
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "stage": "",
+      "lead": "Cook the pancakes",
+      "cont": true,
+      "text": "Flip and cook 1–2 minutes more until golden and the center springs back.",
+      "timers": [
        {
         "min": 60,
         "max": 120,
@@ -8992,6 +9167,10 @@
     "name": "Pancake center",
     "rule": "Set · Springs back when pressed"
    }
+  ],
+  "cats": [
+   "Breakfast",
+   "Sweets/Drinks"
   ]
  },
  {
@@ -9091,6 +9270,9 @@
     "name": "Any deli meat (optional)",
     "rule": "165°F · Steaming hot before serving to the household"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  },
  {
@@ -9239,6 +9421,9 @@
     "name": "Leftover soup",
     "rule": "165°F · Steaming, at a brief boil"
    }
+  ],
+  "cats": [
+   "Sides"
   ]
  }
 ]
