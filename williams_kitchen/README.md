@@ -1,0 +1,115 @@
+# Williams Kitchen v2.3.1: Full Guide recipe details on the Nest Hub reader
+
+v2.3.1 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores the full recipe details for all 21 recipes.
+
+- Browse all 21 recipes from Home, with All / Favorites / Dinner / Breakfast / Sides / Sweets/Drinks chips and a ♥ favorite toggle. Favorites persist in `/data/favorites.json` across KeepCast recasts.
+- Home shows Menu: calendar events only, weather with high/low, a read-only shopping list, and LocalThings washer/dryer status. Each source has its own freshness. Unavailable sources never fake Off, Done, or a holiday title.
+- Recipe reader tabs: **Steps**, **Ingredients**, and **Full Guide**. Steps and Ingredients show the active part's mise en place, overview, and oven note. Full Guide includes at-a-glance, safety, oven settings, salt calculator, timelines, contingency, leftovers, plating, equipment, and nutrition, with jump pills for Timeline, Safety, Oven & Prep, and Contingency & Plating.
+- Recipe reader: checkable ingredients with Reset, ½× / 1× / 1½× / 2× US-unit scaling, and one primary timer per step.
+- Calendar, weather, shopping, and laundry are read-only. The add-on never operates the oven, washer, or dryer and never writes calendar events.
+
+- `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events`, and posts taps to `POST /api/action`.
+- Every `/api/model` and SSE payload includes `serverNow` (epoch ms). The page counts with `performance.now()` plus that server clock, so Hub clock skew cannot turn a 5-minute timer into 17:34.
+- The add-on owns up to **4** timers under `/data`. All 4 stay visible. A fifth start is refused with “Four timers are running” and nothing is deleted.
+- The page chooses each timer id, retries failed taps, and never drops a timer because a start response was lost.
+- Recipe-step timers take the step or part name. Quick 5/10/20 min timers stay one tap; tap a timer to rename it with Rice, Pasta, Oven, Sauce, Rest, or Veg.
+- A live finish shows **Check \<Name\>** with Done and +2 min, and ignores taps for 0.8 s. After a KeepCast recast, a finished timer shows a quiet banner (`\<Name\> finished X min ago`) instead of a blocking alarm.
+- Optional local chime (off until you tap Chime on). Finish also fires Home Assistant event `williams_kitchen_timer_finished` so an automation can alert a phone or a speaker that is not the kitchen Hub. The add-on never sends TTS to the Nest Hub.
+- If the LG oven entity is `unavailable` or `unknown`, the screen says **Oven unavailable**, never **Oven Off**. If Home Assistant stops answering, the oven reading is marked disconnected instead of keeping an old setpoint.
+- Recipe 01 remains the indoor LG oven reverse sear: pull both pieces at 138–140°F, then verify BOTH ≥145°F + ≥3 min rest.
+
+Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py`
+
+---
+
+# Williams Kitchen — Nest Hub Home Assistant Add-on
+
+A unified **1024×600** landscape kitchen dashboard and messy-hands recipe reader for a **1st-gen Google Nest Hub** via **KeepCast** (`mode: url`).
+
+- Photography, Newsreader + Geist, and the 256 px Next dial stay on device. Fonts are bundled; there are no CDN calls and no `backdrop-filter`.
+- Server-Sent Events (`GET /events`) push live updates, with a 15 s heartbeat and polling fallback.
+- Active timers and the open recipe step survive KeepCast reloads and add-on restarts.
+- Inside Home Assistant OS/Supervised the add-on authenticates with `SUPERVISOR_TOKEN`. No Home Assistant token is sent to the Nest Hub.
+
+## 3-Step Install
+
+### 1. Install the Add-on (or run in Docker)
+**Home Assistant OS / Supervised:**
+1. Add `https://github.com/williamscli/williams-kitchen-addon` under **Settings → Add-ons → Add-on Store → ⋮ → Repositories**.
+2. Click **Williams Kitchen → Install → Start** (enable **Start on boot** & **Watchdog**).
+3. Open **`http://<HA-IP>:8099/`**. Preview Mode works out of the box; Live HA Mode starts when weather, calendar, or oven entity IDs are filled in.
+
+**Standalone Docker alternative:**
+```bash
+cd williams_kitchen
+docker build -t williams-kitchen .
+docker run -d --name williams-kitchen -p 8099:8099 \
+  -e HA_URL="http://<HA-IP>:8123" \
+  -e HA_TOKEN="<your-long-lived-token>" \
+  -v $(pwd)/data:/data \
+  --restart unless-stopped williams-kitchen
+```
+
+### 2. Run Step 0 Touch Test in KeepCast First
+Open **KeepCast → `keepcast.yaml`** and temporarily set `mode: url`:
+```yaml
+screens:
+  kitchen:
+    mode: url
+    url: "http://<HA-IP>:8099/touch-test"
+    reload_minutes: 360
+```
+Tap the giant box on the physical Nest Hub to confirm taps register, the viewport is **1024×600**, and FPS is smooth.
+
+### 3. Switch KeepCast to the Full Kitchen Hub
+```yaml
+screens:
+  kitchen:
+    mode: url
+    url: "http://<HA-IP>:8099/"
+    reload_minutes: 360
+```
+
+## Optional Live Home Assistant Wiring
+
+In **Add-on Configuration**, wire any entities you already have (leave blank to omit):
+- `weather` / `weather_entity`: e.g. `weather.forecast_home` (blank auto-discovers the first `weather.*`)
+- `family_calendar` / `calendar_entity`: calendar used for **Menu:** events only
+- `meals_calendar`: optional dedicated Meals calendar entity ID
+- `todo_entity`: shopping/grocery `todo.*` (blank auto-discovers a shopping or grocery list)
+- `washer_entity_prefix` / `dryer_entity_prefix`: optional LocalThings prefixes; blank auto-discovers washer/dryer entities
+- `range_status`, `range_mode`, `range_target`: LG ThinQ entities for the range
+- `timer_one` … `timer_four`: optional HA `timer.*` helpers (shown if something else starts them; the add-on keeps its own 4 timers)
+- `light`: optional kitchen `light.*` toggle
+- `conv_auto_conversion`: `true` shows **enter +25°** on real convection steps; `false` shows **enter exact**
+
+Example automation (phone or a speaker that is not the kitchen Hub):
+```yaml
+alias: Kitchen timer finished
+trigger:
+  - platform: event
+    event_type: williams_kitchen_timer_finished
+action:
+  - service: notify.mobile_app_phone
+    data:
+      title: "Check {{ trigger.event.data.label }}"
+      message: "Kitchen timer finished"
+```
+
+> **LG ThinQ note:** the official integration exposes set temperature, mode, and state — not live cavity temperature. The dashboard labels the readout as **Set temp**. If the entity is unavailable, the Hub says **Oven unavailable**.
+
+## Food safety
+- **Recipe 01 (Standing Rib Roast, 12 lb default):** indoor LG oven reverse sear for both butcher-split pieces. Pull each piece at **138–140°F**, rest, blast, then verify **BOTH** pieces **≥145°F** + ≥3 min rest.
+- **Recipe 16:** **160°F** firm curds for plain scrambled eggs. Egg bakes, poultry, and reheats stay **≥165°F**.
+- Shared collection is shellfish-free and alcohol-free. Use pasteurized dairy.
+- **100% US units.**
+
+## Updating Recipes
+```bash
+python3 book.py /path/to/recipes book.json
+```
+
+## Local Tests
+```bash
+python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py
+```

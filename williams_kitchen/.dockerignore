@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!src/
+!src/**
+!server.py
+!book.py
+!build.py
+!hq.py
+!plan.json
+!book.json
+!routes.json
+!recipes_v2.json
+!recipe_details.json

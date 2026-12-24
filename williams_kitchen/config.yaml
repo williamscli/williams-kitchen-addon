@@ -1,0 +1,67 @@
+name: Williams Kitchen
+version: "2.3.1"
+slug: williams_kitchen
+description: "v2.3 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, Full Guide recipe details, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
+url: https://github.com/williamscli/williams-kitchen-addon
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: Kitchen Nest Hub display (KeepCast mode url)
+map:
+  - type: config
+    read_only: true
+options:
+  allowed_clients: ""
+  ha_url: ""
+  ha_token: ""
+  weather: ""
+  weather_entity: ""
+  family_calendar: ""
+  meals_calendar: ""
+  calendar_entity: ""
+  todo_entity: ""
+  washer_entity_prefix: ""
+  dryer_entity_prefix: ""
+  show_event_titles: false
+  range_status: ""
+  range_mode: ""
+  range_target: ""
+  timer_one: ""
+  timer_two: ""
+  timer_three: ""
+  timer_four: ""
+  light: ""
+  conv_auto_conversion: true
+  controls: true
+  preview_fallback: true
+schema:
+  allowed_clients: "str?"
+  ha_url: "str?"
+  ha_token: "password?"
+  weather: "str?"
+  weather_entity: "str?"
+  family_calendar: "str?"
+  meals_calendar: "str?"
+  calendar_entity: "str?"
+  todo_entity: "str?"
+  washer_entity_prefix: "str?"
+  dryer_entity_prefix: "str?"
+  show_event_titles: bool
+  range_status: "str?"
+  range_mode: "str?"
+  range_target: "str?"
+  timer_one: "str?"
+  timer_two: "str?"
+  timer_three: "str?"
+  timer_four: "str?"
+  light: "str?"
+  conv_auto_conversion: bool
+  controls: bool
+  preview_fallback: bool
