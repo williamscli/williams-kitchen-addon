@@ -146,6 +146,9 @@
 .kitchen .heartbtn.on svg{fill:currentColor}
 .kitchen .bar-top.lib{width:952px}
 .kitchen .libttl{font:300 42px/48px var(--serif);margin-left:18px}
+.kitchen .syncline{flex:1;min-width:0;margin:0 16px 0 24px;font-size:18px;line-height:24px;color:var(--ink-2);text-align:right;white-space:normal;overflow:hidden;max-height:72px}
+.kitchen .syncline .badge{margin:0 6px 0 0}
+.kitchen .chip.refresh{flex:none;margin-left:auto}
 .kitchen .chips{left:var(--margin);top:108px;right:var(--margin);display:flex;flex-wrap:wrap;gap:10px}
 .kitchen .chip{min-height:76px;padding:0 18px;background:var(--tone-2);color:var(--ink);font-size:22px;display:flex;align-items:center}
 .kitchen .chip.on{background:var(--bone);color:var(--on-bone)}

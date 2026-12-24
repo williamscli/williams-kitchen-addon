@@ -117,7 +117,7 @@ function mount(el, model, opt) {
   const photo = (name, kind) => name ? 'background-image:url(' + (M.photoUrl ? M.photoUrl(name, kind) : M.photos + name + '-' + kind + '.webp') + ')' : '';
   const timer = t => '<button class="timer" data-a="timer:' + t.id + '"><span class="l">' + esc(t.label) + '</span><span class="c n" data-t="' + t.id + '">' + left((t.end - now()) / 1000) + '</span><span class="bar"><u data-b="' + t.id + '"></u></span></button>';
   const UNTIL = { Breakfast: 10, Lunch: 14, Dinner: 20.5 };
-  const SAFETY = () => '<footer class="safety"><span>Beef <b>≥145° + 3 min</b></span><span>Ground <b>≥160°</b></span><span>Poultry <b>≥165°</b></span><span>Conv. <b>' + (M.convAuto === false ? 'exact' : '+25°') + '</b></span><b class="ok">Shellfish-free</b><b class="ok">Alcohol-free</b></footer>';
+  const SAFETY = () => '<footer class="safety"><span>Beef <b>≥145° + 3 min</b></span><span>Ground <b>≥160°</b></span><span>Poultry <b>≥165°</b></span><span>Conv. <b>' + (M.convAuto === false ? 'exact' : '+25°') + '</b></span>' + ((M.recipeSync || {}).source === 'synced' ? '' : '<b class="ok">Shellfish-free</b><b class="ok">Alcohol-free</b>') + '</footer>';
 
   function syncClock(m) {
     if (m && typeof m.serverNow === 'number') {
@@ -228,6 +228,21 @@ function mount(el, model, opt) {
       + '<button class="note recipes-jump" data-a="library"><p class="h">Recipes</p><p class="b">Browse all ' + (M.recipes || []).length + '</p></button></div>' + SAFETY();
   }
 
+  /* Last-synced time, "Bundled", or an honest error badge. */
+  function syncLine() {
+    const s = M.recipeSync || {};
+    const synced = s.source === 'synced';
+    let when = '';
+    if (synced && s.lastSync) {
+      const d = new Date(s.lastSync);
+      when = (iso(d) === iso(new Date(now())) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ') + hm(d) + (d.getHours() < 12 ? ' AM' : ' PM');
+    }
+    const base = synced ? (when ? 'Synced ' + when : 'Synced recipes') : 'Bundled';
+    if (s.syncing) return '<p class="syncline">Refreshing…</p>';
+    if (s.error) return '<p class="syncline"><b class="badge">Sync error</b> ' + esc(base) + ' · ' + esc(s.error) + '</p>';
+    return '<p class="syncline">' + esc(base) + '</p>';
+  }
+
   function library() {
     const fav = {}; (M.favorites || []).forEach(id => { fav[id] = 1; });
     const filter = V.filter || 'All';
@@ -237,7 +252,7 @@ function mount(el, model, opt) {
       return catsOf(r).indexOf(filter) >= 0;
     });
     return banners()
-      + '<div class="at bar-top lib"><button class="key s" data-a="home">' + I.back + '</button><span class="libttl">Recipes</span></div>'
+      + '<div class="at bar-top lib"><button class="key s" data-a="home">' + I.back + '</button><span class="libttl">Recipes</span>' + syncLine() + '<button class="chip refresh" data-a="refresh">Refresh</button></div>'
       + '<div class="at chips">' + FILTERS.map(f => '<button class="chip' + (f === filter ? ' on' : '') + '" data-a="filter:' + f + '">' + f + '</button>').join('') + '</div>'
       + '<div class="at cards">' + (list.length ? list.map(r => '<div class="card"><button class="cardmain" data-a="open:' + r.id + '"><span class="slot">' + esc((r.cats || catsOf(r)).join(' · ')) + '</span><span class="dish">' + esc(r.short || r.title) + '</span></button>' + heartBtn(r.id, !!fav[r.id]) + '</div>').join('') : '<p class="empty-note">No recipes in this filter.</p>') + '</div>'
       + SAFETY();
@@ -255,7 +270,7 @@ function mount(el, model, opt) {
     for (let i = 0; i < p.steps.length; i++) if (!p.steps[i].day || p.steps[i].day >= today) return i;
     return 0;
   }
-  const cur = () => { const r = rec(V.recipe), pi = V.part[r.id] || 0, p = r.parts[pi], k = r.id + '.' + pi; if (V.pos[k] == null) V.pos[k] = firstStep(p); return { r, pi, p, k, i: V.pos[k], s: p.steps[V.pos[k]] }; };
+  const cur = () => { const r = rec(V.recipe), pi = Math.min(V.part[r.id] || 0, r.parts.length - 1), p = r.parts[pi], k = r.id + '.' + pi; V.part[r.id] = pi; if (V.pos[k] == null) V.pos[k] = firstStep(p); else V.pos[k] = Math.min(V.pos[k], p.steps.length - 1); return { r, pi, p, k, i: V.pos[k], s: p.steps[V.pos[k]] }; };
   const guideOf = r => (r && r.guide) || {};
   function tabs(active, wide) {
     return '<div class="at tabs' + (wide ? ' wide' : '') + '">' + [['steps', 'Steps'], ['ingredients', 'Ingredients'], ['guide', 'Full Guide']].map(t => '<button class="tab' + (t[0] === active ? ' on' : '') + '" data-a="tab:' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
@@ -384,6 +399,7 @@ function mount(el, model, opt) {
     const ilist = el.querySelector('.inglist');
     if (ilist) V.ingScroll = ilist.scrollTop;
     markFinished();
+    if (V.view === 'recipe' && !rec(V.recipe)) { V.view = 'home'; V.sheet = null; }
     const liveAlarm = (M.timers || []).filter(t => (t.finished_at || t.end <= now()) && !t._quiet)[0] || null;
     if (liveAlarm && (!alarm || alarm.id !== liveAlarm.id)) alarmAt = performance.now();
     alarm = liveAlarm;
@@ -467,6 +483,7 @@ function mount(el, model, opt) {
     open(id) { const rt = route(id), r = rec(id); if (!r) return; V.recipe = r.id; if (rt.part) V.part[r.id] = rt.part; V.view = 'recipe'; V.sheet = null; V.tab = 'steps'; V.guideScroll = 0; V.ingScroll = 0; tell('recipe.open', { recipe: id }); },
     home() { V.view = 'home'; V.sheet = null; tell('home'); },
     library() { V.view = 'library'; V.sheet = null; },
+    refresh() { M.recipeSync = Object.assign({}, M.recipeSync, { syncing: true }); tell('recipes.refresh'); },
     filter(name) { V.filter = name; V.view = 'library'; },
     fav(id) {
       const ids = M.favorites || [];

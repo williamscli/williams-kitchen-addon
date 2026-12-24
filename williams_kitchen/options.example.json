@@ -21,5 +21,8 @@
   "light": "",
   "conv_auto_conversion": true,
   "controls": true,
-  "preview_fallback": true
+  "preview_fallback": true,
+  "recipe_sync_url": "",
+  "recipe_sync_interval_min": 30,
+  "recipe_sync_token": ""
 }

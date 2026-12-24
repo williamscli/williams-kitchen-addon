@@ -258,7 +258,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.3.2"', cfg)
+        self.assertIn('version: "2.4.0"', cfg)
 
     def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")

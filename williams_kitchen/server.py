@@ -9,11 +9,13 @@ Key capabilities:
 - Fires Home Assistant event williams_kitchen_timer_finished (never Nest Hub TTS)
 - Auto-detects SUPERVISOR_TOKEN inside Home Assistant OS / Supervised (no long-lived token needed),
   falls back to HA_URL/HA_TOKEN for standalone Docker, or runs cleanly in Preview Mode out of the box.
+- Live Recipe Sync: /data/recipes/ overlay, URL pull and token-protected POST /api/recipes/sync
 - Zero secrets hardcoded or ever sent to the browser.
 """
 import copy
 import datetime as dt
 import hashlib
+import hmac
 import ipaddress
 import json
 import math
@@ -28,6 +30,7 @@ from pathlib import Path
 from urllib import parse, request
 from zoneinfo import ZoneInfo
 
+import overlay
 from book import compile_book, encode, version
 from build import STATIC_TYPES, load, render, render_touch_test, static_path
 from hq import (
@@ -77,6 +80,7 @@ DAY = dt.timedelta(days=1)
 ROUTES = load("routes.json")
 SEED = load("book.json")
 PLAN = load("plan.json")
+BUNDLED = {"recipes": RECIPES_V2, "details": RECIPE_DETAILS, "plan": PLAN}
 SLOTS = ["breakfast", "lunch", "dinner"]
 ENTITY_KEYS = (
     "weather",
@@ -238,8 +242,8 @@ class KitchenService:
 
         self.book = SEED
         self.version = version(self.book)
-        self.plan = PLAN
         self.lock = threading.RLock()
+        self._init_recipe_sync()
         self.subscribers: list[queue.Queue] = []
         self.raw_ha: dict = {}
         self.ha_ok_at: dict[str, int] = {}
@@ -257,7 +261,6 @@ class KitchenService:
         self.resume_state: dict = self._load_json(self.resume_file, {})
         self.next_timer_id = 101
         self._migrate_timers()
-        self.recipes_v2 = RECIPES_V2
         self.lost_since: int | None = None
         self.ha_lost_since: int | None = None
         self.last_finish_event: dict | None = None
@@ -333,6 +336,136 @@ class KitchenService:
     def _ha_service(self, domain: str, service: str, payload: dict):
         """Read-only HA service call that returns a response body. Never used for appliance control."""
         return self._ha_api(f"services/{domain}/{service}?return_response", payload, want_json=True)
+
+    # ---- Live Recipe Sync ----
+    def _init_recipe_sync(self) -> None:
+        self.recipes_dir = self.data_dir / "recipes"
+        self.sync_url = str(self.opts.get("recipe_sync_url") or "").strip()
+        self.sync_token = str(self.opts.get("recipe_sync_token") or "").strip()
+        try:
+            self.sync_interval_min = max(0, int(self.opts.get("recipe_sync_interval_min", 30)))
+        except (TypeError, ValueError):
+            self.sync_interval_min = 30
+        self.apply_lock = threading.Lock()  # one writer/reloader at a time
+        self.pulling = threading.Lock()  # one URL pull at a time
+        self.push_count = 0
+        self.next_pull = time.monotonic()
+        self.sync_file = self.data_dir / "recipe_sync.json"
+        saved = self._load_json(self.sync_file, {})
+        saved = saved if isinstance(saved, dict) else {}
+        self.sync_state = {k: saved.get(k) for k in ("lastSync", "lastAttempt", "via", "error")}
+        if not (self.sync_url or self.sync_token):
+            self.sync_state["error"] = None  # sync switched off: drop the old badge
+        self.files_sig = overlay.signature(self.recipes_dir)
+        self.catalog = overlay.Catalog(self.recipes_dir, BUNDLED)
+
+    def recipe_sync_status(self) -> dict:
+        cat = self.catalog
+        return {
+            **self.sync_state,
+            "source": "synced" if cat.synced else "bundled",
+            "error": self.sync_state.get("error") or cat.error,
+            "syncing": self.pulling.locked(),
+            "urlConfigured": bool(self.sync_url),
+        }
+
+    def reload_recipes(self) -> None:
+        """Hot-swap the in-memory catalog from disk and recompose the menu (no HA calls)."""
+        self.files_sig = overlay.signature(self.recipes_dir)
+        cat = overlay.Catalog(self.recipes_dir, BUNDLED)
+        with self.lock:
+            self.catalog = cat
+            if self.snapshot:
+                self.snapshot.update(compose_menu(
+                    dt.datetime.now(TZ), cat.plan, self.cals["meals"], self.cals["family"],
+                    cat.ids, bool(self.opts.get("show_event_titles", False)),
+                ))
+
+    def _record_sync(self, via: str, err: str | None) -> None:
+        now_ms = int(time.time() * 1000)
+        self.sync_state["lastAttempt"] = now_ms
+        self.sync_state["error"] = err
+        if not err:
+            self.sync_state.update(lastSync=now_ms, via=via)
+        try:
+            self._save_json(self.sync_file, self.sync_state)
+        except OSError:
+            pass
+
+    def apply_bundle(self, bundle: dict, via: str) -> None:
+        """Write an already validated bundle and reload. Caller holds apply_lock."""
+        overlay.write_bundle(self.recipes_dir, bundle)
+        self.reload_recipes()
+        self._record_sync(via, None)
+
+    def push_recipes(self, raw: bytes) -> tuple[int, dict]:
+        with self.apply_lock:
+            try:
+                bundle = overlay.validate_bundle(overlay.parse_json(raw))
+                self.apply_bundle(bundle, "push")
+                self.push_count += 1
+                status, body = 200, {"ok": True, "recipes": len(self.catalog.recipes), "version": self.catalog.version}
+            except overlay.BundleError as exc:
+                self._record_sync("push", str(exc))
+                status, body = 400, {"ok": False, "error": str(exc)}
+            except OSError:
+                self._record_sync("push", "Could not save recipes")
+                status, body = 500, {"ok": False, "error": "Could not save recipes"}
+        self.broadcast("state", self.get_state())
+        return status, body
+
+    def _pull(self) -> None:
+        """Fetch recipe_sync_url and apply it. Caller holds self.pulling; released here."""
+        try:
+            pushes = self.push_count
+            bundle = err = None
+            try:
+                bundle = overlay.validate_bundle(overlay.parse_json(overlay.fetch(self.sync_url)))
+            except overlay.BundleError as exc:
+                err = str(exc)
+            except Exception:
+                err = "Sync failed"
+            with self.apply_lock:
+                # A push that landed while we were downloading is newer: keep it.
+                if pushes == self.push_count:
+                    try:
+                        if bundle:
+                            self.apply_bundle(bundle, "url")
+                        else:
+                            self._record_sync("url", err)
+                    except OSError:
+                        self._record_sync("url", "Could not save recipes")
+            if self.sync_state.get("error"):
+                print(f"Recipe sync failed (keeping last good recipes): {self.sync_state['error']}", flush=True)
+        finally:
+            self.pulling.release()
+            self.broadcast("state", self.get_state())
+
+    def start_pull(self) -> bool:
+        """Pull in the background so a slow download never blocks a tap."""
+        if not self.sync_url or not self.pulling.acquire(blocking=False):
+            return False
+        self.next_pull = time.monotonic() + self.sync_interval_min * 60
+        threading.Thread(target=self._pull, daemon=True).start()
+        return True
+
+    def sync_tick(self) -> None:
+        """Called from the background loop: hand-edited overlay files, then scheduled pulls."""
+        if overlay.signature(self.recipes_dir) != self.files_sig and self.apply_lock.acquire(blocking=False):
+            try:
+                self.reload_recipes()
+            finally:
+                self.apply_lock.release()
+            self.broadcast("state", self.get_state())
+        if self.sync_interval_min and time.monotonic() >= self.next_pull:
+            self.start_pull()
+
+    def refresh_recipes(self) -> str:
+        with self.apply_lock:
+            self.reload_recipes()
+        started = self.start_pull()
+        self.broadcast("state", self.get_state())
+        return "Refreshing recipes" if started or self.pulling.locked() else "Recipes reloaded"
 
     def _scan_recipes(self) -> None:
         folder = self.config_dir / "recipes"
@@ -733,10 +866,10 @@ class KitchenService:
 
         composed = compose_menu(
             now,
-            self.plan,
+            self.catalog.plan,
             self.cals["meals"],
             self.cals["family"],
-            self.book,
+            self.catalog.ids,
             bool(self.opts.get("show_event_titles", False)),
         )
 
@@ -792,16 +925,25 @@ class KitchenService:
             snap["now"] = snap["serverNow"]
             return snap
 
-    def _route_target(self, key: str) -> tuple[str | None, int]:
-        if key in ROUTE_TARGET:
-            return ROUTE_TARGET[key]
+    def _route_target(self, key: str, cat: overlay.Catalog | None = None) -> tuple[str | None, int]:
+        cat = cat or self.catalog
         rid = key[:2]
-        if any(r["id"] == rid for r in self.recipes_v2):
-            return rid, 0
-        return None, 0
+        rec = next((r for r in cat.recipes if r["id"] == rid), None)
+        if rec is None:
+            return None, 0
+        if key in ROUTE_TARGET and rid in cat.stock_ids:
+            part = ROUTE_TARGET[key][1]
+        else:
+            part = ord(key[2]) - ord("a") if len(key) == 3 and "a" <= key[2] <= "z" else 0
+        return rid, max(0, min(part, len(rec["parts"]) - 1))
 
-    def _recipe(self, rid: str) -> dict | None:
-        return next((r for r in self.recipes_v2 if r["id"] == rid), None)
+    def _meal_title(self, key: str, cat: overlay.Catalog) -> str:
+        """routes.json names the bundled meals; synced recipes use their own titles."""
+        rid = self._route_target(key, cat)[0]
+        if rid and (key not in ROUTES or rid not in cat.stock_ids):
+            rec = next(r for r in cat.recipes if r["id"] == rid)
+            return rec.get("short") or rec["title"]
+        return ROUTES.get(key, [key])[0]
 
     def _meal_time(self, rid: str | None, day: str, slot: str) -> str | None:
         if rid == "01" and day == "2026-12-24" and slot == "Dinner":
@@ -812,7 +954,9 @@ class KitchenService:
 
     def get_model(self, full: bool = True) -> dict:
         """Build the v2 UI model. Every payload carries serverNow so the Hub clock cannot skew timers."""
-        st = self.get_state()
+        with self.lock:
+            st = self.get_state()
+            cat = self.catalog
         day = st.get("day") or dt.datetime.now(TZ).date().isoformat()
         tomorrow = (dt.date.fromisoformat(day) + DAY).isoformat()
         menu = st.get("menu") or [{}, {}]
@@ -824,12 +968,10 @@ class KitchenService:
             slot = SLOT_NAMES[i]
             if not key or key in ("none",):
                 continue
-            rid, part = self._route_target(key)
-            title = ROUTES.get(key, [key])[0]
-            if key == "away":
-                rid = None
+            rid, part = self._route_target(key, cat)
+            title = self._meal_title(key, cat)
             meal = {"slot": slot, "title": title, "recipe": key if rid else None, "photo": SLOT_PHOTO[slot]}
-            t = self._meal_time(rid, day, slot)
+            t = self._meal_time(rid if rid in cat.stock_ids else None, day, slot)
             if t:
                 meal["time"] = t
             meals.append(meal)
@@ -838,8 +980,8 @@ class KitchenService:
         tonight = prep[0] if prep else ""
         tom_titles = []
         for key in (next_menu.get("meals") or []):
-            if key and key in ROUTES and key != "none":
-                tom_titles.append(ROUTES[key][0])
+            if key and key != "none" and (key in ROUTES or self._route_target(key, cat)[0]):
+                tom_titles.append(self._meal_title(key, cat))
         tomorrow_line = ", ".join(t.replace(" away", "") for t in tom_titles[:3])
 
         hq = st.get("hq") or self.hq
@@ -896,14 +1038,15 @@ class KitchenService:
             stale = dt.datetime.fromtimestamp(lost_ms / 1000, TZ).strftime("%I:%M").lstrip("0")
 
         routes = {}
-        for key in ROUTES:
-            rid, part = self._route_target(key)
+        planned = [k for d in menu for k in d.get("meals", []) if k]
+        for key in [*ROUTES, *planned]:
+            rid, part = self._route_target(key, cat)
             if rid:
                 routes[key] = {"recipe": rid, "part": part}
 
         resume = None
         rs = st.get("resume")
-        if isinstance(rs, dict) and rs.get("id"):
+        if isinstance(rs, dict) and rs.get("id") in cat.ids:
             resume = {
                 "open": bool(rs.get("open")),
                 "recipe": rs.get("recipe") or rs.get("id"),
@@ -937,13 +1080,15 @@ class KitchenService:
             "convAuto": bool(self.opts.get("conv_auto_conversion", True)),
             "serverNow": int(st.get("serverNow") or time.time() * 1000),
             "emptyMenu": not meals,
+            "recipesVersion": cat.version,
+            "recipeSync": self.recipe_sync_status(),
         }
         if full:
             recipes = []
-            for rec in self.recipes_v2:
+            for rec in cat.recipes:
                 item = dict(rec)
                 item["cats"] = recipe_categories(rec)
-                guide = RECIPE_DETAILS.get(rec["id"])
+                guide = cat.details.get(rec["id"])
                 if guide:
                     item["guide"] = guide
                     parts = []
@@ -1001,13 +1146,13 @@ class KitchenService:
     def save_resume(self, data: dict) -> bool:
         rid = data.get("recipe") or data.get("id")
         is_open = bool(data.get("open", False))
-        if not isinstance(rid, str) or not re.fullmatch(r"\d\d[a-z]?", rid) or rid[:2] not in self.book:
+        if not isinstance(rid, str) or not re.fullmatch(r"\d\d[a-z]?", rid) or rid[:2] not in self.catalog.ids:
             return False
         parts_in = data.get("part") if isinstance(data.get("part"), dict) else {}
         steps_in = data.get("pos") if isinstance(data.get("pos"), dict) else {}
         ok_key = lambda k: isinstance(k, str) and re.fullmatch(r"\d\d\.\d{1,2}", k)
         ok_val = lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 5000
-        parts = {k.split(".")[0]: v for k, v in parts_in.items() if isinstance(k, str) and k[:2] in self.book and ok_val(v)}
+        parts = {k.split(".")[0]: v for k, v in parts_in.items() if isinstance(k, str) and k[:2] in self.catalog.ids and ok_val(v)}
         if isinstance(data.get("part"), int) and ok_val(data["part"]):
             parts[rid[:2]] = data["part"]
         steps = {k: v for k, v in steps_in.items() if ok_key(k) and ok_val(v)}
@@ -1149,6 +1294,12 @@ class KitchenService:
             self.refresh(dt.datetime.now(TZ))
             return True, "Timer updated"
 
+        if name == "recipes.refresh":
+            msg = self.refresh_recipes()
+            if req:
+                self._remember_req(req)
+            return True, msg
+
         if name == "lights.set":
             return self.handle_action("light_on" if detail.get("on") else "light_off")
 
@@ -1156,7 +1307,7 @@ class KitchenService:
             rid = detail.get("recipe")
             if isinstance(rid, str) and rid in ROUTES:
                 rid = self._route_target(rid)[0] or rid
-            if not isinstance(rid, str) or not re.fullmatch(r"\d\d", rid) or rid not in self.book:
+            if not isinstance(rid, str) or not re.fullmatch(r"\d\d", rid) or rid not in self.catalog.ids:
                 return False, "Unknown recipe"
             with self.lock:
                 if rid in self.favorites:
@@ -1173,7 +1324,7 @@ class KitchenService:
             rid = detail.get("recipe")
             part = detail.get("part", 0)
             idx = detail.get("index")
-            if not isinstance(rid, str) or rid not in self.book:
+            if not isinstance(rid, str) or rid not in self.catalog.ids:
                 return False, "Unknown recipe"
             if not isinstance(part, int) or not isinstance(idx, int) or idx < 0:
                 return False, "Bad ingredient"
@@ -1195,7 +1346,7 @@ class KitchenService:
         if name == "checks.reset":
             rid = detail.get("recipe")
             part = detail.get("part", 0)
-            if not isinstance(rid, str) or rid not in self.book or not isinstance(part, int):
+            if not isinstance(rid, str) or rid not in self.catalog.ids or not isinstance(part, int):
                 return False, "Unknown recipe"
             key = f"{rid}.{part}"
             with self.lock:
@@ -1222,7 +1373,7 @@ class KitchenService:
             if name == "recipe.open":
                 key = detail.get("recipe")
                 if isinstance(key, str) and key in ROUTE_TARGET:
-                    parts[rid[:2]] = ROUTE_TARGET[key][1]
+                    parts[rid[:2]] = self._route_target(key)[1]
                 return (True, "Opened") if self.save_resume({"recipe": rid, "open": True, "part": parts, "pos": steps}) else (False, "Bad recipe")
             part = detail.get("part", 0)
             step = detail.get("step")
@@ -1297,6 +1448,7 @@ class KitchenService:
                 if fetch_cal:
                     self._scan_recipes()
                 self.refresh(dt.datetime.now(TZ), fetch_cal=fetch_cal)
+                self.sync_tick()
                 if time.monotonic() - last_heartbeat >= 15:
                     self.broadcast("ping", {"ts": int(time.time() * 1000), "serverNow": int(time.time() * 1000)})
                     last_heartbeat = time.monotonic()
@@ -1360,7 +1512,8 @@ class KitchenHandler(BaseHTTPRequestHandler):
             return self._send_json(200, {
                 "ok": True,
                 "mode": "live" if app.has_ha else "preview",
-                "recipes": len(app.book),
+                "recipes": len(app.catalog.recipes),
+                "recipesVersion": app.catalog.version,
                 "version": app.version,
                 "lastDiag": app.last_diag,
             })
@@ -1396,11 +1549,49 @@ class KitchenHandler(BaseHTTPRequestHandler):
 
         return self._send(404, b"Not found", "text/plain")
 
+    def _recipe_push(self, app: KitchenService):
+        """POST /api/recipes/sync: token first, then the (much larger) body."""
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            length = -1
+        deny = None
+        if not app.sync_token:
+            deny = (403, "Recipe push is disabled: set recipe_sync_token")
+        else:
+            auth = self.headers.get("Authorization", "")
+            sent = [auth[7:] if auth[:7].lower() == "bearer " else "", self.headers.get("X-Sync-Token", "")]
+            want = app.sync_token.encode("utf-8")
+            # http.server decodes headers as latin-1; this recovers the bytes as sent.
+            if not any(s and hmac.compare_digest(s.strip().encode("latin-1", "replace"), want) for s in sent):
+                deny = (401, "Missing or wrong sync token")
+        if not deny and not 0 < length <= overlay.MAX_BYTES:
+            deny = (413 if length > 0 else 411, "Body must be 1 byte to 5 MB with Content-Length")
+        self.connection.settimeout(30)
+        if deny:
+            # Drain a reasonable body so the client can read the refusal, then drop the connection.
+            self.close_connection = True
+            left = min(max(length, 0), overlay.MAX_BYTES)
+            while left > 0:
+                chunk = self.rfile.read(min(left, 65536))
+                if not chunk:
+                    break
+                left -= len(chunk)
+            return self._send_json(deny[0], {"ok": False, "error": deny[1]})
+        raw = self.rfile.read(length)
+        self.connection.settimeout(None)
+        if len(raw) != length:
+            self.close_connection = True
+            return self._send_json(400, {"ok": False, "error": "Incomplete body"})
+        return self._send_json(*app.push_recipes(raw))
+
     def do_POST(self):
         if not self._check_client():
             return self._send(403, b"Forbidden", "text/plain")
         app: KitchenService = self.server.kitchen
         path = self.path.split("?", 1)[0]
+        if path == "/api/recipes/sync":
+            return self._recipe_push(app)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 4096:
@@ -1449,5 +1640,5 @@ if __name__ == "__main__":
     srv, svc = create_server(port=port)
     t = threading.Thread(target=svc.background_loop, daemon=True)
     t.start()
-    print(f"Williams Kitchen ready on http://0.0.0.0:{port}/ (mode={'live' if svc.has_ha else 'preview'}, recipes={len(svc.book)})", flush=True)
+    print(f"Williams Kitchen ready on http://0.0.0.0:{port}/ (mode={'live' if svc.has_ha else 'preview'}, recipes={len(svc.catalog.recipes)})", flush=True)
     srv.serve_forever()

@@ -1,8 +1,9 @@
-"""Kitchen HQ v2.3.2: favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.4.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
 import fnmatch
+import http.client
 import json
 import re
 import tempfile
@@ -25,6 +26,7 @@ from hq import (
     scale_quantity,
     todo_items,
 )
+import overlay
 from server import TZ, create_server
 
 
@@ -370,6 +372,212 @@ class TestHqServer(unittest.TestCase):
         self.assertFalse(m.get("haStale"))
 
 
+class BundleHost(BaseHTTPRequestHandler):
+    """Serves whatever body/status the test sets, like a file share would."""
+    reply = (200, b"{}")
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def do_GET(self):
+        code, body = type(self).reply
+        self.send_response(code)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def sample_bundle(title="Test skillet eggs", **extra):
+    recipe = {"id": "01", "title": title, "parts": [{"name": "Skillet", "steps": [{"text": "Cook until set."}]}]}
+    return {"recipes": [recipe], **extra}
+
+
+class TestLiveRecipeSync(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.data = Path(tmp.name) / "data"
+        self.data.mkdir()
+        self.overlay_dir = self.data / "recipes"
+        self.config = Path(tmp.name) / "config"
+
+    def _service(self, **opts):
+        (self.data / "options.json").write_text(json.dumps(opts), encoding="utf-8")
+        srv, svc = create_server(host="127.0.0.1", port=0, data_dir=self.data, config_dir=self.config)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        self.port = srv.server_address[1]
+        return svc
+
+    def _host(self):
+        host = ThreadingHTTPServer(("127.0.0.1", 0), BundleHost)
+        threading.Thread(target=host.serve_forever, daemon=True).start()
+        self.addCleanup(host.server_close)
+        self.addCleanup(host.shutdown)
+        BundleHost.reply = (200, json.dumps(sample_bundle()).encode())
+        return f"http://127.0.0.1:{host.server_address[1]}/bundle.json"
+
+    def _post(self, path, body, headers=None):
+        raw = body if isinstance(body, bytes) else json.dumps(body).encode()
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        try:
+            conn.request("POST", path, body=raw, headers={"Content-Type": "application/json", **(headers or {})})
+            resp = conn.getresponse()
+            return resp.status, json.loads(resp.read())
+        finally:
+            conn.close()
+
+    def _wait_pull(self, svc):
+        end = time.monotonic() + 10
+        while svc.pulling.locked() and time.monotonic() < end:
+            time.sleep(0.02)
+        self.assertFalse(svc.pulling.locked())
+
+    def _write(self, name, value):
+        self.overlay_dir.mkdir(exist_ok=True)
+        text = value if isinstance(value, str) else json.dumps(value)
+        (self.overlay_dir / name).write_text(text, encoding="utf-8")
+
+    def test_overlay_loads_and_falls_back(self):
+        svc = self._service()
+        model = svc.get_model()
+        self.assertEqual(len(model["recipes"]), 21)
+        self.assertEqual(model["recipeSync"]["source"], "bundled")
+        stock = model["recipesVersion"]
+
+        self._write("recipes_v2.json", sample_bundle()["recipes"])
+        svc.sync_tick()  # hot reload, same process
+        model = svc.get_model()
+        self.assertEqual([r["title"] for r in model["recipes"]], ["Test skillet eggs"])
+        self.assertNotEqual(model["recipesVersion"], stock)
+        # A bundled guide must not attach to a different recipe reusing its id.
+        self.assertNotIn("guide", model["recipes"][0])
+
+        for broken in ("{not json", json.dumps([{"id": "../x"}]), "[]"):
+            self._write("recipes_v2.json", broken)
+            svc.sync_tick()
+            model = svc.get_model()
+            self.assertEqual(len(model["recipes"]), 21, broken)
+            self.assertEqual(model["recipesVersion"], stock)
+            self.assertIn("recipes_v2.json", model["recipeSync"]["error"])
+
+        (self.overlay_dir / "recipes_v2.json").unlink()
+        self._write("plan.json", {"not-a-date": {}})
+        svc.sync_tick()
+        self.assertIn("plan.json", svc.get_model()["recipeSync"]["error"])
+        self.assertEqual(len(svc.get_model()["recipes"]), 21)
+
+    def test_synced_menu_titles_and_bundled_plan_days(self):
+        svc = self._service(recipe_sync_token="t0ken")
+        today = dt.datetime.now(TZ).date().isoformat()
+        plan = {today: {"meals": ["", "", "01"], "prep": []}}
+        status, _ = self._post("/api/recipes/sync", sample_bundle(plan=plan), {"X-Sync-Token": "t0ken"})
+        self.assertEqual(status, 200)
+        model = svc.get_model()
+        self.assertEqual(model["meals"], [{"slot": "Dinner", "title": "Test skillet eggs", "recipe": "01", "photo": "dinner"}])
+        # Without a synced plan, bundled days that name replaced recipes are dropped.
+        self._post("/api/recipes/sync", sample_bundle(), {"X-Sync-Token": "t0ken"})
+        self.assertEqual(svc.catalog.plan, {})
+        self.assertFalse((self.overlay_dir / "plan.json").exists())
+
+    def test_push_auth_validation_and_live_reload(self):
+        svc = self._service()
+        status, _ = self._post("/api/recipes/sync", sample_bundle(), {"X-Sync-Token": ""})
+        self.assertEqual(status, 403)
+        self.assertFalse(self.overlay_dir.exists())
+
+        svc = self._service(recipe_sync_token="t0ken")
+        for headers in ({}, {"Authorization": "Bearer wrong"}, {"X-Sync-Token": "wrong"}, {"Authorization": "t0ken"}):
+            status, _ = self._post("/api/recipes/sync", sample_bundle(), headers)
+            self.assertEqual(status, 401, headers)
+        self.assertFalse(self.overlay_dir.exists())
+
+        events = svc.subscribe()
+        before = svc.get_model()["recipesVersion"]
+        big = sample_bundle()
+        big["recipes"][0]["parts"][0]["steps"][0]["text"] = "Stir. " * 1500  # beyond the 4 KB action limit
+        status, body = self._post("/api/recipes/sync", big, {"Authorization": "Bearer t0ken"})
+        self.assertEqual((status, body["ok"], body["recipes"]), (200, True, 1))
+        self.assertNotEqual(body["version"], before)
+        self.assertEqual(body["version"], svc.get_model()["recipesVersion"])
+        frame = events.get(timeout=2).decode()
+        self.assertEqual(json.loads(frame.split("data: ", 1)[1])["recipesVersion"], body["version"])
+        self.assertEqual(sorted(p.name for p in self.overlay_dir.iterdir()), ["recipes_v2.json"])
+
+        good = (self.overlay_dir / "recipes_v2.json").read_bytes()
+        bad_photo = sample_bundle()
+        bad_photo["recipes"][0]["photo"] = 'x)" onerror="y'
+        for bad in (b"{nope", {"recipes": []}, bad_photo, sample_bundle(details={"77": {}}),
+                    sample_bundle(plan={"2027-01-01": {"meals": ["55"]}})):
+            status, body = self._post("/api/recipes/sync", bad, {"X-Sync-Token": "t0ken"})
+            self.assertEqual(status, 400, bad)
+            self.assertEqual((self.overlay_dir / "recipes_v2.json").read_bytes(), good)
+            self.assertEqual(svc.get_model()["recipeSync"]["error"], body["error"])
+
+        # Survives a restart.
+        svc2 = self._service(recipe_sync_token="t0ken")
+        self.assertEqual(len(svc2.get_model()["recipes"]), 1)
+        self.assertEqual(svc2.get_model()["recipeSync"]["source"], "synced")
+        self.assertNotIn("t0ken", json.dumps(svc2.get_model()))
+
+    def test_google_drive_url_normalization(self):
+        want = "https://drive.google.com/uc?export=download&id=Ab_c-D"
+        for url in ("https://drive.google.com/file/d/Ab_c-D/view",
+                    "https://drive.google.com/file/d/Ab_c-D/view?usp=sharing",
+                    "https://drive.google.com/open?id=Ab_c-D", want):
+            self.assertEqual(overlay.normalize_url(url), want, url)
+        other = "https://example.com/file/d/Ab/view"
+        self.assertEqual(overlay.normalize_url(other), other)
+
+    def test_url_pull_and_failures_keep_last_good(self):
+        url = self._host()
+        svc = self._service(recipe_sync_url=url, recipe_sync_interval_min=30)
+        svc.sync_tick()
+        self._wait_pull(svc)
+        model = svc.get_model()
+        self.assertEqual(model["recipes"][0]["title"], "Test skillet eggs")
+        self.assertIsNone(model["recipeSync"]["error"])
+        synced_at = model["recipeSync"]["lastSync"]
+        self.assertTrue(synced_at)
+
+        for reply, word in (((404, b""), "HTTP 404"), ((200, b"<html>sign in</html>"), "web page"),
+                            ((200, b'{"recipes": "no"}'), "recipes")):
+            BundleHost.reply = reply
+            self.assertTrue(svc.start_pull())
+            self._wait_pull(svc)
+            model = svc.get_model()
+            self.assertEqual(model["recipes"][0]["title"], "Test skillet eggs")
+            self.assertIn(word, model["recipeSync"]["error"])
+            self.assertEqual(model["recipeSync"]["lastSync"], synced_at)
+            self.assertNotIn(url, json.dumps(model))
+
+        svc.sync_url = "file:///etc/hostname"
+        svc.start_pull()
+        self._wait_pull(svc)
+        self.assertIn("http", svc.get_model()["recipeSync"]["error"])
+
+    def test_interval_zero_disables_polling_but_refresh_pulls(self):
+        url = self._host()
+        svc = self._service(recipe_sync_url=url, recipe_sync_interval_min=0)
+        svc.sync_tick()
+        self.assertFalse(svc.pulling.locked())
+        self.assertEqual(len(svc.get_model()["recipes"]), 21)
+        status, body = self._post("/api/action", {"name": "recipes.refresh", "detail": {"req": "r1"}})
+        self.assertEqual((status, body["ok"]), (200, True))
+        self._wait_pull(svc)
+        self.assertEqual(svc.get_model()["recipes"][0]["title"], "Test skillet eggs")
+
+    def test_refresh_without_url_and_ui_controls(self):
+        svc = self._service()
+        ok, msg = svc.handle_ui_action("recipes.refresh", {})
+        self.assertTrue(ok, msg)
+        js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
+        self.assertIn("recipes.refresh", js)
+        self.assertIn("Bundled", js)
+        self.assertIn("recipesVersion", (BASE / "src" / "live.js").read_text(encoding="utf-8"))
+
+
 class TestPrivacyAndUi(unittest.TestCase):
     def test_zero_pii_including_tests(self):
         street = re.compile(r"\b\d{1,5}\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Dr\.?|Court|Ct\.?|Way|Blvd\.?)\b")
@@ -436,7 +644,7 @@ class TestPrivacyAndUi(unittest.TestCase):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.3.2"', cfg)
+        self.assertIn('version: "2.4.0"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:
