@@ -1,4 +1,4 @@
-"""Compile the 21 Williams US-unit Markdown recipes into inert, versioned reader data.
+"""Compile the 21 US-unit Markdown recipes into inert, versioned reader data.
 Python 3.11+ required. Zero external dependencies.
 
 Verified household safety notes preserved faithfully:

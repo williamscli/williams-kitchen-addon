@@ -122,11 +122,12 @@ class TestLiveServerAndPersistence(unittest.TestCase):
         self.assertIn('src="live.js"', html)
         self.assertIn('href="kitchen.css"', html)
         js = self._req("GET", "/kitchen.js")[2].decode("utf-8")
-        self.assertIn("Whole beef <b>≥145° + 3 min</b>", js)
+        self.assertIn("Beef <b>≥145° + 3 min</b>", js)
         self.assertIn("Ground <b>≥160°</b>", js)
-        self.assertIn("Poultry, egg, reheat <b>≥165°</b>", js)
-        self.assertIn("Convection <b>enter +25°</b>", js)
-        self.assertIn("No shellfish", js)
+        self.assertIn("Poultry <b>≥165°</b>", js)
+        self.assertIn("+25°", js)
+        self.assertIn("Shellfish-free", js)
+        self.assertIn("Alcohol-free", js)
         css = self._req("GET", "/kitchen.css")[2].decode("utf-8")
         for hexcode in ("#151310", "#f1eadc", "#cfb07c", "#e2805a", "#a9b894", "#a9c0c6"):
             self.assertIn(hexcode, css)
@@ -240,12 +241,13 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.0.1"', cfg)
+        self.assertIn('version: "2.1.0"', cfg)
 
-    def test_model_shape_and_no_now(self):
+    def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")
         self.assertEqual(st, 200)
-        self.assertNotIn("now", m)
+        self.assertIn("serverNow", m)
+        self.assertIsInstance(m["serverNow"], int)
         self.assertEqual(len(m["recipes"]), 21)
         for key in ("weather", "event", "meals", "tonight", "tomorrow", "prep", "oven", "lights", "timers", "stale", "resume", "routes"):
             self.assertIn(key, m)
@@ -262,8 +264,9 @@ class TestV2LuxuryModel(unittest.TestCase):
             resp = conn.getresponse()
             self.assertEqual(resp.fp.readline().strip(), b"event: state")
             m = json.loads(resp.fp.readline()[6:])
-            self.assertIn("recipes", m)
-            self.assertNotIn("now", m)
+            self.assertIn("serverNow", m)
+            self.assertIn("timers", m)
+            self.assertNotIn("recipes", m)
         finally:
             conn.close()
 

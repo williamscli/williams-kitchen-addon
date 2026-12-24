@@ -4,7 +4,9 @@ Key capabilities:
 - Serves custom 1024x600 UI at / and Step 0 Touch & Diagnostic Test at /touch-test
 - Streams live updates over Server-Sent Events at GET /events (+ 15s heartbeat)
 - Preserves REST polling fallback at GET /api/state and GET /api/snapshot
-- Persists active timers and recipe step positions server-side across KeepCast reloads
+- Persists up to 4 add-on-owned timers and recipe step positions under /data across KeepCast reloads
+- Carries serverNow on every model and SSE payload so Hub clock skew cannot corrupt countdowns
+- Fires Home Assistant event williams_kitchen_timer_finished (never Nest Hub TTS)
 - Auto-detects SUPERVISOR_TOKEN inside Home Assistant OS / Supervised (no long-lived token needed),
   falls back to HA_URL/HA_TOKEN for standalone Docker, or runs cleanly in Preview Mode out of the box.
 - Zero secrets hardcoded or ever sent to the browser.
@@ -50,6 +52,11 @@ EVENT_BY_DAY = {
     "2027-01-01": "New Year's Day",
 }
 TIMER_KEYS = ("timer_one", "timer_two", "timer_three", "timer_four")
+MAX_TIMERS = 4
+FINISH_KEEP_MS = 86_400_000
+HA_STALE_MS = 60_000
+EVENT_RETRY_MS = 600_000
+TIMER_EVENT = "williams_kitchen_timer_finished"
 
 TZ = ZoneInfo("America/New_York")
 DAY = dt.timedelta(days=1)
@@ -150,8 +157,8 @@ def compose_menu(now: dt.datetime, plan: dict, meals_events: list, family_events
         if iso in plan:
             menu.append(copy.deepcopy(plan[iso]))
         else:
-            # Outside the holiday schedule window: keep a clean default menu preview
-            menu.append({"meals": ["11", "12", "01"] if i == 0 else ["02a", "13", "02b"], "prep": []})
+            # No plan for this day: show an empty menu rather than inventing meals.
+            menu.append({"meals": ["", "", ""], "prep": []})
 
     events = []
     for ev in meals_events:
@@ -221,13 +228,15 @@ class KitchenService:
         self.lock = threading.RLock()
         self.subscribers: list[queue.Queue] = []
         self.raw_ha: dict = {}
+        self.ha_ok_at: dict[str, int] = {}
         self.cals = {"meals": [], "family": []}
         self.errors: set[str] = set()
         self.last_diag: dict = {}
         self.last_rev = ""
         self.snapshot: dict = {}
+        self.applied_reqs: list[str] = []
 
-        # Server-side persistent local timers (for preview mode or when HA timers aren't wired)
+        # Add-on-owned timers persisted under /data (HA helpers are display-only if already running)
         self.timers_file = self.data_dir / "timers.json"
         self.resume_file = self.data_dir / "resume.json"
         self.local_timers: list[dict] = self._load_json(self.timers_file, [])
@@ -236,6 +245,8 @@ class KitchenService:
         self._migrate_timers()
         self.recipes_v2 = RECIPES_V2
         self.lost_since: int | None = None
+        self.ha_lost_since: int | None = None
+        self.last_finish_event: dict | None = None
 
         self.touch_html = render_touch_test()
         self.refresh(dt.datetime.now(TZ), fetch_cal=False)
@@ -311,7 +322,10 @@ class KitchenService:
             if not isinstance(t.get("total"), (int, float)) or t["total"] <= 0:
                 t["total"] = max(1, round((t["end"] - t.get("started", t["end"] - 60000)) / 1000))
                 changed = True
-            self.next_timer_id = max(self.next_timer_id, t["id"] + 1)
+            if t.get("finished_at") is not None and not isinstance(t.get("finished_at"), (int, float)):
+                t.pop("finished_at", None)
+                changed = True
+            self.next_timer_id = max(self.next_timer_id, int(t["id"]) + 1)
             fixed.append(t)
         self.local_timers = fixed
         if changed:
@@ -322,9 +336,120 @@ class KitchenService:
         self.next_timer_id += 1
         return tid
 
+    def _entity_health(self, ent: str | None) -> str:
+        """Return ok, unavailable, stale, or missing for a configured HA entity."""
+        if not ent:
+            return "missing"
+        now_ms = int(time.time() * 1000)
+        obj = self.raw_ha.get(ent)
+        last_ok = self.ha_ok_at.get(ent)
+        failed = ent in self.errors
+        if obj is None:
+            return "stale" if failed or self.has_ha else "missing"
+        state = clean_text(obj.get("state", ""), 32).lower()
+        if state in ("unavailable", "unknown", "none", "null", ""):
+            return "unavailable"
+        if failed or (last_ok is not None and now_ms - last_ok > HA_STALE_MS) or (last_ok is None and failed):
+            return "stale"
+        if last_ok is None and self.has_ha and failed:
+            return "stale"
+        return "ok"
+
+    def _oven_snapshot(self) -> dict:
+        """Honest LG oven readout: never report Off when the entity is unavailable or HA is stale."""
+        st_ent = self.opts.get("range_status")
+        md_ent = self.opts.get("range_mode")
+        tg_ent = self.opts.get("range_target")
+        if not self.has_ha or not (st_ent or md_ent or tg_ent):
+            return {"state": "Standby", "mode": "LG range", "target": "", "status": "preview"}
+
+        healths = [self._entity_health(e) for e in (st_ent, md_ent, tg_ent) if e]
+        if any(h == "unavailable" for h in healths):
+            return {"state": "Oven unavailable", "mode": "", "target": "", "status": "unavailable"}
+        if any(h == "stale" for h in healths) or (self.errors and not any(self.ha_ok_at.get(e) for e in (st_ent, md_ent, tg_ent) if e)):
+            lost = self.ha_lost_since or int(time.time() * 1000)
+            return {"state": "Oven disconnected", "mode": "", "target": "", "status": "stale", "lostAt": lost}
+
+        oven_state = pretty_state(self.raw_ha.get(st_ent, {})) if st_ent else ""
+        oven_mode = pretty_state(self.raw_ha.get(md_ent, {})) if md_ent else ""
+        oven_target = fmt_temp(self.raw_ha.get(tg_ent, {})) if tg_ent else ""
+        raw_state = clean_text((self.raw_ha.get(st_ent) or {}).get("state", ""), 32).lower() if st_ent else ""
+        if raw_state in ("off", "idle", "standby") or oven_state.lower() in ("off", "idle", "standby"):
+            return {"state": "Off", "mode": oven_mode or "LG range", "target": "", "status": "off"}
+        if not oven_state and not oven_target:
+            return {"state": "Oven unavailable", "mode": "", "target": "", "status": "unavailable"}
+        return {"state": oven_state or "On", "mode": oven_mode or "LG range", "target": oven_target, "status": "ok"}
+
+    def _active_local_timers(self) -> list[dict]:
+        return [t for t in self.local_timers if isinstance(t, dict) and isinstance(t.get("id"), int)]
+
+    def _mark_finished_timers(self, now_ms: int) -> None:
+        changed = False
+        kept = []
+        for t in self.local_timers:
+            end = int(t.get("end") or 0)
+            finished_at = t.get("finished_at")
+            if finished_at and now_ms - int(finished_at) > FINISH_KEEP_MS:
+                changed = True
+                continue
+            if end <= now_ms and not finished_at:
+                t["finished_at"] = end
+                t.setdefault("event_sent", False)
+                t.setdefault("event_retry_until", now_ms + EVENT_RETRY_MS)
+                changed = True
+            kept.append(t)
+        if changed:
+            self.local_timers = kept
+            self._save_json(self.timers_file, self.local_timers)
+        self._emit_finish_events(now_ms)
+
+    def _emit_finish_events(self, now_ms: int) -> None:
+        dirty = False
+        for t in self.local_timers:
+            finished_at = t.get("finished_at")
+            if not finished_at or t.get("event_sent"):
+                continue
+            payload = {
+                "timer_id": t["id"],
+                "label": t.get("label") or "Timer",
+                "duration_s": int(t.get("total") or 0),
+                "finished_at": int(finished_at),
+            }
+            sent = False
+            if self.has_ha:
+                try:
+                    self._ha_api(f"events/{TIMER_EVENT}", payload)
+                    sent = True
+                except Exception:
+                    sent = False
+            else:
+                sent = True  # preview / tests: record locally without HA
+            if sent:
+                t["event_sent"] = True
+                dirty = True
+            elif now_ms > int(t.get("event_retry_until") or 0):
+                t["event_sent"] = True  # stop retrying after 10 minutes
+                dirty = True
+            self.last_finish_event = payload
+        if dirty:
+            self._save_json(self.timers_file, self.local_timers)
+
+    def _unique_label(self, label: str, skip_id: int | None = None) -> str:
+        base = clean_text(label, 26) or "Timer"
+        names = {clean_text(t.get("label"), 26) for t in self.local_timers if t.get("id") != skip_id}
+        if base not in names:
+            return base
+        n = 2
+        while f"{base} {n}" in names:
+            n += 1
+        return clean_text(f"{base} {n}", 26)
+
     def _build_timers_payload(self) -> list[dict]:
         timers: list[dict] = []
-        # HA timers first if configured (fixed ids 1-4 by slot)
+        now_ms = int(time.time() * 1000)
+        self._mark_finished_timers(now_ms)
+
+        # HA timer helpers are shown only if something else already started them.
         for n, k in enumerate(TIMER_KEYS, start=1):
             ent = self.opts.get(k)
             if not ent or ent not in self.raw_ha:
@@ -337,24 +462,26 @@ class KitchenService:
             if state == "active" and attrs.get("finishes_at"):
                 try:
                     end_ms = int(parse_local(attrs["finishes_at"]).timestamp() * 1000)
-                    timers.append({"id": n, "label": name, "end": end_ms, "total": total or max(1, round((end_ms - time.time() * 1000) / 1000)), "ha": ent})
+                    timers.append({"id": n, "label": name, "end": end_ms, "total": total or max(1, round((end_ms - now_ms) / 1000)), "ha": ent})
                 except Exception:
                     pass
             elif state == "paused" and attrs.get("remaining"):
                 rem = _hms_seconds(attrs.get("remaining")) or 0
-                timers.append({"id": n, "label": name, "end": int(time.time() * 1000) + rem * 1000, "total": total or max(1, rem), "paused": str(attrs["remaining"]), "ha": ent})
+                timers.append({"id": n, "label": name, "end": now_ms + rem * 1000, "total": total or max(1, rem), "paused": str(attrs["remaining"]), "ha": ent})
 
-        # Server-side local countdown timers (kept up to 24 h after finishing until dismissed)
-        now_ms = int(time.time() * 1000)
-        kept = [t for t in self.local_timers if t.get("end", 0) > now_ms - 86_400_000]
-        if len(kept) != len(self.local_timers):
-            self.local_timers = kept
-            self._save_json(self.timers_file, kept)
         for t in self.local_timers:
-            timers.append({"id": t["id"], "label": t.get("label", "Timer"), "end": int(t["end"]), "total": t.get("total", 60)})
+            item = {
+                "id": t["id"],
+                "label": t.get("label", "Timer"),
+                "end": int(t["end"]),
+                "total": t.get("total", 60),
+            }
+            if t.get("finished_at"):
+                item["finished_at"] = int(t["finished_at"])
+            timers.append(item)
 
         timers.sort(key=lambda t: t.get("end", float("inf")))
-        return timers[:4]
+        return timers
 
     def refresh(self, now: dt.datetime, fetch_cal: bool = False) -> None:
         if self.has_ha:
@@ -380,6 +507,7 @@ class KitchenService:
                             self.cals[key[4:]] = res
                     elif isinstance(res, dict):
                         self.raw_ha[key] = res
+                        self.ha_ok_at[key] = int(time.time() * 1000)
                     self.errors.discard(key)
                 except Exception:
                     self.errors.add(key)
@@ -400,34 +528,25 @@ class KitchenService:
         w_ent = self.opts.get("weather")
         if self.has_ha and w_ent and w_ent in self.raw_ha:
             w_obj = self.raw_ha[w_ent]
-            weather = {"temp": fmt_temp(w_obj, weather=True), "condition": pretty_state(w_obj), "city": "Tewksbury"}
+            weather = {"temp": fmt_temp(w_obj, weather=True), "condition": pretty_state(w_obj)}
         else:
-            weather = {"temp": "36°", "condition": "Partly cloudy", "city": "Tewksbury"} if not self.has_ha else {}
+            weather = {"temp": "36°", "condition": "Partly cloudy"} if not self.has_ha else {}
 
-        # Oven (LG ThinQ reports set temp, mode, and state — never live cavity probe)
-        st_ent = self.opts.get("range_status")
-        md_ent = self.opts.get("range_mode")
-        tg_ent = self.opts.get("range_target")
-        if self.has_ha and (st_ent or md_ent or tg_ent):
-            oven_state = pretty_state(self.raw_ha.get(st_ent, {})) if st_ent else ""
-            oven_mode = pretty_state(self.raw_ha.get(md_ent, {})) if md_ent else ""
-            oven_target = fmt_temp(self.raw_ha.get(tg_ent, {})) if tg_ent else ""
-            if oven_state.lower() in ("off", "idle", "standby"):
-                oven_target = ""
-            oven = {"state": oven_state or "Standby", "mode": oven_mode or "LG LSGL6335X", "target": oven_target}
-        else:
-            oven = {"state": "Standby", "mode": "LG LSGL6335X", "target": ""}
+        oven = self._oven_snapshot()
 
         if not self.has_ha and not composed["events"]:
-            composed["events"] = [["All day", "Christmas Eve Dinner · Family"]]
+            composed["events"] = [["All day", "Holiday dinner"]]
 
         light_ent = self.opts.get("light")
         light_state = pretty_state(self.raw_ha.get(light_ent, {})).lower() if (self.has_ha and light_ent) else ""
 
+        # Unavailable/unknown oven entities are honest range states, not an HA outage.
+        ha_stale = bool(self.has_ha and (self.errors or oven.get("status") == "stale"))
         snap = {
             **composed,
             "mode": "live" if self.has_ha else "preview",
-            "stale": bool(self.has_ha and len(self.errors) > 0 and not self.raw_ha),
+            "stale": ha_stale,
+            "haStale": ha_stale,
             "weather": weather,
             "oven": oven,
             "timers": self._build_timers_payload(),
@@ -436,12 +555,16 @@ class KitchenService:
             "convAuto": bool(self.opts.get("conv_auto_conversion", True)),
             "version": self.version,
         }
+        now_ms = int(time.time() * 1000)
         if snap["stale"]:
-            self.lost_since = self.lost_since or int(time.time() * 1000)
+            self.lost_since = self.lost_since or now_ms
+            self.ha_lost_since = self.ha_lost_since or now_ms
         else:
             self.lost_since = None
+            self.ha_lost_since = None
         snap["lostSince"] = self.lost_since
-        rev = hashlib.sha256(encode(snap)).hexdigest()[:12]
+        snap["haLostSince"] = self.ha_lost_since
+        rev = hashlib.sha256(encode({k: v for k, v in snap.items() if k != "serverNow"})).hexdigest()[:12]
         with self.lock:
             changed = rev != self.last_rev
             self.last_rev = rev
@@ -453,7 +576,8 @@ class KitchenService:
         with self.lock:
             snap = copy.deepcopy(self.snapshot)
             snap["resume"] = copy.deepcopy(self.resume_state) if self.resume_state else None
-            snap["now"] = int(time.time() * 1000)
+            snap["serverNow"] = int(time.time() * 1000)
+            snap["now"] = snap["serverNow"]
             return snap
 
     def _route_target(self, key: str) -> tuple[str | None, int]:
@@ -474,8 +598,8 @@ class KitchenService:
             return "9:00"
         return None
 
-    def get_model(self) -> dict:
-        """Build the Claude v2 UI model from live state. `now` is deliberately omitted in production."""
+    def get_model(self, full: bool = True) -> dict:
+        """Build the v2 UI model. Every payload carries serverNow so the Hub clock cannot skew timers."""
         st = self.get_state()
         day = st.get("day") or dt.datetime.now(TZ).date().isoformat()
         tomorrow = (dt.date.fromisoformat(day) + DAY).isoformat()
@@ -522,32 +646,45 @@ class KitchenService:
             event = EVENT_BY_DAY.get(day, events[0][1] if events and events[0][1] != "Family event" else "")
 
         o = st.get("oven") or {}
+        status = str(o.get("status") or "")
         oven = None
         target = str(o.get("target") or "")
         state_txt = str(o.get("state") or "")
-        if target and state_txt.lower() not in ("off", "idle", "standby"):
+        if status == "unavailable":
+            oven = {"status": "unavailable", "label": "Oven unavailable", "mode": "", "state": "Oven unavailable"}
+        elif status == "stale":
+            oven = {"status": "stale", "label": "Oven disconnected", "mode": "", "state": "Oven disconnected", "lostAt": o.get("lostAt") or st.get("haLostSince")}
+        elif status == "off" or state_txt.lower() in ("off",):
+            oven = {"status": "off", "label": "Off", "mode": o.get("mode") or "Oven", "state": "Off"}
+        elif target and state_txt.lower() not in ("off", "idle", "standby"):
             try:
-                oven = {"set": int(round(float(target.replace("°F", "").strip()))), "mode": o.get("mode") or "Oven", "state": state_txt or "On"}
+                oven = {"set": int(round(float(target.replace("°F", "").strip()))), "mode": o.get("mode") or "Oven", "state": state_txt or "On", "status": "ok"}
             except ValueError:
-                oven = None
+                oven = {"status": "unavailable", "label": "Oven unavailable", "state": "Oven unavailable"}
         elif target:
             try:
-                oven = {"set": int(round(float(target.replace("°F", "").strip()))), "mode": o.get("mode") or "Oven", "state": state_txt}
+                oven = {"set": int(round(float(target.replace("°F", "").strip()))), "mode": o.get("mode") or "Oven", "state": state_txt, "status": "ok"}
             except ValueError:
                 oven = None
 
         timers = []
         for t in st.get("timers") or []:
             if isinstance(t.get("id"), int):
-                timers.append({"id": t["id"], "label": t.get("label") or t.get("name") or "Timer", "end": t["end"], "total": t.get("total") or 60})
+                item = {"id": t["id"], "label": t.get("label") or t.get("name") or "Timer", "end": t["end"], "total": t.get("total") or 60}
+                if t.get("finished_at"):
+                    item["finished_at"] = t["finished_at"]
+                if t.get("ha"):
+                    item["ha"] = t["ha"]
+                timers.append(item)
 
         hour = dt.datetime.now(TZ).hour
         dark = hour >= 16 or hour < 7
         lights = {"show": bool(st.get("canLight")) and (dark or oven is not None or bool(timers)), "on": st.get("light") == "on"}
 
         stale = None
-        if st.get("stale") and st.get("lostSince"):
-            stale = dt.datetime.fromtimestamp(st["lostSince"] / 1000, TZ).strftime("%I:%M").lstrip("0")
+        lost_ms = st.get("lostSince") or st.get("haLostSince")
+        if (st.get("stale") or st.get("haStale")) and lost_ms:
+            stale = dt.datetime.fromtimestamp(lost_ms / 1000, TZ).strftime("%I:%M").lstrip("0")
 
         routes = {}
         for key in ROUTES:
@@ -565,9 +702,7 @@ class KitchenService:
                 "pos": rs.get("steps") or {},
             }
 
-        return {
-            "recipes": self.recipes_v2,
-            "routes": routes,
+        model = {
             "day": day,
             "tomorrowDay": tomorrow,
             "weather": weather,
@@ -580,27 +715,44 @@ class KitchenService:
             "lights": lights,
             "timers": timers,
             "stale": stale,
+            "haStale": bool(st.get("haStale")),
             "resume": resume,
             "version": st.get("version"),
             "mode": st.get("mode"),
+            "convAuto": bool(self.opts.get("conv_auto_conversion", True)),
+            "serverNow": int(st.get("serverNow") or time.time() * 1000),
+            "emptyMenu": not meals,
         }
+        if full:
+            model["recipes"] = self.recipes_v2
+            model["routes"] = routes
+        return model
 
     def broadcast(self, event: str, data: dict) -> None:
         if event == "state":
-            data = self.get_model()
+            data = self.get_model(full=False)
+        elif event == "ping":
+            data = dict(data or {})
+            data["serverNow"] = int(time.time() * 1000)
         payload = f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False, separators=(',', ':'))}\n\n".encode("utf-8")
         with self.lock:
-            alive: list[queue.Queue] = []
             for q in self.subscribers:
                 try:
                     q.put_nowait(payload)
-                    alive.append(q)
                 except queue.Full:
-                    pass
-            self.subscribers = alive
+                    # Skip to the newest update instead of dropping the subscriber.
+                    try:
+                        while True:
+                            q.get_nowait()
+                    except queue.Empty:
+                        pass
+                    try:
+                        q.put_nowait(payload)
+                    except queue.Full:
+                        pass
 
     def subscribe(self) -> queue.Queue:
-        q: queue.Queue = queue.Queue(maxsize=12)
+        q: queue.Queue = queue.Queue(maxsize=4)
         with self.lock:
             self.subscribers.append(q)
         return q
@@ -653,55 +805,92 @@ class KitchenService:
                 return None
             return n if lo <= n <= hi else None
 
+        req = detail.get("req")
+        if isinstance(req, str) and req:
+            if req in self.applied_reqs:
+                return True, "Already applied"
+        else:
+            req = None
+
         if name == "timer.start":
             secs = as_int(detail.get("seconds"), 1, 24 * 3600)
             if secs is None:
                 return False, "Timer out of range"
             label = clean_text(detail.get("label"), 26) or "Timer"
-            # Prefer an idle HA timer for whole-minute timers when controls are enabled
-            if secs % 60 == 0 and self.has_ha and self.opts.get("controls", True):
-                for k in TIMER_KEYS:
-                    ent = self.opts.get(k)
-                    if not ent:
-                        continue
-                    try:
-                        if clean_text(self._ha_api(f"states/{ent}").get("state", "")).lower() == "idle":
-                            self._ha_api("services/timer/start", {"entity_id": ent, "duration": secs})
-                            self.refresh(dt.datetime.now(TZ))
-                            return True, "Started HA timer"
-                    except Exception:
-                        pass
+            client_id = as_int(detail.get("id"), 5, 10**12)
             now_ms = int(time.time() * 1000)
+            end_ms = now_ms + secs * 1000
+            client_end = detail.get("end")
+            if isinstance(client_end, (int, float)) and not isinstance(client_end, bool):
+                # Late retries keep the original end time when it is still plausible.
+                if now_ms - 2000 <= int(client_end) <= now_ms + secs * 1000 + 2000:
+                    end_ms = int(client_end)
             with self.lock:
-                self.local_timers.append({"id": self._next_timer_id(), "label": label, "end": now_ms + secs * 1000, "total": secs, "started": now_ms})
-                running = sorted(self.local_timers, key=lambda t: t["end"])
-                self.local_timers = running[-4:] if len(running) > 4 else self.local_timers
+                if client_id is not None:
+                    existing = next((x for x in self.local_timers if x.get("id") == client_id), None)
+                    if existing:
+                        if req:
+                            self._remember_req(req)
+                        return True, "Timer already started"
+                if len(self._active_local_timers()) >= MAX_TIMERS:
+                    return False, "Four timers are running"
+                tid = client_id if client_id is not None else self._next_timer_id()
+                self.next_timer_id = max(self.next_timer_id, tid + 1)
+                self.local_timers.append({
+                    "id": tid,
+                    "label": self._unique_label(label),
+                    "end": end_ms,
+                    "total": secs,
+                    "started": now_ms,
+                })
                 self._save_json(self.timers_file, self.local_timers)
+                if req:
+                    self._remember_req(req)
             self.refresh(dt.datetime.now(TZ))
             return True, "Timer started"
 
+        if name == "timer.rename":
+            tid = as_int(detail.get("id"), 1, 10**12)
+            label = clean_text(detail.get("label"), 26)
+            if tid is None or not label:
+                return False, "Unknown timer"
+            with self.lock:
+                t = next((x for x in self.local_timers if x.get("id") == tid), None)
+                if t is None:
+                    return False, "Unknown timer"
+                t["label"] = self._unique_label(label, skip_id=tid)
+                self._save_json(self.timers_file, self.local_timers)
+                if req:
+                    self._remember_req(req)
+            self.refresh(dt.datetime.now(TZ))
+            return True, "Timer renamed"
+
         if name in ("timer.add", "timer.stop"):
-            tid = as_int(detail.get("id"), 1, 10**9)
+            tid = as_int(detail.get("id"), 1, 10**12)
             if tid is None:
                 return False, "Unknown timer"
             if 1 <= tid <= 4:
-                ent = self.opts.get(TIMER_KEYS[tid - 1])
-                if not (ent and self.has_ha and self.opts.get("controls", True)):
-                    return False, "Unknown timer"
-                try:
-                    if name == "timer.stop":
-                        self._ha_api("services/timer/cancel", {"entity_id": ent})
-                    else:
-                        add = as_int(detail.get("seconds"), 1, 24 * 3600)
-                        if add is None:
-                            return False, "Bad duration"
-                        cur = self._ha_api(f"states/{ent}")
-                        rem = _hms_seconds(cur.get("attributes", {}).get("remaining")) or 0
-                        self._ha_api("services/timer/start", {"entity_id": ent, "duration": rem + add})
-                except Exception:
-                    return False, "HA timer command failed"
-                self.refresh(dt.datetime.now(TZ))
-                return True, "HA timer updated"
+                local = next((x for x in self.local_timers if x.get("id") == tid), None)
+                if local is None:
+                    ent = self.opts.get(TIMER_KEYS[tid - 1])
+                    if not (ent and self.has_ha and self.opts.get("controls", True)):
+                        return False, "Unknown timer"
+                    try:
+                        if name == "timer.stop":
+                            self._ha_api("services/timer/cancel", {"entity_id": ent})
+                        else:
+                            add = as_int(detail.get("seconds"), 1, 24 * 3600)
+                            if add is None:
+                                return False, "Bad duration"
+                            cur = self._ha_api(f"states/{ent}")
+                            rem = _hms_seconds(cur.get("attributes", {}).get("remaining")) or 0
+                            self._ha_api("services/timer/start", {"entity_id": ent, "duration": rem + add})
+                    except Exception:
+                        return False, "HA timer command failed"
+                    if req:
+                        self._remember_req(req)
+                    self.refresh(dt.datetime.now(TZ))
+                    return True, "HA timer updated"
             with self.lock:
                 t = next((x for x in self.local_timers if x.get("id") == tid), None)
                 if t is None:
@@ -715,7 +904,12 @@ class KitchenService:
                     now_ms = int(time.time() * 1000)
                     t["end"] = max(int(t["end"]), now_ms) + add * 1000
                     t["total"] = max(int(t.get("total") or 0), round((t["end"] - now_ms) / 1000))
+                    t.pop("finished_at", None)
+                    t.pop("event_sent", None)
+                    t.pop("event_retry_until", None)
                 self._save_json(self.timers_file, self.local_timers)
+                if req:
+                    self._remember_req(req)
             self.refresh(dt.datetime.now(TZ))
             return True, "Timer updated"
 
@@ -750,6 +944,11 @@ class KitchenService:
 
         return False, "Action not allowed"
 
+    def _remember_req(self, req: str) -> None:
+        self.applied_reqs.append(req)
+        if len(self.applied_reqs) > 64:
+            self.applied_reqs = self.applied_reqs[-64:]
+
     def handle_action(self, action: str, label: str = "") -> tuple[bool, str]:
         if not isinstance(action, str):
             return False, "Invalid action"
@@ -764,24 +963,11 @@ class KitchenService:
             mins = int(m.group(1))
             if not 1 <= mins <= 240:
                 return False, "Timer out of range"
-            # Try an idle HA timer first if configured & connected
-            if self.has_ha and self.opts.get("controls", True):
-                for k in ("timer_one", "timer_two", "timer_three", "timer_four"):
-                    ent = self.opts.get(k)
-                    if not ent:
-                        continue
-                    try:
-                        if clean_text(self._ha_api(f"states/{ent}").get("state", "")).lower() == "idle":
-                            self._ha_api("services/timer/start", {"entity_id": ent, "duration": mins * 60})
-                            self.refresh(dt.datetime.now(TZ))
-                            return True, f"Started {mins}m HA timer"
-                    except Exception:
-                        pass
-            # Fallback to persistent server-side timer
+            if len(self._active_local_timers()) >= MAX_TIMERS:
+                return False, "Four timers are running"
             end_ms = int((time.time() + mins * 60) * 1000)
-            tlabel = clean_text(label, 22) or f"{mins}m timer"
+            tlabel = self._unique_label(clean_text(label, 22) or f"{mins}m timer")
             self.local_timers.append({"id": self._next_timer_id(), "label": tlabel, "end": end_ms, "total": mins * 60, "started": int(time.time() * 1000)})
-            self.local_timers = self.local_timers[-4:]
             self._save_json(self.timers_file, self.local_timers)
             self.refresh(dt.datetime.now(TZ))
             return True, f"Started {mins}m timer"
@@ -822,7 +1008,7 @@ class KitchenService:
                     self._scan_recipes()
                 self.refresh(dt.datetime.now(TZ), fetch_cal=fetch_cal)
                 if time.monotonic() - last_heartbeat >= 15:
-                    self.broadcast("ping", {"ts": int(time.time() * 1000)})
+                    self.broadcast("ping", {"ts": int(time.time() * 1000), "serverNow": int(time.time() * 1000)})
                     last_heartbeat = time.monotonic()
             except Exception as exc:
                 print(f"Background refresh error: {exc}", flush=True)
@@ -899,7 +1085,8 @@ class KitchenHandler(BaseHTTPRequestHandler):
 
             q = app.subscribe()
             try:
-                init_frame = f"event: state\ndata: {json.dumps(app.get_model(), ensure_ascii=False, separators=(',', ':'))}\n\n".encode("utf-8")
+                # First paint already loaded recipes from GET /api/model; keep the SSE hello slim.
+                init_frame = f"event: state\ndata: {json.dumps(app.get_model(full=False), ensure_ascii=False, separators=(',', ':'))}\n\n".encode("utf-8")
                 self.wfile.write(init_frame)
                 self.wfile.flush()
                 while True:
@@ -908,7 +1095,7 @@ class KitchenHandler(BaseHTTPRequestHandler):
                         self.wfile.write(chunk)
                         self.wfile.flush()
                     except queue.Empty:
-                        ping_frame = f"event: ping\ndata: {json.dumps({'ts': int(time.time()*1000)})}\n\n".encode("utf-8")
+                        ping_frame = f"event: ping\ndata: {json.dumps({'ts': int(time.time()*1000), 'serverNow': int(time.time()*1000)})}\n\n".encode("utf-8")
                         self.wfile.write(ping_frame)
                         self.wfile.flush()
             except (BrokenPipeError, ConnectionResetError, OSError):
@@ -945,8 +1132,9 @@ class KitchenHandler(BaseHTTPRequestHandler):
                 ok, msg = app.handle_action(data.get("action", ""), data.get("label", ""))
             body = {"ok": ok, "message": msg}
             if ok:
-                body["model"] = app.get_model()
-            return self._send_json(200 if ok else 400, body)
+                body["model"] = app.get_model(full=False)
+            status = 200 if ok else (409 if msg == "Four timers are running" else 400)
+            return self._send_json(status, body)
 
         if path == "/api/ping":
             ok = app.record_ping(data)
