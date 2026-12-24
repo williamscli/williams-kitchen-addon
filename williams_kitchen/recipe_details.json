@@ -1305,7 +1305,7 @@
   "id": "02",
   "title": "Christmas Morning Overnight Pancake Casserole & Sausage",
   "headline": "Friday, December 25, 2026 · Suggested breakfast service at 9:00 AM · Serves 7 (5 adults + two children)",
-  "intro": "Brown-butter maple overnight pancake casserole (half lemon-blueberry, half semisweet + dark chocolate with flaky salt) · sheet-pan poultry breakfast sausage · plus the 2-minute Costco Truffle Cheesecake garnish for Aunt's house Inspired by Mallory Austin's Bad Batch Baking pancake casserole, this version keeps the overnight pancake-and-custard technique and adds browned butter, tangy buttermilk, pure maple syrup and three distinct flavor experiences. The result should resemble a luxurious French bread pudding with the recognizable flavor of American breakfast pancakes.",
+  "intro": "Brown-butter maple overnight pancake casserole (half lemon-blueberry, half semisweet + dark chocolate with flaky salt) · sheet-pan poultry breakfast sausage · plus the 2-minute Costco Truffle Cheesecake garnish for a holiday gathering Inspired by Mallory Austin's Bad Batch Baking pancake casserole, this version keeps the overnight pancake-and-custard technique and adds browned butter, tangy buttermilk, pure maple syrup and three distinct flavor experiences. The result should resemble a luxurious French bread pudding with the recognizable flavor of American breakfast pancakes.",
   "glance": {
    "type": "table",
    "headers": [
@@ -1386,7 +1386,7 @@
      },
      {
       "type": "p",
-      "text": "Brown-butter maple overnight pancake casserole (half lemon-blueberry, half semisweet + dark chocolate with flaky salt) · sheet-pan poultry breakfast sausage · plus the 2-minute Costco Truffle Cheesecake garnish for Aunt's house"
+      "text": "Brown-butter maple overnight pancake casserole (half lemon-blueberry, half semisweet + dark chocolate with flaky salt) · sheet-pan poultry breakfast sausage · plus the 2-minute Costco Truffle Cheesecake garnish for a holiday gathering"
      },
      {
       "type": "p",
@@ -1998,7 +1998,7 @@
     "blocks": [
      {
       "type": "p",
-      "text": "Costco Truffle Cheesecake · a Christmas hostess presentation for Aunt's house. A restrained, festive finish that preserves the original cheesecake."
+      "text": "Costco Truffle Cheesecake · a Christmas hostess presentation for a holiday gathering. A restrained, festive finish that preserves the original cheesecake."
      },
      {
       "type": "table",
@@ -2102,7 +2102,7 @@
     "ovenNote": "Oven configuration: Setting · Specification Appliance · LG LSGL6335X ProBake Mode · Convection Bake Effective chamber temperature · 325°F Casserole rack · Middle Sausage rack · Below casserole Casserole baking time · Approximately 45–60 min Casserole pull temperature · 165°F minimum at center Casserole rest · 8–10 min If automatic convection conversion is enabled, selecting 350°F may result in an effective 325°F displayed temperature. Verify the display rather than subtracting another 25°F."
    },
    {
-    "overview": "E. The cheesecake finishing touch (2 minutes) — Costco Truffle Cheesecake · a Christmas hostess presentation for Aunt's house. A restrained, festive finish that preserves the original cheesecake.",
+    "overview": "E. The cheesecake finishing touch (2 minutes) — Costco Truffle Cheesecake · a Christmas hostess presentation for a holiday gathering. A restrained, festive finish that preserves the original cheesecake.",
     "mise": "",
     "ovenNote": "Oven configuration: Setting · Specification Appliance · LG LSGL6335X ProBake Mode · Convection Bake Effective chamber temperature · 325°F Casserole rack · Middle Sausage rack · Below casserole Casserole baking time · Approximately 45–60 min Casserole pull temperature · 165°F minimum at center Casserole rest · 8–10 min If automatic convection conversion is enabled, selecting 350°F may result in an effective 325°F displayed temperature. Verify the display rather than subtracting another 25°F."
    }
@@ -4882,7 +4882,7 @@
       "items": [
        "Strictly shellfish-free. Check pepperoni, sausage, pizza sauce and prepared horseradish labels for shellfish or cross-contact warnings.",
        "Pasteurized dairy and eggs: pasteurized mozzarella, Gruyère, ricotta, provolone and sour cream only. Zero alcohol in sauces, Dijon or horseradish.",
-       "165°F is a measured endpoint, not something to count on from carryover. Sausage cooked before topping: 165°F. Reheated rib roast: 165°F before it goes on the pizza and still ≥165°F after baking. Pepperoni: confirm 165°F if that pie is served to the household (or briefly pan-heat her pepperoni first).",
+       "165°F is a measured endpoint, not something to count on from carryover. Sausage cooked before topping: 165°F. Reheated rib roast: 165°F before it goes on the pizza and still ≥165°F after baking. Pepperoni: confirm 165°F if that pie is served to the household (or briefly pan-heat the pepperoni first).",
        "Masterbuilt wood limit: never exceed ½ lb of wood at one time. Start with 2–4 oz of applewood.",
        "Refrigerate leftovers within 2 hours; fridge ≤40°F."
       ]
@@ -5048,7 +5048,7 @@
        ],
        [
         "Recovery",
-        "2–4 min between pies, until the stone is back in range (longer in cold cold weather)"
+        "2–4 min between pies, until the stone is back in range (longer in cold weather)"
        ]
       ]
      },
@@ -6211,7 +6211,7 @@
      },
      {
       "type": "p",
-      "text": "Calories are planning estimates. Rating: Loved / Liked / Don't do again. Tell Family Chef after cooking."
+      "text": "Calories are planning estimates. Rating: Loved / Liked / Don't do again. Note the rating after cooking."
      }
     ]
    }
@@ -6228,7 +6228,7 @@
   "id": "09",
   "title": "NYE Slow-Cooker Slider Bar & Holiday Drinks Bar",
   "headline": "Thursday, December 31, 2026 · Dinner & celebration · Serves 7 (5 adults, including two children)",
-  "intro": "Two proteins on warm buttered brioche with melted cheese: The Smokehouse Slider (cheddar, pulled pork, apple slaw, pickle) and The Little Italian (provolone, turkey meatball, marinara, basil). Then three cranberry-orange drinks: The Scarlet Garden (the household mocktail), The Winter Reserve (alcohol-free cranberry smash) and The Midnight Spark (children' fizz).",
+  "intro": "Two proteins on warm buttered brioche with melted cheese: The Smokehouse Slider (cheddar, pulled pork, apple slaw, pickle) and The Little Italian (provolone, turkey meatball, marinara, basil). Then three cranberry-orange drinks: The Scarlet Garden (the household mocktail), The Winter Reserve (alcohol-free cranberry smash) and The Midnight Spark (children's fizz).",
   "glance": {
    "type": "table",
    "headers": [
@@ -6321,7 +6321,7 @@
      },
      {
       "type": "p",
-      "text": "Two proteins on warm buttered brioche with melted cheese: The Smokehouse Slider (cheddar, pulled pork, apple slaw, pickle) and The Little Italian (provolone, turkey meatball, marinara, basil). Then three cranberry-orange drinks: The Scarlet Garden (the household mocktail), The Winter Reserve (alcohol-free cranberry smash) and The Midnight Spark (children' fizz)."
+      "text": "Two proteins on warm buttered brioche with melted cheese: The Smokehouse Slider (cheddar, pulled pork, apple slaw, pickle) and The Little Italian (provolone, turkey meatball, marinara, basil). Then three cranberry-orange drinks: The Scarlet Garden (the household mocktail), The Winter Reserve (alcohol-free cranberry smash) and The Midnight Spark (children's fizz)."
      }
     ]
    },
@@ -6630,7 +6630,7 @@
     "blocks": [
      {
       "type": "p",
-      "text": "Six named recipients: the household diner, three adult smash servings and the children. The seventh guest gets a second zero-alcohol mocktail."
+      "text": "Six servings: one zero-alcohol mocktail, three adult smash servings and the children. One extra guest gets a second zero-alcohol mocktail."
      },
      {
       "type": "table",
@@ -6957,7 +6957,7 @@
       ],
       "rows": [
        [
-        "Zero-alcohol (the household diner + children)",
+        "Zero-alcohol (mocktail + children)",
         "Prepare first",
         "Measuring tools, ice scoop, glasses, syrup portion, garnishes"
        ],
@@ -7019,7 +7019,7 @@
     "ovenNote": ""
    },
    {
-    "overview": "Drinks bar — Six named recipients: the household diner, three adult smash servings and the children. The seventh guest gets a second zero-alcohol mocktail.",
+    "overview": "Drinks bar — Six servings: one zero-alcohol mocktail, three adult smash servings and the children. One extra guest gets a second zero-alcohol mocktail.",
     "mise": "",
     "ovenNote": ""
    }
@@ -8593,7 +8593,7 @@
   "id": "13",
   "title": "Light Grazing & Pancake Nibbles",
   "headline": "Fri Dec 25 · Lunch",
-  "intro": "Christmas Day lunch · Serves 7 · ~15 min · ~280 kcal per serving · Strictly shellfish-free · Pasteurized dairy and eggs for the household A light Christmas Day lunch: warm leftover pancake bites with a dusting of powdered sugar and maple, plus a small grazing plate of winter fruit, pasteurized cheese, and crackers, saving room for dinner at Aunt's house.",
+  "intro": "Christmas Day lunch · Serves 7 · ~15 min · ~280 kcal per serving · Strictly shellfish-free · Pasteurized dairy and eggs for the household A light Christmas Day lunch: warm leftover pancake bites with a dusting of powdered sugar and maple, plus a small grazing plate of winter fruit, pasteurized cheese, and crackers, saving room for dinner at a holiday gathering.",
   "glance": {
    "type": "table",
    "headers": [
@@ -8662,7 +8662,7 @@
      },
      {
       "type": "p",
-      "text": "A light Christmas Day lunch: warm leftover pancake bites with a dusting of powdered sugar and maple, plus a small grazing plate of winter fruit, pasteurized cheese, and crackers, saving room for dinner at Aunt's house."
+      "text": "A light Christmas Day lunch: warm leftover pancake bites with a dusting of powdered sugar and maple, plus a small grazing plate of winter fruit, pasteurized cheese, and crackers, saving room for dinner at a holiday gathering."
      }
     ]
    },

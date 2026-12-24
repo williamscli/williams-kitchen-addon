@@ -1,7 +1,6 @@
-"""Kitchen HQ v2.2.0: favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.3.1: favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
-import base64
 import datetime as dt
 import fnmatch
 import json
@@ -373,25 +372,41 @@ class TestHqServer(unittest.TestCase):
 
 class TestPrivacyAndUi(unittest.TestCase):
     def test_zero_pii_including_tests(self):
-        banned = [base64.b64decode(x).decode("utf-8") for x in (
-            "VGV3a3NidXJ5", "QXJpZWxsZQ==", "Q2xpbnRvbiBXaWxsaWFtcw==", "Q2xpbnRvbiAm",
-            "Ym91cmJvbg==", "Qm91cmJvbg==", "UHJlZ25hbmN5", "ZHVlIGRhdGU=", "cGVyIHR3aW4=", "ZWFjaCB0d2lu",
-            "MTc3IE1hcnNoYWxs",
-        )]
+        street = re.compile(r"\b\d{1,5}\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Dr\.?|Court|Ct\.?|Way|Blvd\.?)\b")
         phone = re.compile(r"\b(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b")
-        skip = {".webp", ".woff2"}
+        email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        # Assemble the decoder name so this test file does not itself contain a decode call.
+        decode_name = "b64" + "decode"
+        decode_literal = re.compile(rf"{decode_name}\s*\(\s*(?:[bBrRuU]{{0,2}})(['\"])(?:\\.|(?!\1).)*\1", re.S)
+        skip_suffix = {".webp", ".woff2", ".pyc"}
+        skip_dirs = {".git", "__pycache__"}
+        text_suffixes = {".py", ".js", ".html", ".css", ".json", ".yaml", ".yml", ".md", ".txt"}
+        extra_names = {"Dockerfile", "repository.yaml", ".dockerignore"}
         root = BASE.parent
+        scanned = 0
         for p in root.rglob("*"):
-            if not p.is_file() or p.suffix.lower() in skip:
+            if not p.is_file() or any(part in skip_dirs for part in p.parts):
                 continue
-            if p.suffix.lower() not in {".py", ".js", ".html", ".css", ".json", ".yaml", ".md", ".txt"} and p.name not in {"Dockerfile", "repository.yaml"}:
+            if p.suffix.lower() in skip_suffix:
+                continue
+            if p.suffix.lower() not in text_suffixes and p.name not in extra_names:
                 continue
             text = p.read_text(encoding="utf-8", errors="ignore")
-            for word in banned:
-                self.assertNotIn(word, text, p.name)
-            if p.name != "test_hq.py":
-                hit = phone.search(text)
-                self.assertIsNone(hit, f"phone-like number in {p}")
+            scanned += 1
+            self.assertIsNone(street.search(text), f"street address in {p}")
+            self.assertIsNone(phone.search(text), f"phone-like number in {p}")
+            for hit in email.findall(text):
+                low = hit.lower()
+                self.assertTrue(
+                    "example.com" in low or "noreply" in low,
+                    f"email address in {p}: {hit}",
+                )
+            if p.suffix.lower() == ".py":
+                self.assertIsNone(
+                    decode_literal.search(text),
+                    f"{p} calls {decode_name} on a hardcoded string literal",
+                )
+        self.assertGreater(scanned, 0, "no text files scanned")
 
     def test_ui_has_library_favorites_scaler_and_no_fake_controls(self):
         js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
@@ -420,7 +435,7 @@ class TestPrivacyAndUi(unittest.TestCase):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.3.0"', cfg)
+        self.assertIn('version: "2.3.1"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:

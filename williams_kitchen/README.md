@@ -1,6 +1,6 @@
-# Williams Kitchen v2.3.0: Full Guide recipe details on the Nest Hub reader
+# Williams Kitchen v2.3.1: Full Guide recipe details on the Nest Hub reader
 
-v2.3.0 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores Family Chef's full recipe details for all 21 recipes.
+v2.3.1 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores the full recipe details for all 21 recipes.
 
 - Browse all 21 recipes from Home, with All / Favorites / Dinner / Breakfast / Sides / Sweets/Drinks chips and a ♥ favorite toggle. Favorites persist in `/data/favorites.json` across KeepCast recasts.
 - Home shows Menu: calendar events only, weather with high/low, a read-only shopping list, and LocalThings washer/dryer status. Each source has its own freshness. Unavailable sources never fake Off, Done, or a holiday title.
