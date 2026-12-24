@@ -3,7 +3,7 @@
   "id": "01",
   "title": "Christmas Eve Standing Rib Roast Feast",
   "headline": "Thursday, December 24, 2026 · Dinner service at 6:00 PM · Serves 7 (5 adults + two children), plus generous leftovers",
-  "intro": "Indoor oven reverse-seared standing rib roast, 12 lb (split 3-bone + 1-bone) · garlic-thyme Yukon Gold pommes purée · maple-Dijon Brussels sprouts & carrots · alcohol-free mushroom-shallot jus · lemon-chive horseradish cream",
+  "intro": "Indoor oven reverse-seared rib roast, 12 lb (2×5 lb + 1×2 lb; two 5 lb roasts + one 2 lb roast, staggered) · garlic-thyme Yukon Gold pommes purée · maple-Dijon Brussels sprouts & carrots · alcohol-free mushroom-shallot jus · lemon-chive horseradish cream",
   "glance": {
    "type": "table",
    "headers": [
@@ -25,15 +25,15 @@
     ],
     [
      "Passive preparation",
-     "24 hr dry brine + 4–6 hr cooking"
+     "~16 hr dry brine (from 8:00 PM Dec 23) + ~3 hr cooking"
     ],
     [
      "Equipment",
-     "LG LSGL6335X oven (250°F actual reverse roast → 425°F actual sides → 500°F crust blast), LG gas stovetop, slow cooker"
+     "LG LSGL6335X oven (ProBake Convection Roast set to 300°F = 275°F actual → 425°F actual sides → 500°F standard Bake crust sear), LG gas stovetop"
     ]
    ]
   },
-  "ovenNote": "LG LSGL6335X oven settings (read before preheating): Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Bake. Dry-brine salt calculator (1% of actual weight): Roast · Example weight · Diamond Crystal kosher salt · Morton kosher salt Three-bone roast · 7.5 lb · 3¾ tbsp · 2½ tbsp One-bone roast · 2.5 lb · 1¼ tbsp · 2½ tsp Total · 10.0 lb · 5 tbsp · 3 tbsp + 1 tsp Your roast today (3-bone ~9 lb) · 9.0 lb · 4½ tbsp · 3 tbsp Your roast today (1-bone ~3 lb) · 3.0 lb · 1½ tbsp · 1 tbsp Your roast today, total · 12.0 lb · 6 tbsp · 4 tbsp Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Diamond Crystal and Morton are not interchangeable by volume (Morton is denser), so check which brand you have before measuring. Thermal control: Roast · Pull from the 250°F oven · After 45–60 min loose-foil rest + 500°F blast · Rest before slicing Three-bone roast (~9 lb) · 138–140°F coldest center · Verify ≥145°F coldest center · At least 3 min One-bone roast (~3 lb, Tray B) · 138–140°F coldest center (reached earlier) · Verify ≥145°F coldest center · At least 3 min; preferably 5–10 Estimated slow-roast time at 250°F actual: ~3½ to 4½ hours for an unsplit 12 lb roast, ~3 to 3½ hours for the ~9 lb piece, and ~1¾ to 2¼ hours for the ~3 lb piece. Pull each piece by its internal temperature, not the clock. If the small piece reaches 138–140°F early, pull it, tent it loosely with foil, and hold it at room temperature until the 500°F blast; if it would sit more than about 2 hours, keep it loosely covered in a warm (not hot) spot and re-check that it reaches ≥145°F before serving.",
+  "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner.",
   "sections": [
    {
     "id": "at-a-glance",
@@ -62,11 +62,11 @@
        ],
        [
         "Passive preparation",
-        "24 hr dry brine + 4–6 hr cooking"
+        "~16 hr dry brine (from 8:00 PM Dec 23) + ~3 hr cooking"
        ],
        [
         "Equipment",
-        "LG LSGL6335X oven (250°F actual reverse roast → 425°F actual sides → 500°F crust blast), LG gas stovetop, slow cooker"
+        "LG LSGL6335X oven (ProBake Convection Roast set to 300°F = 275°F actual → 425°F actual sides → 500°F standard Bake crust sear), LG gas stovetop"
        ]
       ]
      }
@@ -84,7 +84,7 @@
      },
      {
       "type": "p",
-      "text": "Indoor oven reverse-seared standing rib roast, 12 lb (split 3-bone + 1-bone) · garlic-thyme Yukon Gold pommes purée · maple-Dijon Brussels sprouts & carrots · alcohol-free mushroom-shallot jus · lemon-chive horseradish cream"
+      "text": "Indoor oven reverse-seared rib roast, 12 lb (2×5 lb + 1×2 lb; two 5 lb roasts + one 2 lb roast, staggered) · garlic-thyme Yukon Gold pommes purée · maple-Dijon Brussels sprouts & carrots · alcohol-free mushroom-shallot jus · lemon-chive horseradish cream"
      }
     ]
    },
@@ -114,16 +114,16 @@
         "Pasteurized only"
        ],
        [
-        "3-bone roast (~9 lb)",
-        "Pull from the 250°F oven at 138–140°F coldest center; 45–60 min loose-foil rest + 500°F blast bring it to ≥145°F. Verify ≥145°F before slicing"
+        "All three roasts (two 5 lb + one 2 lb)",
+        "Out of the 275°F actual oven together ~5:00–5:10 PM; 35–45 min loose-foil rest + 500°F sear. Target ≥145°F coldest center, then at least 3 min rest"
        ],
        [
-        "1-bone roast (~3 lb, Tray B)",
-        "Pull from the 250°F oven at 138–140°F coldest center (it gets there earlier); 45–60 min loose-foil rest + 500°F blast. Verify ≥145°F coldest center, then at least 3 min rest before slicing"
+        "Sensitive diners and the children",
+        "Guaranteed finish: carve sensitive diners' and the children's slices and gently simmer them in the hot mushroom-shallot jus for 1–2 minutes until steaming hot and no longer pink or red in the center (≥145°F)"
        ],
        [
-        "Pommes purée / jus holding",
-        "≥140°F (purée target 145–155°F)"
+        "Mashed potatoes / jus holding",
+        "Served hot; jus steaming (165°F+)"
        ],
        [
         "Horseradish cream",
@@ -142,23 +142,24 @@
      {
       "type": "list",
       "items": [
-       "The USDA minimum for whole beef is 145°F with a three-minute rest. Today's indoor single-oven plan cooks both pieces to that ≥145°F standard (medium), so every slice is safe for every diner.",
-       "Use separate carving boards, serving utensils and clearly identified temperature probes for the two roasts. Label two trays: Tray A and Tray B.",
+       "The USDA minimum for whole beef is 145°F with a three-minute rest.",
+       "No meat thermometer on hand today. Use the staggered schedule and the timing and visual cues in the doneness guide below, and use the jus simmer to guarantee sensitive diners' and the children's slices reach ≥145°F. Visual cues and timing are estimates, not measurements.",
+       "Keep sensitive diners' and the children's jus-finished slices on a separate plate (Tray B) with separate tongs.",
        "Verify packaged broth, mustard, horseradish and gelatin for shellfish ingredients and potential manufacturing cross-contact.",
-       "Do not rely on predicted carryover cooking to reach the ≥145°F standard. Carryover is variable: measure the coldest center of each piece with an instant-read thermometer after the 500°F blast, and if either is under 145°F, return it to a 325°F oven until it reads ≥145°F, then rest at least 3 minutes."
+       "Do not rely on predicted carryover cooking alone to reach ≥145°F for sensitive diners. Carryover is variable."
       ]
      }
     ]
    },
    {
-    "id": "a-indoor-oven-reverse-seared-standing-rib-roast-lg-lsgl6335x",
-    "title": "A. Indoor oven reverse-seared standing rib roast (LG LSGL6335X)",
+    "id": "a-indoor-oven-reverse-seared-rib-roast-lg-lsgl6335x",
+    "title": "A. Indoor oven reverse-seared rib roast (LG LSGL6335X)",
     "level": 2,
     "jump": "overview",
     "blocks": [
      {
       "type": "p",
-      "text": "Rain-day method: no outdoor cooking. Season the dry-brined meat, roast it gently in the LG oven at 250°F actual so it cooks evenly edge to edge, rest it loosely tented while the same oven roasts the vegetables, then blast it at 500°F for a deeply mahogany, crackling crust. Splitting the roast before cooking lets the smaller piece be tracked by its own temperature."
+      "text": "Rain-day method: all indoors. The ~16-hour dry-brined 12 lb rib roast is split into two 5 lb roasts and one 2 lb roast. Season with the garlic-powder and cracked-pepper rub, roast gently on LG ProBake Convection Roast set to 300°F (275°F actual) on a staggered schedule so all three finish together, rest loosely tented while the same oven roasts the vegetables and the jus simmers, then sear at 500°F for a mahogany, crackling crust."
      }
     ]
    },
@@ -176,23 +177,23 @@
       ],
       "rows": [
        [
-        "Four-bone standing rib roast",
-        "12 lb (the 12 lb roast), butcher-split into a 3-bone ~9 lb piece + a 1-bone ~3 lb piece"
+        "Standing rib roast",
+        "12 lb total: 2×5 lb + 1×2 lb (two 5 lb roasts + one 2 lb roast)"
        ],
        [
         "Kosher salt (dry brine)",
         "1% of roast weight (6 tbsp Diamond Crystal or 4 tbsp Morton for 12 lb)"
        ],
        [
-        "Coarsely ground black pepper",
+        "Coarsely cracked black pepper",
         "2 tbsp"
        ],
        [
-        "Granulated garlic",
+        "Garlic powder",
         "1 tbsp"
        ],
        [
-        "Granulated onion",
+        "Granulated garlic",
         "1 tbsp"
        ],
        [
@@ -215,11 +216,7 @@
      },
      {
       "type": "p",
-      "text": "Purchase an intact, non-mechanically-tenderized roast with a roughly ¼-inch fat cap. Ask the butcher to separate it into a three-bone roast and a one-bone roast, ensuring the smaller cut has sufficient meat for every diner."
-     },
-     {
-      "type": "p",
-      "text": "Indoor smoky depth (chef note): Adding ½ tsp smoked paprika to the pepper-garlic-onion rub gives a subtle wood-fired hint indoors, with no outdoor grill needed. It is optional; skip it if you don't have it on hand."
+      "text": "Rub note: The rub uses garlic powder and coarsely cracked black pepper. Skip onion powder. Do not remove the rub before or during cooking."
      }
     ]
    },
@@ -233,34 +230,26 @@
       "type": "table",
       "headers": [
        "Stage",
-       "Target actual chamber temp",
-       "ProBake Convection Roast/Bake with Auto Conversion ON",
-       "Standard Bake (no auto-conversion)"
+       "Setting",
+       "Actual chamber temp"
       ],
       "rows": [
        [
         "Slow reverse roast",
-        "250°F",
-        "Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F)",
-        "Set 250°F"
+        "ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F)",
+        "275°F"
        ],
        [
         "Vegetable roasting",
-        "425°F",
-        "Enter 450°F",
-        "Set 425°F"
+        "ProBake Convection Roast set to 450°F, or standard Bake 425°F",
+        "425°F"
        ],
        [
-        "Final crust blast",
-        "500°F",
-        "Use standard Bake set to 500°F",
-        "Set 500°F"
+        "Final crust sear",
+        "Standard Bake set to 500°F, vent hood on high",
+        "500°F"
        ]
       ]
-     },
-     {
-      "type": "p",
-      "text": "If you are not sure whether Auto Conversion is on, check the oven display or use standard Bake."
      }
     ]
    },
@@ -274,43 +263,31 @@
       "type": "table",
       "headers": [
        "Roast",
-       "Example weight",
+       "Weight",
        "Diamond Crystal kosher salt",
        "Morton kosher salt"
       ],
       "rows": [
        [
-        "Three-bone roast",
-        "7.5 lb",
-        "3¾ tbsp",
-        "2½ tbsp"
+        "5 lb roast #1",
+        "5.0 lb",
+        "2½ tbsp",
+        "1 tbsp + 2 tsp"
        ],
        [
-        "One-bone roast",
-        "2.5 lb",
-        "1¼ tbsp",
-        "2½ tsp"
+        "5 lb roast #2",
+        "5.0 lb",
+        "2½ tbsp",
+        "1 tbsp + 2 tsp"
+       ],
+       [
+        "2 lb roast",
+        "2.0 lb",
+        "1 tbsp",
+        "2 tsp"
        ],
        [
         "Total",
-        "10.0 lb",
-        "5 tbsp",
-        "3 tbsp + 1 tsp"
-       ],
-       [
-        "Your roast today (3-bone ~9 lb)",
-        "9.0 lb",
-        "4½ tbsp",
-        "3 tbsp"
-       ],
-       [
-        "Your roast today (1-bone ~3 lb)",
-        "3.0 lb",
-        "1½ tbsp",
-        "1 tbsp"
-       ],
-       [
-        "Your roast today, total",
         "12.0 lb",
         "6 tbsp",
         "4 tbsp"
@@ -324,8 +301,8 @@
     ]
    },
    {
-    "id": "thermal-control",
-    "title": "Thermal control",
+    "id": "staggered-schedule-and-doneness-no-thermometer",
+    "title": "Staggered schedule and doneness (no thermometer)",
     "level": 3,
     "jump": "safety",
     "blocks": [
@@ -333,28 +310,34 @@
       "type": "table",
       "headers": [
        "Roast",
-       "Pull from the 250°F oven",
-       "After 45–60 min loose-foil rest + 500°F blast",
-       "Rest before slicing"
+       "Into the oven",
+       "Out of the oven",
+       "Time in oven at 275°F actual"
       ],
       "rows": [
        [
-        "Three-bone roast (~9 lb)",
-        "138–140°F coldest center",
-        "Verify ≥145°F coldest center",
-        "At least 3 min"
+        "Two 5 lb roasts",
+        "3:00 PM",
+        "~5:00–5:10 PM",
+        "~2 hr to 2 hr 10 min"
        ],
        [
-        "One-bone roast (~3 lb, Tray B)",
-        "138–140°F coldest center (reached earlier)",
-        "Verify ≥145°F coldest center",
-        "At least 3 min; preferably 5–10"
+        "One 2 lb roast",
+        "3:50 PM (stays refrigerated until then)",
+        "~5:00–5:10 PM",
+        "~1 hr 10 min to 1 hr 20 min"
        ]
       ]
      },
      {
-      "type": "p",
-      "text": "Estimated slow-roast time at 250°F actual: ~3½ to 4½ hours for an unsplit 12 lb roast, ~3 to 3½ hours for the ~9 lb piece, and ~1¾ to 2¼ hours for the ~3 lb piece. Pull each piece by its internal temperature, not the clock. If the small piece reaches 138–140°F early, pull it, tent it loosely with foil, and hold it at room temperature until the 500°F blast; if it would sit more than about 2 hours, keep it loosely covered in a warm (not hot) spot and re-check that it reaches ≥145°F before serving."
+      "type": "list",
+      "items": [
+       "Follow the staggered times above; all three roasts come out together around 5:00–5:10 PM.",
+       "Touch test: press the center of each roast with a fingertip or tongs. It should feel firm-springy, like the fleshy base of your thumb when your thumb and middle finger touch, rather than soft and squishy.",
+       "Juices: a skewer or knife tip pushed into the center and withdrawn should bring out clear-to-pale-pink juices, not bright red.",
+       "Rest loosely tented 35–45 minutes, then sear at 500°F.",
+       "For sensitive diners and the children: carve their slices and gently simmer them in the hot mushroom-shallot jus for 1–2 minutes until steaming hot and no longer pink or red in the center. This guarantees ≥145°F without a thermometer."
+      ]
      }
     ]
    },
@@ -367,129 +350,126 @@
      {
       "type": "list",
       "items": [
-       "Two leave-in digital meat probes (LG oven probe or wireless) and an instant-read thermometer",
-       "One heavy foil-lined rimmed roasting pan with a wire rack (large enough for both pieces), plus sheet pans for the vegetables",
+       "Heavy foil-lined rimmed roasting pan(s) with wire rack(s) that hold all three roasts with space between them, plus sheet pans for the vegetables",
        "Aluminum foil for tenting, heat-resistant gloves, butcher's twine and long tongs",
-       "A cutting board or platter for the resting roast, plus separate carving boards and knives",
-       "A stovetop saucepan for the pan drippings and jus; measuring spoons",
-       "Two clearly marked trays: Tray A and Tray B"
+       "A cutting board or platter for the resting roasts, plus separate carving boards and knives",
+       "A stovetop saucepan for the pan drippings and jus, and a skillet for simmering sensitive diners' slices; measuring spoons",
+       "Two plates: one for sensitive diners' and the children's jus-finished slices (Tray B), one for everyone else"
       ]
      }
     ]
    },
    {
-    "id": "step-1-dry-brine-december-23-12-00-pm",
-    "title": "Step 1 — Dry-brine (December 23, 12:00 PM)",
+    "id": "step-1-dry-brine-december-23-8-00-pm",
+    "title": "Step 1 — Dry-brine (December 23, 8:00 PM)",
     "level": 3,
     "jump": "timeline",
     "blocks": [
      {
       "type": "steps",
       "items": [
-       "Pat both roasts (the butcher-split 3-bone ~9 lb and 1-bone ~3 lb pieces of your 12 lb rib roast) completely dry with paper towels.",
-       "Note each roast's weight in pounds separately (from the package label or a scale): about 9 lb for the 3-bone piece and about 3 lb for the 1-bone piece of your 12 lb roast.",
-       "Measure kosher salt equal to 1% of each roast's weight: 1½ tsp (½ tbsp) Diamond Crystal kosher salt per lb, or 1 tsp Morton kosher salt per lb (e.g., a 12 lb roast takes 6 tbsp Diamond Crystal or 4 tbsp Morton in total).",
-       "Distribute each roast's measured salt evenly across all exposed surfaces (for the 12 lb roast: 4½ tbsp Diamond Crystal or 3 tbsp Morton on the ~9 lb piece, and 1½ tbsp Diamond Crystal or 1 tbsp Morton on the ~3 lb piece).",
-       "Secure loose meat or detached rib bones on both pieces of the 12 lb roast with butcher's twine.",
-       "Place each roast on its designated wire rack (the two pieces of the 12 lb roast may share one large rack if spaced apart).",
-       "Refrigerate uncovered on the bottom shelf for approximately 24 hours, until cooking begins the following afternoon."
+       "Pat all three roasts (two 5 lb roasts and one 2 lb roast, 12 lb total) completely dry with paper towels.",
+       "Note each roast's weight in pounds separately (from the package label or a scale): 5 lb, 5 lb and 2 lb.",
+       "Measure kosher salt equal to 1% of each roast's weight: 1½ tsp (½ tbsp) Diamond Crystal kosher salt per lb, or 1 tsp Morton kosher salt per lb (the 12 lb total takes 6 tbsp Diamond Crystal or 4 tbsp Morton).",
+       "Distribute each roast's measured salt evenly across all exposed surfaces: each 5 lb roast gets 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton, and the 2 lb roast gets 1 tbsp Diamond Crystal or 2 tsp Morton.",
+       "Secure loose meat or detached rib bones on all three roasts (two 5 lb + one 2 lb) with butcher's twine.",
+       "Place each roast on a wire rack (the three roasts, 12 lb total, may share racks if spaced apart).",
+       "Refrigerate uncovered on the bottom shelf from 8:00 PM Dec 23, about 16 hours, until cooking begins the next afternoon."
       ]
      },
      {
       "type": "p",
-      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. (For a full 24-hour brine before the ~1:00 PM oven start, begin at noon on Dec 23 rather than the evening.)"
+      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. A ~16-hour dry brine is ideal for this roast."
      }
     ]
    },
    {
-    "id": "step-2-temper-and-season-12-15-12-30-pm",
-    "title": "Step 2 — Temper and season (12:15–12:30 PM)",
+    "id": "step-2-season-with-the-garlic-pepper-rub-2-30-2-50-pm",
+    "title": "Step 2 — Season with the garlic-pepper rub (~2:30–2:50 PM)",
     "level": 3,
     "jump": "overview",
     "blocks": [
      {
       "type": "p",
-      "text": "Active: 15 min · Passive: 30–45 min tempering"
+      "text": "Active: 15 min"
      },
      {
       "type": "steps",
       "items": [
-       "Pull both dry-brined pieces of the 12 lb rib roast (3-bone ~9 lb and 1-bone ~3 lb) from the refrigerator about 1 to 1½ hours before roasting, around 12:15–12:30 PM.",
-       "Pat both pieces of the 12 lb rib roast dry with paper towels if the surface is damp.",
-       "Combine the 2 tbsp coarsely ground black pepper, 1 tbsp granulated garlic and 1 tbsp granulated onion (plus the optional ½ tsp smoked paprika, if using).",
-       "Combine the 2 tbsp minced fresh rosemary and 2 tbsp fresh thyme leaves in a separate bowl; set them aside to press onto the crust right before the 500°F blast.",
-       "Coat both pieces with 1 tbsp of the 2 tbsp avocado oil (or 1 tbsp softened pasteurized unsalted butter), then rub the pepper-garlic-onion mixture proportionally over all surfaces.",
-       "Insert a temperature probe into the geometric center of each of the two pieces (3-bone ~9 lb and 1-bone ~3 lb), avoiding bones and large fat pockets.",
-       "Set both seasoned pieces (12 lb total) bone-side down, fat cap up, on the wire rack in the heavy foil-lined rimmed roasting pan, and let them temper on the counter while the oven preheats.",
-       "Meanwhile, prep the 1½ lb carrots and 1½ lb Brussels sprouts and start the slow-cooker mashed potatoes with the 3 lb Yukon Gold potatoes (sections B and C)."
+       "Take the two 5 lb dry-brined roasts out of the refrigerator about 2:30 PM; leave the 2 lb roast refrigerated until 3:50 PM.",
+       "Pat the two 5 lb roasts dry with paper towels if the surface is damp.",
+       "Combine the 2 tbsp coarsely cracked black pepper, 1 tbsp garlic powder and 1 tbsp granulated garlic (plus the optional ½ tsp smoked paprika, if using). Skip onion powder.",
+       "Combine the 2 tbsp minced fresh rosemary and 2 tbsp fresh thyme leaves in a separate bowl; set them aside to press onto the crust right before the 500°F sear.",
+       "Coat the two 5 lb roasts with about 1½ tsp avocado oil each (about 1 tbsp of the 2 tbsp total; or softened pasteurized unsalted butter), then rub the garlic-pepper mixture proportionally over all surfaces. Do not remove the rub.",
+       "Set both 5 lb roasts bone-side down, fat cap up, on the wire rack in the heavy foil-lined rimmed roasting pan."
       ]
      }
     ]
    },
    {
-    "id": "step-3-low-and-slow-reverse-roast-in-the-lg-oven-1-00-1-15-pm",
-    "title": "Step 3 — Low-and-slow reverse roast in the LG oven (~1:00–1:15 PM)",
+    "id": "step-3-staggered-reverse-roast-in-the-lg-oven-3-00-pm-and-3-50-pm",
+    "title": "Step 3 — Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
     "level": 3,
     "jump": "overview",
     "blocks": [
      {
       "type": "p",
-      "text": "Active: 5 min · Passive: ~3–3½ hr for the ~9 lb piece, ~1¾–2¼ hr for the ~3 lb piece"
+      "text": "Active: 10 min · Passive: ~2 hr to 2 hr 10 min for the 5 lb roasts; ~1 hr 10 min to 1 hr 20 min for the 2 lb roast"
      },
      {
       "type": "steps",
       "items": [
-       "Preheat the LG LSGL6335X oven to an actual 250°F: enter 275°F on ProBake Convection Roast/Bake with Auto Conversion ON, or set 250°F on standard Bake.",
-       "Place the roasting pan with both pieces of the 12 lb roast (bone-side down, fat cap up) on the lower-middle rack at ~1:00–1:15 PM.",
-       "Keep the slow cooker mashed potatoes (3 lb Yukon Gold potatoes) running hands-free on the counter, held at 145–155°F.",
-       "Begin monitoring the probes closely after about 1½ hours; the smaller 1-bone piece will reach temperature first.",
-       "Pull the 1-bone piece when its coldest center reaches 138–140°F, move it to a board or platter, and tent it loosely with foil.",
-       "Pull the 3-bone piece when its coldest center reaches 138–140°F (expected ~4:45–5:00 PM), move it to a board or platter, and tent it loosely with foil.",
-       "Pour off and skim the flavorful pan drippings from the 12 lb roast into the stovetop saucepan; you will use them to build the mushroom-shallot jus on the gas burners.",
-       "Tent both pieces loosely with foil for 45–60 minutes. This long rest is what gives reverse-seared prime rib its edge-to-edge rosy interior, and it frees the oven for the vegetables."
+       "Preheat the LG LSGL6335X oven on ProBake Convection Roast set to 300°F, which runs at 275°F actual because LG automatically subtracts 25°F.",
+       "At 3:00 PM, place the two seasoned 5 lb roasts (bone-side down, fat cap up) on the lower-middle rack.",
+       "At about 3:40 PM, take the 2 lb dry-brined roast out of the refrigerator, pat it dry if damp, coat it with about 1 tsp avocado oil (or softened pasteurized butter), and rub it with its share of the garlic-pepper mixture (about 1 tbsp coarsely cracked black pepper, 1½ tsp garlic powder and 1½ tsp granulated garlic).",
+       "At 3:50 PM, put the seasoned 2 lb roast into the oven alongside the two 5 lb roasts, bone-side down, fat cap up, with space between all three.",
+       "At 4:00 PM, peel and cut the 3 lb Yukon Gold potatoes for the stovetop mashed potatoes (section B).",
+       "Around 5:00–5:10 PM, check all three roasts with the no-thermometer cues: firm-springy to the touch, and clear-to-pale-pink juices from a skewer pushed into the center. The 5 lb roasts have had ~2 hr to 2 hr 10 min and the 2 lb roast ~1 hr 10 min to 1 hr 20 min.",
+       "Move all three roasts to a cutting board or platter and tent loosely with foil for 35–45 minutes while the vegetables roast and the jus simmers.",
+       "Pour off and skim the flavorful pan drippings from the three roasts (12 lb total) into the stovetop saucepan to build the mushroom-shallot jus on the gas burners."
       ]
      }
     ]
    },
    {
-    "id": "step-4-oven-window-for-the-sides-then-the-500-f-crust-blast-5-00-5-55-pm",
-    "title": "Step 4 — Oven window for the sides, then the 500°F crust blast (5:00–5:55 PM)",
+    "id": "step-4-vegetables-and-jus-during-the-rest-then-the-500-f-crust-sear-5-10-5-55-pm",
+    "title": "Step 4 — Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
     "level": 3,
     "jump": "overview",
     "blocks": [
      {
       "type": "p",
-      "text": "Active: 15 min · Passive: ~40 min vegetables + 8–10 min blast"
+      "text": "Active: 15 min · Passive: 35–45 min rest + 8–10 min sear"
      },
      {
       "type": "steps",
       "items": [
-       "With the roast resting, crank the LG oven to an actual 425°F (~5:00 PM): enter 450°F if ProBake Auto Conversion is ON, or set 425°F on standard Bake.",
-       "Roast the 1½ lb carrots and 1½ lb Brussels sprouts (section C) until caramelized and tender, finishing with a short Air Fry crisp if time allows; pull them by ~5:40 PM and keep them warm, loosely tented.",
-       "Meanwhile, brush the remaining 1 tbsp avocado oil (or 1 tbsp softened pasteurized unsalted butter) over both rested pieces and press on the reserved 2 tbsp minced rosemary and 2 tbsp thyme leaves.",
-       "At ~5:45 PM, crank the LG oven to 500°F standard Bake and turn the range hood fan on high so the smoke alarms stay happy.",
-       "Put both uncovered rested pieces back on the clean foil-lined rack and blast for 8–10 minutes (~5:45–5:55 PM) until deeply mahogany and crackling-crisp.",
-       "Check the coldest center of each piece with an instant-read thermometer. Both must read ≥145°F. If either is lower, return it to a 325°F oven until it reaches ≥145°F.",
-       "Rest at least 3 minutes before slicing (preferably 5–10 for the 1-bone piece). No extra long rest is needed after a reverse sear."
+       "With the roasts resting, set the LG oven to an actual 425°F (~5:10 PM): ProBake Convection Roast set to 450°F, or standard Bake at 425°F.",
+       "Roast the 1½ lb carrots and 1½ lb Brussels sprouts (section C) until caramelized and tender; pull them by ~5:40 PM and keep them warm, loosely tented. Meanwhile, simmer the mushroom-shallot jus on the stovetop.",
+       "Meanwhile, brush the remaining ~2 tsp avocado oil (or ~2 tsp softened pasteurized unsalted butter) over the three rested roasts and press on the reserved 2 tbsp minced rosemary and 2 tbsp thyme leaves. Leave the garlic-pepper rub on.",
+       "At ~5:45 PM, set the LG oven to 500°F standard Bake and turn the vent hood fan on high.",
+       "Put all three uncovered rested roasts back on the clean foil-lined rack and sear for 8–10 minutes (~5:45–5:55 PM) until deeply mahogany and crackling-crisp.",
+       "Check closely at 7–8 minutes: garlic in the crust can darken quickly, so pull the roasts early if the crust is already deeply browned.",
+       "Rest at least 3 minutes before slicing."
       ]
      }
     ]
    },
    {
-    "id": "step-5-carve-and-present-6-00-pm",
-    "title": "Step 5 — Carve and present (6:00 PM)",
+    "id": "step-5-carve-sensitive-diners-jus-finish-and-present-6-00-pm",
+    "title": "Step 5 — Carve, sensitive diners' jus finish, and present (6:00 PM)",
     "level": 3,
     "jump": "overview",
     "blocks": [
      {
       "type": "steps",
       "items": [
-       "Remove the butcher's twine from both roasted pieces.",
+       "Remove the butcher's twine from all three roasted pieces (two 5 lb + one 2 lb).",
        "Separate the rib bones from the meat with a long carving knife, and save all the roasted rib bones for the Dec 27 beef barley soup.",
        "Slice across the grain into ½–¾-inch adult portions.",
        "Slice the children's portions approximately ¼ inch thick.",
-       "Arrange the two preparations on separate warmed platters (every diner from the verified ≥145°F 1-bone piece).",
-       "Serve the steaming mushroom-shallot jus (165°F+) alongside rather than over the entire crust, with hot slow-cooker mashed potatoes and the roasted sides."
+       "Carve sensitive diners' slices (end-cut or center-cut) and the children's slices, and gently simmer them in the hot mushroom-shallot jus on the stovetop for 1–2 minutes until steaming hot and no longer pink or red in the center. This guarantees ≥145°F without a thermometer. Lift them out with separate tongs onto their own plate (Tray B).",
+       "Serve the steaming mushroom-shallot jus (165°F+) alongside rather than over the entire crust, with hot stovetop mashed potatoes and the roasted sides."
       ]
      },
      {
@@ -511,14 +491,14 @@
     ]
    },
    {
-    "id": "b-slow-cooker-garlic-thyme-yukon-gold-pommes-pur-e",
-    "title": "B. Slow-cooker garlic-thyme Yukon Gold pommes purée",
+    "id": "b-stovetop-garlic-thyme-yukon-gold-mashed-potatoes",
+    "title": "B. Stovetop garlic-thyme Yukon Gold mashed potatoes",
     "level": 2,
     "jump": "overview",
     "blocks": [
      {
       "type": "p",
-      "text": "Silken French-style potatoes infused with garlic, thyme and cultured butter. Serves 7 · Active/Passive 25/30 min · ~345 kcal"
+      "text": "Silken French-style potatoes infused with garlic, thyme and cultured butter, made and held entirely on the stovetop. Serves 7 · Active/Passive 25/30 min · ~345 kcal"
      }
     ]
    },
@@ -549,7 +529,7 @@
        ],
        [
         "Pasteurized whole milk",
-        "½ cup"
+        "½ cup, plus 1–2 tbsp warm for rewarming"
        ],
        [
         "Garlic, peeled",
@@ -587,7 +567,7 @@
      },
      {
       "type": "p",
-      "text": "Mise en place: Peel and cut the potatoes into uniform 1½-inch pieces. Cube the butter. Lightly crush the garlic cloves. Prepare a potato ricer, saucepan, colander and slow cooker."
+      "text": "Mise en place: Peel and cut the potatoes into uniform 1½-inch pieces. Cube the butter. Lightly crush the garlic cloves. Prepare a potato ricer or masher, saucepan, colander and a tight-fitting lid."
      }
     ]
    },
@@ -600,25 +580,24 @@
      {
       "type": "steps",
       "items": [
-       "Place the 3 lb peeled Yukon Gold potatoes in a large pot; add the ~12¾ cups cold water and the 4 tsp of cooking salt.",
-       "Bring to a gentle boil, reduce to a steady simmer, and cook 20–25 minutes until a knife passes through without resistance.",
-       "Combine the ¾ cup pasteurized heavy cream, ½ cup pasteurized whole milk, 6 crushed garlic cloves and 6 fresh thyme sprigs in a separate saucepan.",
-       "Heat the dairy mixture to approximately 175°F without boiling; steep 10–15 minutes over very low heat.",
+       "4:00 PM: Peel and cut the 3 lb Yukon Gold potatoes into uniform 1½-inch pieces and submerge them in the ~12¾ cups cold water in a large pot on the stove to prevent browning.",
+       "4:30 PM: Turn the burner on, add the 4 tsp fine sea salt to the ~12¾ cups water, bring to a gentle boil, and simmer 20–25 minutes until a knife slides through cleanly.",
+       "While the potatoes simmer, combine the ¾ cup pasteurized heavy cream, ½ cup pasteurized whole milk, 6 crushed garlic cloves and 6 fresh thyme sprigs in a separate saucepan.",
+       "Warm the dairy mixture over very low heat for 10–15 minutes without boiling.",
        "Strain out the 6 garlic cloves and 6 thyme sprigs.",
-       "Drain the cooked potatoes and return them to the dry pot over low heat for 60–90 seconds to evaporate excess moisture.",
-       "Pass the hot 3 lb potatoes through a potato ricer.",
-       "Fold the ½ cup cubed pasteurized butter into the potatoes in three additions.",
-       "Gradually fold in the warm infused dairy (the strained ¾ cup cream and ½ cup milk).",
+       "~5:00–5:10 PM: Drain the cooked 3 lb potatoes and return them to the empty pot over low heat for 60–90 seconds to steam dry.",
+       "Rice or mash the hot 3 lb potatoes (never a blender or food processor).",
+       "Fold the ½ cup cubed pasteurized unsalted butter into the potatoes in three additions.",
+       "Gradually fold in the warm strained cream-milk mixture (¾ cup cream and ½ cup milk).",
        "Add the ½ tsp finishing fine sea salt, ¼ tsp ground white pepper and ⅛ tsp grated fresh nutmeg.",
-       "Optionally pass the enriched purée (from the 3 lb potatoes) through a fine-mesh sieve for an exceptionally smooth finish.",
-       "Transfer the finished purée (from the 3 lb potatoes) to the prewarmed slow cooker and cover the surface directly with food-safe parchment.",
-       "Set the slow cooker to Warm and verify the potatoes remain at or above 140°F (target 145–155°F).",
-       "Immediately before service, fold gently with a spatula and garnish with 2 tbsp sliced fresh chives."
+       "5:10–6:00 PM: Cover the pot tightly with a lid, take it off the heat, and keep it on the back of the stove (it stays hot 30–40 minutes).",
+       "5:50 PM: Rewarm the mashed potatoes gently for 2–3 minutes on the lowest burner with 1–2 tbsp warm pasteurized milk, and fold gently.",
+       "Right before serving, garnish with 2 tbsp sliced fresh chives."
       ]
      },
      {
       "type": "p",
-      "text": "Avoid a blender or food processor: excessive agitation releases potato starch and creates a gummy texture. If too thick, fold in 1–2 tbsp hot pasteurized milk at a time."
+      "text": "Avoid a blender or food processor: excessive agitation releases potato starch and creates a gummy texture. If too thick, fold in 1–2 tbsp warm pasteurized milk at a time."
      }
     ]
    },
@@ -716,7 +695,7 @@
      {
       "type": "steps",
       "items": [
-       "At ~5:00 PM, once the rib roast is out and resting, set the LG oven to an actual chamber temperature of 425°F: enter 450°F on ProBake Convection Roast with Auto Conversion ON, or 425°F on standard Bake.",
+       "At ~5:10 PM, once the three roasts are out and resting, set the LG oven to an actual chamber temperature of 425°F: enter 450°F on ProBake Convection Roast with Auto Conversion ON, or 425°F on standard Bake.",
        "Toss the 1½ lb carrots with 1½ tbsp avocado oil (half of the 3 tbsp); toss the 1½ lb Brussels sprouts with the remaining 1½ tbsp avocado oil.",
        "Divide the 1 tsp fine sea salt, 1 tsp ground black pepper and 1 tsp granulated garlic evenly between the vegetables.",
        "Spread the carrots across a large rimmed sheet pan and roast for 8–10 minutes.",
@@ -726,13 +705,13 @@
      },
      {
       "type": "p",
-      "text": "Single-oven note: the vegetables share the LG oven with the rib roast, so they roast only during the roast's 45–60 minute rest (~5:00–5:40 PM). Pull them by ~5:40 PM so the oven can go to 500°F for the crust blast."
+      "text": "Single-oven note: the vegetables share the LG oven with the rib roasts, so they roast only during the roasts' 35–45 minute rest (~5:10–5:40 PM). Pull them by ~5:40 PM so the oven can go to 500°F for the crust sear."
      }
     ]
    },
    {
-    "id": "stage-2-air-fry-crisp-finish-5-35-5-40-pm-optional-if-the-500-f-blast-needs-the-oven",
-    "title": "Stage 2 — Air Fry crisp finish (~5:35–5:40 PM, optional if the 500°F blast needs the oven)",
+    "id": "stage-2-air-fry-crisp-finish-5-35-5-40-pm-optional-if-the-500-f-sear-needs-the-oven",
+    "title": "Stage 2 — Air Fry crisp finish (~5:35–5:40 PM, optional if the 500°F sear needs the oven)",
     "level": 3,
     "jump": "overview",
     "blocks": [
@@ -922,7 +901,7 @@
       "type": "steps",
       "items": [
        "Reduce heat to low; test the ~1½ cups jus on the back of a spoon and continue reducing if watery.",
-       "Remove the skillet of jus from direct heat.",
+       "Remove the skillet of ~1½ cups jus from direct heat.",
        "Whisk in the 2 tbsp cold pasteurized unsalted butter one cube at a time.",
        "Add the ½ tsp ground black pepper; taste before adding finishing salt (up to ¼ tsp fine sea salt)."
       ]
@@ -1008,7 +987,7 @@
     "blocks": [
      {
       "type": "p",
-      "text": "Service deadline: Thursday, December 24, at 6:00 PM. The meat is the critical path; everything else is scheduled around it, with the slow cooker freeing the oven for the vegetables."
+      "text": "Service deadline: Thursday, December 24, at 6:00 PM. The meat is the critical path; everything else is scheduled around it, and the mashed potatoes are made and held on the stovetop."
      }
     ]
    },
@@ -1027,14 +1006,14 @@
       ],
       "rows": [
        [
-        "12:00 PM",
-        "Dry-brine both roasts",
-        "Check weight, salt and refrigerate uncovered"
+        "8:00 PM",
+        "Dry-brine all three roasts (~16 hr)",
+        "Two 5 lb + one 2 lb; check weight, salt and refrigerate uncovered"
        ],
        [
         "6:00 PM",
         "Prepare the kitchen",
-        "Chop herbs, prepare horseradish cream, check the roasting pan and wire rack, calibrate thermometers"
+        "Chop herbs, prepare horseradish cream, check the roasting pan and wire racks"
        ],
        [
         "7:00 PM",
@@ -1060,73 +1039,98 @@
       ],
       "rows": [
        [
-        "12:15–12:30 PM",
-        "Temper the 12 lb rib roast",
-        "Pull both dry-brined pieces from the fridge, pat dry, rub with 1 tbsp avocado oil (or softened pasteurized butter) + the pepper-garlic-onion mixture; probe each center"
-       ],
-       [
-        "12:30–1:00 PM",
-        "Prep & preheat",
-        "Prep vegetables; preheat LG oven to 250°F actual (enter 275°F on ProBake Auto Conversion, or 250°F standard Bake)"
-       ],
-       [
-        "~1:00–1:15 PM",
-        "Rib roast into the LG oven",
-        "Bone-side down, fat cap up, on the rack in the foil-lined roasting pan, lower-middle rack, 250°F actual"
-       ],
-       [
-        "~2:00 PM",
-        "Begin pommes purée",
-        "Potatoes and dairy infusion; transfer to the slow cooker on Warm (≥140°F) to run hands-free"
+        "~2:30–2:50 PM",
+        "Season the two 5 lb roasts",
+        "Pat dry; rub with avocado oil (or softened pasteurized butter) + 2 tbsp cracked pepper, 1 tbsp garlic powder, 1 tbsp granulated garlic; the 2 lb roast stays refrigerated"
        ],
        [
         "~2:45 PM",
-        "Start watching probes",
-        "1-bone ~3 lb piece reaches 138–140°F first (~1¾–2¼ hr); pull it and tent loosely"
+        "Preheat LG oven",
+        "ProBake Convection Roast set to 300°F = 275°F actual"
        ],
        [
-        "~3:30 PM",
-        "Jus",
-        "Make the jus through reduction if not made ahead; hold ≥140°F"
+        "3:00 PM",
+        "Two 5 lb roasts into the oven",
+        "Bone-side down, fat cap up, lower-middle rack"
+       ],
+       [
+        "~3:40 PM",
+        "Season the 2 lb roast",
+        "Out of the fridge, pat dry, ~1 tsp avocado oil + its share of the garlic-pepper rub"
+       ],
+       [
+        "3:50 PM",
+        "2 lb roast into the oven",
+        "Alongside the two 5 lb roasts"
+       ],
+       [
+        "4:00 PM",
+        "Potatoes",
+        "Peel and cut 3 lb Yukon Gold into 1½-inch pieces; submerge in ~12¾ cups cold water"
        ],
        [
         "~4:15 PM",
         "Prepare vegetables",
-        "Dry, oil and season both trays; keep them ready for the oven window"
+        "Dry, oil and season both trays; keep them ready"
        ],
        [
-        "~4:45–5:00 PM",
-        "Pull the 3-bone roast",
-        "At 138–140°F coldest center; tent loosely with foil 45–60 min. Pour skimmed drippings into the stovetop saucepan for the jus"
+        "4:30 PM",
+        "Cook potatoes",
+        "4 tsp fine sea salt; simmer 20–25 min; warm ¾ cup cream, ½ cup milk, 6 garlic cloves, 6 thyme sprigs 10–15 min, strain"
        ],
        [
-        "~5:00–5:40 PM",
+        "~5:00–5:10 PM",
+        "All three roasts out together",
+        "5 lb roasts ~2 hr to 2 hr 10 min; 2 lb roast ~1 hr 10 min to 1 hr 20 min. Check cues: firm-springy, clear-to-pale-pink juices. Loose foil tent 35–45 min; skimmed drippings to the jus saucepan"
+       ],
+       [
+        "~5:00–5:10 PM",
+        "Finish mashed potatoes",
+        "Drain, steam dry 60–90 sec, rice/mash, ½ cup butter, strained cream-milk, ½ tsp salt, ¼ tsp white pepper, ⅛ tsp nutmeg"
+       ],
+       [
+        "~5:10–5:40 PM",
         "Oven window for sides",
-        "LG oven to 425°F actual (enter 450°F on ProBake Auto Conversion, or 425°F standard Bake); roast carrots, then Brussels sprouts; optional Air Fry crisp; keep warm loosely tented"
+        "425°F actual; roast carrots, then Brussels sprouts; optional Air Fry crisp; keep warm loosely tented"
+       ],
+       [
+        "~5:10–5:45 PM",
+        "Jus",
+        "Simmer the mushroom-shallot jus with the pan drippings; hold hot"
+       ],
+       [
+        "5:10–6:00 PM",
+        "Hold mashed potatoes",
+        "Covered tightly with a lid, off heat, back of the stove"
        ],
        [
         "~5:40 PM",
         "Prep the crust",
-        "Brush both pieces with the remaining 1 tbsp avocado oil (or butter); press on 2 tbsp rosemary + 2 tbsp thyme"
+        "Brush with remaining ~2 tsp avocado oil (or butter); press on 2 tbsp rosemary + 2 tbsp thyme; leave the rub on"
        ],
        [
         "~5:45–5:55 PM",
-        "500°F crust blast",
-        "500°F standard Bake, range hood on high; uncovered on the clean rack, 8–10 min until mahogany and crisp"
+        "500°F crust sear",
+        "500°F standard Bake, vent hood on high; 8–10 min; check closely at 7–8 min and pull early if the garlic crust darkens quickly"
+       ],
+       [
+        "5:50 PM",
+        "Rewarm mashed potatoes",
+        "2–3 min on lowest burner with 1–2 tbsp warm pasteurized milk; garnish with 2 tbsp chives before serving"
        ],
        [
         "~5:55 PM",
-        "Verify & rest",
-        "Coldest center of each piece ≥145°F (if not, 325°F oven until it is); rest at least 3 min"
+        "Carve",
+        "Rest at least 3 min; save the roasted rib bones"
        ],
        [
-        "~5:55 PM",
-        "Finish sauces and sides",
-        "Mount jus (serve steaming, 165°F+), glaze vegetables, garnish potatoes with 2 tbsp chives"
+        "~5:55–6:00 PM",
+        "Sensitive diners' jus finish",
+        "Simmer sensitive diners' and the children's slices in the hot jus 1–2 min until steaming and no longer pink or red in the center"
        ],
        [
         "6:00 PM",
-        "Carve and serve",
+        "Serve",
         "Christmas Eve dinner"
        ]
       ]
@@ -1147,28 +1151,28 @@
       ],
       "rows": [
        [
-        "Roast cooking too slowly",
-        "Raise the oven to 275°F actual (enter 300°F on ProBake Auto Conversion) and watch closely; or push the sides later and shorten the rest to ~30 min"
+        "Roasts not yet firm-springy at 5:10 PM",
+        "Give them 10–15 more minutes at 275°F actual and recheck; shorten the rest, but keep at least ~20 min"
        ],
        [
-        "1-bone piece reaches 138–140°F early",
-        "Pull it, tent loosely with foil, and hold at room temperature until the 500°F blast; check ≥145°F after the blast"
+        "Roasts done early",
+        "Rest loosely tented; a rest of up to ~1 hour is fine"
        ],
        [
-        "Roast finishes early",
-        "A loose-foil rest of up to ~2 hours is fine; keep the sides warm"
+        "Garlic crust darkening fast during the sear",
+        "Check at 7–8 min; pull early once mahogany"
        ],
        [
-        "After the blast, coldest center is under 145°F",
-        "Return to a 325°F oven until it reads ≥145°F, then rest at least 3 min. Never serve either roast below 145°F"
-       ],
-       [
-        "Exterior darkens too quickly in the blast",
-        "Pull it early and finish gently at 325°F to ≥145°F"
+        "Sensitive diners' slices still pink in the center after the jus simmer",
+        "Keep simmering gently in the hot jus another minute until no pink or red remains and they are steaming"
        ],
        [
         "Potatoes become too thick",
-        "Fold in 1–2 tbsp hot pasteurized milk at a time"
+        "Fold in 1–2 tbsp warm pasteurized milk at a time"
+       ],
+       [
+        "Potatoes cooling while covered",
+        "Rewarm gently on the lowest burner with 1–2 tbsp warm pasteurized milk"
        ],
        [
         "Jus becomes too salty",
@@ -1176,7 +1180,7 @@
        ],
        [
         "Oven runs hot or cold",
-        "Use an oven thermometer; cook to internal temperature, not the clock"
+        "Use an oven thermometer if available; otherwise judge by the timing and visual cues"
        ]
       ]
      }
@@ -1190,7 +1194,7 @@
     "blocks": [
      {
       "type": "p",
-      "text": "Pommes purée at 10 o'clock, vegetables at 2 o'clock, carved beef in the foreground, a restrained pool of jus and a spoonful of horseradish cream. Use warmed white or ivory dinner plates. Finish with fresh thyme and a few crystals of flaky salt on the beef if needed. Tray B plates come from the 1-bone roast platter only."
+      "text": "Pommes purée at 10 o'clock, vegetables at 2 o'clock, carved beef in the foreground, a restrained pool of jus and a spoonful of horseradish cream. Use warmed white or ivory dinner plates. Finish with fresh thyme and a few crystals of flaky salt on the beef if needed. Sensitive diners' and the children's plates (Tray B) get the slices simmered in the hot jus for 1–2 minutes."
      }
     ]
    },
@@ -1254,50 +1258,46 @@
       "rows": [
        [
         "LG LSGL6335X oven",
-        "250°F actual reverse roast → 425°F actual vegetable window → 500°F crust blast; roast temperature monitoring by probe"
-       ],
-       [
-        "Slow cooker",
-        "Dedicated pommes purée cooking and holding station; frees burners and oven"
+        "ProBake Convection Roast set to 300°F (275°F actual) staggered reverse roast → 425°F actual vegetable window → 500°F standard Bake crust sear"
        ],
        [
         "LG gas stovetop",
-        "Potato cooking, dairy infusion, mushroom-shallot jus with pan drippings, vegetable glaze"
+        "Mashed potatoes (cooking, dairy infusion, holding and rewarming), mushroom-shallot jus with pan drippings, sensitive diners' jus finish, vegetable glaze"
        ]
       ]
      },
      {
       "type": "p",
-      "text": "Governing rule: cook to temperature, season to taste, and finish for texture. The clock coordinates the kitchen; the thermometer determines doneness."
+      "text": "Governing rule: cook to doneness, season to taste, and finish for texture. Today, with no thermometer, the staggered clock and visual cues guide the roasts, and the jus simmer guarantees sensitive diners' slices."
      }
     ]
    }
   ],
   "parts": [
    {
-    "overview": "A. Indoor oven reverse-seared standing rib roast (LG LSGL6335X) — Rain-day method: no outdoor cooking. Season the dry-brined meat, roast it gently in the LG oven at 250°F actual so it cooks evenly edge to edge, rest it loosely tented while the same oven roasts the vegetables, then blast it at 500°F for a deeply mahogany, crackling crust. Splitting the roast before cooking lets the smaller piece be tracked by its own temperature.",
-    "mise": "Two leave-in digital meat probes (LG oven probe or wireless) and an instant-read thermometer · One heavy foil-lined rimmed roasting pan with a wire rack (large enough for both pieces), plus sheet pans for the vegetables · Aluminum foil for tenting, heat-resistant gloves, butcher's twine and long tongs · A cutting board or platter for the resting roast, plus separate carving boards and knives · A stovetop saucepan for the pan drippings and jus; measuring spoons · Two clearly marked trays: Tray A and Tray B",
-    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Bake. Dry-brine salt calculator (1% of actual weight). Roast · Example weight · Diamond Crystal kosher salt · Morton kosher salt Three-bone roast · 7.5 lb · 3¾ tbsp · 2½ tbsp One-bone roast · 2.5 lb · 1¼ tbsp · 2½ tsp Total · 10.0 lb · 5 tbsp · 3 tbsp + 1 tsp Your roast today (3-bone ~9 lb) · 9.0 lb · 4½ tbsp · 3 tbsp Your roast today (1-bone ~3 lb) · 3.0 lb · 1½ tbsp · 1 tbsp Your roast today, total · 12.0 lb · 6 tbsp · 4 tbsp Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Diamond Crystal and Morton are not interchangeable by volume (Morton is denser), so check which brand you have before measuring. Thermal control. Roast · Pull from the 250°F oven · After 45–60 min loose-foil rest + 500°F blast · Rest before slicing Three-bone roast (~9 lb) · 138–140°F coldest center · Verify ≥145°F coldest center · At least 3 min One-bone roast (~3 lb, Tray B) · 138–140°F coldest center (reached earlier) · Verify ≥145°F coldest center · At least 3 min; preferably 5–10 Estimated slow-roast time at 250°F actual: ~3½ to 4½ hours for an unsplit 12 lb roast, ~3 to 3½ hours for the ~9 lb piece, and ~1¾ to 2¼ hours for the ~3 lb piece. Pull each piece by its internal temperature, not the clock. If the small piece reaches 138–140°F early, pull it, tent it loosely with foil, and hold it at room temperature until the 500°F blast; if it would sit more than about 2 hours, keep it loosely covered in a warm (not hot) spot and re-check that it reaches ≥145°F before serving."
+    "overview": "A. Indoor oven reverse-seared rib roast (LG LSGL6335X) — Rain-day method: all indoors. The ~16-hour dry-brined 12 lb rib roast is split into two 5 lb roasts and one 2 lb roast. Season with the garlic-powder and cracked-pepper rub, roast gently on LG ProBake Convection Roast set to 300°F (275°F actual) on a staggered schedule so all three finish together, rest loosely tented while the same oven roasts the vegetables and the jus simmers, then sear at 500°F for a mahogany, crackling crust.",
+    "mise": "Heavy foil-lined rimmed roasting pan(s) with wire rack(s) that hold all three roasts with space between them, plus sheet pans for the vegetables · Aluminum foil for tenting, heat-resistant gloves, butcher's twine and long tongs · A cutting board or platter for the resting roasts, plus separate carving boards and knives · A stovetop saucepan for the pan drippings and jus, and a skillet for simmering sensitive diners' slices; measuring spoons · Two plates: one for sensitive diners' and the children's jus-finished slices (Tray B), one for everyone else",
+    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner."
    },
    {
-    "overview": "B. Slow-cooker garlic-thyme Yukon Gold pommes purée — Silken French-style potatoes infused with garlic, thyme and cultured butter. Serves 7 · Active/Passive 25/30 min · ~345 kcal",
-    "mise": "Peel and cut the potatoes into uniform 1½-inch pieces. Cube the butter. Lightly crush the garlic cloves. Prepare a potato ricer, saucepan, colander and slow cooker.",
-    "ovenNote": "LG LSGL6335X oven settings (read before preheating): Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Ba"
+    "overview": "B. Stovetop garlic-thyme Yukon Gold mashed potatoes — Silken French-style potatoes infused with garlic, thyme and cultured butter, made and held entirely on the stovetop. Serves 7 · Active/Passive 25/30 min · ~345 kcal",
+    "mise": "Peel and cut the potatoes into uniform 1½-inch pieces. Cube the butter. Lightly crush the garlic cloves. Prepare a potato ricer or masher, saucepan, colander and a tight-fitting lid.",
+    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner."
    },
    {
     "overview": "C. Maple-Dijon Brussels sprouts & carrots (LG ProBake + Air Fry) — Deeply caramelized winter vegetables with maple glaze, cider acidity and crisp roasted leaves. Serves 7 · Active/Passive 20/30 min · ~185 kcal",
     "mise": "Halve the Brussels sprouts lengthwise and retain loose outer leaves. Cut the carrots into 2-inch batons, approximately ½ inch thick. Dry all vegetables thoroughly.",
-    "ovenNote": "LG LSGL6335X oven settings (read before preheating): Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Ba"
+    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner."
    },
    {
     "overview": "D. Alcohol-free mushroom-shallot jus — An intensely savory, glossy pan sauce built through classical fond formation, deglazing and reduction. Yield ~1½ cups · Active/Passive 20/25 min · ~95 kcal per guest",
     "mise": "Slice the mushrooms approximately ¼ inch thick. Cut the shallots into a fine ⅛-inch brunoise. Mince the garlic. Cube and refrigerate the finishing butter.",
-    "ovenNote": "LG LSGL6335X oven settings (read before preheating): Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Ba"
+    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner."
    },
    {
     "overview": "E. Pasteurized lemon-chive horseradish cream — Cool, sharp and fragrant, the counterpoint to prime rib. Yield ~1¼ cups · Active/Passive 5/60 min · ~65 kcal per guest",
     "mise": "",
-    "ovenNote": "LG LSGL6335X oven settings (read before preheating): Stage · Target actual chamber temp · ProBake Convection Roast/Bake with Auto Conversion ON · Standard Bake (no auto-conversion) Slow reverse roast · 250°F · Enter 275°F (LG subtracts 25°F, so the chamber runs at 250°F) · Set 250°F Vegetable roasting · 425°F · Enter 450°F · Set 425°F Final crust blast · 500°F · Use standard Bake set to 500°F · Set 500°F If you are not sure whether Auto Conversion is on, check the oven display or use standard Ba"
+    "ovenNote": "LG LSGL6335X oven settings (read before preheating). Slow reverse roast: ProBake Convection Roast set to 300°F (LG automatically subtracts 25°F) = 275°F actual. Vegetable roasting: ProBake Convection Roast set to 450°F, or standard Bake 425°F = 425°F actual. Final crust sear: standard Bake set to 500°F, vent hood on high = 500°F. Dry-brine salt calculator (1% of actual weight): 5 lb roast #1 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 5 lb roast #2 — 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton; 2 lb roast — 1 tbsp Diamond Crystal or 2 tsp Morton; Total 12.0 lb — 6 tbsp Diamond Crystal or 4 tbsp Morton. Spoon-measure rule (≈1% of roast weight): Diamond Crystal kosher salt ≈ ½ tbsp (1½ tsp) per lb of roast; Morton kosher salt ≈ 1 tsp per lb. Salt each roast separately by its own weight. Staggered schedule (no thermometer): two 5 lb roasts in at 3:00 PM, one 2 lb roast in at 3:50 PM (refrigerated until then); all three out together ~5:00–5:10 PM; rest 35–45 min; 500°F standard Bake sear 5:45–5:55 PM for 6:00 PM dinner."
    }
   ]
  },
@@ -3128,13 +3128,13 @@
        ],
        [
         "Equipment",
-        "Slow cooker + LG broiler"
+        "Covered Dutch oven + LG broiler"
        ]
       ]
      },
      {
       "type": "p",
-      "text": "Capacity warning: An 8 lb shoulder (the Wegmans bone-in blade roast is ~8.18 lb) may not fit a typical 6-qt slow cooker. Respect the max fill line; an ~8-qt cooker may work. If it doesn't fit safely, split the pork between the slow cooker and a covered Dutch oven at 300°F. Never force the lid."
+      "text": "Capacity warning: An 8 lb shoulder (the Wegmans bone-in blade roast is ~8.18 lb) may not fit a typical 6-qt Dutch oven. If it doesn't fit safely, split the pork between two covered Dutch ovens at 300°F. Never force the lid."
      }
     ]
    },
@@ -3386,11 +3386,11 @@
       "rows": [
        [
         "6:00 AM",
-        "Prepare shoulder, toast spices, make citrus mojo, set up slow cooker"
+        "Prepare shoulder, toast spices, make citrus mojo, set up covered Dutch oven"
        ],
        [
         "6:30 AM",
-        "Start slow cooking on LOW; begin checks ~3:30 PM"
+        "Start covered Dutch-oven braise on LOW; begin checks ~3:30 PM"
        ],
        [
         "4:00–5:30 PM",
@@ -3422,7 +3422,7 @@
       "type": "steps",
       "items": [
        "Spice. If not dry-brined, make and apply the toasted rub now (2 tbsp toasted-and-ground cumin, 2 tbsp smoked sweet paprika, 2 tbsp dried oregano, 1 tbsp ground coriander, 1 tbsp garlic powder, 1 tbsp onion powder, 2 tsp black pepper, 1½ tbsp packed brown sugar and ~2 tbsp + 1⅓ tsp fine sea salt). Cut the 8 lb shoulder into 3–4 large pieces, keeping the bone for the braise.",
-       "Sear. Heat 2 tbsp oil over medium-high; brown pieces in batches 2–3 min per broad side without burning paprika and sugar. Move to the slow cooker.",
+       "Sear. Heat 2 tbsp oil over medium-high; brown pieces in batches 2–3 min per broad side without burning paprika and sugar. Move to the covered Dutch oven.",
        "Braise. Deglaze the pan with the 1 cup low-sodium chicken stock and scrape the fond. Put the 2 cups sliced yellow onion, 12–14 crushed garlic cloves and 2 bay leaves under the pork; add the stock, 1½ cups fresh orange juice, 6 tbsp fresh lime juice, 2 tbsp orange zest and 2 tsp lime zest.",
        "Cook collagen to gelatin. Cover and cook on LOW ~9–11 hr. Keep the lid closed until the first checks. Continue until the thickest pieces read 195–205°F and a probe slides in easily (avoid the bone).",
        "Rest, shred, enrich. Rest 20–30 min loosely covered. Remove bones and unrendered fat; shred into thick strands. Strain and defat the braising liquid, boil and reduce until lightly syrupy. Mix ~3–4½ tbsp concentrated liquid per lb of pork.",
@@ -6226,7 +6226,7 @@
  },
  "09": {
   "id": "09",
-  "title": "NYE Slow-Cooker Slider Bar & Holiday Drinks Bar",
+  "title": "NYE Slider Bar & Holiday Drinks Bar",
   "headline": "Thursday, December 31, 2026 · Dinner & celebration · Serves 7 (5 adults, including two children)",
   "intro": "Two proteins on warm buttered brioche with melted cheese: The Smokehouse Slider (cheddar, pulled pork, apple slaw, pickle) and The Little Italian (provolone, turkey meatball, marinara, basil). Then three cranberry-orange drinks: The Scarlet Garden (the household mocktail), The Winter Reserve (alcohol-free cranberry smash) and The Midnight Spark (children's fizz).",
   "glance": {
@@ -6334,8 +6334,8 @@
      {
       "type": "list",
       "items": [
-       "The slow cooker is for holding, not reheating. Reheat cooked foods quickly to 165°F on the stove, then move them to a preheated slow cooker for holding at 140°F or hotter.",
-       "Only one slow cooker: use it for the pulled pork; hold the marinara meatballs in a covered saucepan on the LG's lowest burner at 140–150°F. This keeps the flavors separate.",
+       "The covered pot is for holding, not reheating. Reheat cooked foods quickly to 165°F on the stove, then move them to a preheated covered pot for holding at 140°F or hotter.",
+       "Only one covered holding pot: use it for the pulled pork; hold the marinara meatballs in a covered saucepan on the LG's lowest burner at 140–150°F. This keeps the flavors separate.",
        "Move frozen meatballs and the 1 lb 5 oz slider pork to the fridge Dec 29–30 to thaw fully.",
        "Pasteurized cheddar, provolone, sour cream, mayonnaise and juices only. Strictly shellfish-free. Alcohol-free BBQ sauce and marinara.",
        "Drinks: zero alcohol for every diner. No alcohol-based extracts or spirit substitutes in their drinks.",
@@ -6358,7 +6358,7 @@
         "165°F"
        ],
        [
-        "Hot holding (slow cooker / saucepan)",
+        "Hot holding (covered pot / saucepan)",
         "140–150°F"
        ],
        [
@@ -6548,7 +6548,7 @@
      },
      {
       "type": "p",
-      "text": "Mise en place: thaw meatballs and slider pork in the fridge from Dec 29–30. Preheat the slow cooker. Slice rolls, portion cheese, set out dedicated serving utensils."
+      "text": "Mise en place: thaw meatballs and slider pork in the fridge from Dec 29–30. Preheat a covered pot. Slice rolls, portion cheese, set out dedicated serving utensils."
      }
     ]
    },
@@ -6563,7 +6563,7 @@
       "items": [
        "Coleslaw: whisk the ⅓ cup pasteurized-egg mayonnaise, ¼ cup pasteurized sour cream, 1 tbsp + 1 tsp apple cider vinegar, 2 tsp honey, ½ tsp fine sea salt and ½ tsp black pepper. Toss with the 4¼ cups shredded green cabbage, ⅔ cup shredded carrot and the 1 medium apple, julienned. Cover; refrigerate 20–30 min.",
        "Reheat pork: the 1 lb 5 oz pulled pork, ½ cup reserved juices or stock, ½ cup alcohol-free BBQ sauce and 1 tbsp apple cider vinegar in a saucepan. Cover over medium heat, stirring now and then, 8–12 min. Check 165°F in several places.",
-       "Transfer pork straight into the preheated slow cooker. WARM or LOW to hold ≥140°F, checked with a thermometer.",
+       "Transfer pork straight into the preheated covered pot. Keep it covered on the lowest burner to hold ≥140°F, checked with a thermometer.",
        "Meatballs: bring the 24 oz jar of alcohol-free marinara to a gentle boil in a separate saucepan. Add the 14 thawed turkey meatballs, cover, simmer gently 12–20 min. Probe the largest centers: 165°F.",
        "Hold meatballs: lowest burner, covered, 140–150°F; stir occasionally to prevent scorching.",
        "Toast brioche: melt the 4 tbsp unsalted butter with the ¾ tsp garlic powder and ¼ cup chopped parsley. Brush the cut faces of the 28 brioche slider rolls lightly; sheet pans; 350°F conventional Bake, 4–6 min.",
@@ -6611,7 +6611,7 @@
         "Toast cut sides; assemble when eating"
        ],
        [
-        "Slow cooker below 140°F",
+        "Holding pot below 140°F",
         "Move to the stove and correct promptly"
        ],
        [
@@ -7015,7 +7015,7 @@
   "parts": [
    {
     "overview": "Slider bar ingredients",
-    "mise": "thaw meatballs and slider pork in the fridge from Dec 29–30. Preheat the slow cooker. Slice rolls, portion cheese, set out dedicated serving utensils.",
+    "mise": "thaw meatballs and slider pork in the fridge from Dec 29–30. Preheat a covered pot. Slice rolls, portion cheese, set out dedicated serving utensils.",
     "ovenNote": ""
    },
    {
@@ -11016,7 +11016,7 @@
      {
       "type": "list",
       "items": [
-       "NYE Slow-Cooker Slider Bar (source of the sliders)",
+       "NYE Slider Bar (source of the sliders)",
        "Rib-Roast-Bone Beef Barley Soup"
       ]
      }

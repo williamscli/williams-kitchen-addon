@@ -1,6 +1,6 @@
-# Williams Kitchen v2.3.1: Full Guide recipe details on the Nest Hub reader
+# Williams Kitchen v2.3.2: Full Guide recipe details on the Nest Hub reader
 
-v2.3.1 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores the full recipe details for all 21 recipes.
+v2.3.2 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, and read-only Kitchen HQ widgets, and restores the full recipe details for all 21 recipes.
 
 - Browse all 21 recipes from Home, with All / Favorites / Dinner / Breakfast / Sides / Sweets/Drinks chips and a ♥ favorite toggle. Favorites persist in `/data/favorites.json` across KeepCast recasts.
 - Home shows Menu: calendar events only, weather with high/low, a read-only shopping list, and LocalThings washer/dryer status. Each source has its own freshness. Unavailable sources never fake Off, Done, or a holiday title.
@@ -16,7 +16,7 @@ v2.3.1 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, a
 - A live finish shows **Check \<Name\>** with Done and +2 min, and ignores taps for 0.8 s. After a KeepCast recast, a finished timer shows a quiet banner (`\<Name\> finished X min ago`) instead of a blocking alarm.
 - Optional local chime (off until you tap Chime on). Finish also fires Home Assistant event `williams_kitchen_timer_finished` so an automation can alert a phone or a speaker that is not the kitchen Hub. The add-on never sends TTS to the Nest Hub.
 - If the LG oven entity is `unavailable` or `unknown`, the screen says **Oven unavailable**, never **Oven Off**. If Home Assistant stops answering, the oven reading is marked disconnected instead of keeping an old setpoint.
-- Recipe 01 remains the indoor LG oven reverse sear: pull both pieces at 138–140°F, then verify BOTH ≥145°F + ≥3 min rest.
+- Recipe 01 is the indoor LG oven reverse sear for 2×5 lb + 1×2 lb: ProBake Convection Roast set to 300°F (275°F actual), staggered finish ~5:00–5:10 PM, then a 500°F standard Bake sear. With no meat thermometer, use timing and visual cues, then simmer sensitive diners' slices 1–2 min in hot stovetop jus until ≥145°F. Mashed potatoes are 100% stovetop.
 
 Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py`
 
@@ -99,7 +99,7 @@ action:
 > **LG ThinQ note:** the official integration exposes set temperature, mode, and state — not live cavity temperature. The dashboard labels the readout as **Set temp**. If the entity is unavailable, the Hub says **Oven unavailable**.
 
 ## Food safety
-- **Recipe 01 (Standing Rib Roast, 12 lb default):** indoor LG oven reverse sear for both butcher-split pieces. Pull each piece at **138–140°F**, rest, blast, then verify **BOTH** pieces **≥145°F** + ≥3 min rest.
+- **Recipe 01 (Standing Rib Roast, 12 lb default: 2×5 lb + 1×2 lb):** indoor LG oven reverse sear. Two 5 lb roasts go in at 3:00 PM and the 2 lb roast at 3:50 PM on **ProBake Convection Roast set to 300°F** (**275°F actual**). All three come out ~5:00–5:10 PM, rest 35–45 min, then sear at **500°F standard Bake**. No meat thermometer: use timing and visual cues, then simmer sensitive diners' slices **1–2 min** in hot stovetop mushroom-shallot jus until steaming and no longer pink or red (**≥145°F**). Rest **≥3 min**. Mashed potatoes are cooked, held, and rewarmed on the stovetop.
 - **Recipe 16:** **160°F** firm curds for plain scrambled eggs. Egg bakes, poultry, and reheats stay **≥165°F**.
 - Shared collection is shellfish-free and alcohol-free. Use pasteurized dairy.
 - **100% US units.**

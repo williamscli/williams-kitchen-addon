@@ -12,33 +12,28 @@
     "name": "Indoor LG oven reverse-sear standing rib roast",
     "ingredients": [
      {
-      "name": "Standing rib roast, butcher-split",
-      "qty": "3-bone ~9 lb and 1-bone ~3 lb (12 lb total)",
+      "name": "Standing rib roast",
+      "qty": "12 lb total: 2×5 lb + 1×2 lb (two 5 lb roasts + one 2 lb roast)",
       "group": "Ingredients"
      },
      {
-      "name": "Kosher salt",
+      "name": "Kosher salt (dry brine)",
       "qty": "1% of roast weight (12 lb default: 6 tbsp Diamond Crystal or 4 tbsp Morton)",
       "group": "Ingredients"
      },
      {
-      "name": "Coarsely ground black pepper",
+      "name": "Coarsely cracked black pepper",
       "qty": "2 tbsp",
+      "group": "Ingredients"
+     },
+     {
+      "name": "Garlic powder",
+      "qty": "1 tbsp",
       "group": "Ingredients"
      },
      {
       "name": "Granulated garlic",
       "qty": "1 tbsp",
-      "group": "Ingredients"
-     },
-     {
-      "name": "Granulated onion",
-      "qty": "1 tbsp",
-      "group": "Ingredients"
-     },
-     {
-      "name": "Smoked paprika (optional)",
-      "qty": "½ tsp",
       "group": "Ingredients"
      },
      {
@@ -52,88 +47,93 @@
       "group": "Ingredients"
      },
      {
-      "name": "Refined avocado oil",
+      "name": "Refined avocado oil (or softened pasteurized unsalted butter)",
       "qty": "2 tbsp",
+      "group": "Ingredients"
+     },
+     {
+      "name": "Smoked paprika (optional)",
+      "qty": "½ tsp",
       "group": "Ingredients"
      }
     ],
     "steps": [
      {
       "n": 1,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Pat both dry-brined pieces completely dry with paper towels: the 3-bone roast (~9 lb) and the 1-bone roast (~3 lb).",
+      "text": "Pat all three roasts (two 5 lb roasts and one 2 lb roast, 12 lb total) completely dry with paper towels.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 2,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Note each roast's weight in pounds separately (from the package label or a scale).",
+      "text": "Note each roast's weight in pounds separately (from the package label or a scale): 5 lb, 5 lb and 2 lb.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 3,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Measure kosher salt equal to 1% of each roast's weight: 1½ tsp (½ tbsp) Diamond Crystal kosher salt per lb, or 1 tsp Morton kosher salt per lb (e.g., a 12 lb roast takes 6 tbsp Diamond Crystal or 4 tbsp Morton in total).",
+      "text": "Measure kosher salt equal to 1% of each roast's weight: 1½ tsp (½ tbsp) Diamond Crystal kosher salt per lb, or 1 tsp Morton kosher salt per lb (the 12 lb total takes 6 tbsp Diamond Crystal or 4 tbsp Morton).",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 4,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Distribute each roast's measured salt evenly across all exposed surfaces.",
+      "text": "Distribute each roast's measured salt evenly across all exposed surfaces: each 5 lb roast gets 2½ tbsp Diamond Crystal or 1 tbsp + 2 tsp Morton, and the 2 lb roast gets 1 tbsp Diamond Crystal or 2 tsp Morton.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 5,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Secure loose meat or detached rib bones with butcher's twine.",
+      "text": "Secure loose meat or detached rib bones on all three roasts (two 5 lb + one 2 lb) with butcher's twine.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 6,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Place each roast on its designated wire rack.",
+      "text": "Place each roast on a wire rack (the three roasts, 12 lb total, may share racks if spaced apart).",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 7,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Refrigerate uncovered on the bottom shelf for approximately 24 hours, until cooking begins the following afternoon.",
+      "text": "Refrigerate uncovered on the bottom shelf from 8:00 PM Dec 23, about 16 hours, until cooking begins the next afternoon.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "note": true,
-      "stage": "Dry-brine (December 23, 12:00 PM)",
-      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. (For a full 24-hour brine before the 12:15 PM indoor start, begin at 12:15 PM on Dec 23 rather than the evening.)",
+      "stage": "Dry-brine (December 23, 8:00 PM)",
+      "text": "Uncovered refrigeration encourages surface dehydration, which is essential for rapid crust formation. A ~16-hour dry brine is ideal for this roast.",
       "timers": [],
       "day": "2026-12-23"
      },
      {
       "n": 8,
-      "stage": "Temper and season (12:15–12:30 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Remove both dry-brined pieces from the refrigerator: the 3-bone roast (~9 lb) and the 1-bone roast (~3 lb). Temper 15 minutes.",
+      "text": "Take the two 5 lb dry-brined roasts out of the refrigerator about 2:30 PM; leave the 2 lb roast refrigerated until 3:50 PM.",
       "timers": [
        {
         "min": 900,
@@ -144,202 +144,170 @@
      },
      {
       "n": 9,
-      "stage": "Temper and season (12:15–12:30 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Season both pieces with coarsely ground black pepper, granulated garlic and granulated onion. Optional: add ½ tsp smoked paprika.",
+      "text": "Pat the two 5 lb roasts dry with paper towels if the surface is damp.",
       "timers": []
      },
      {
       "n": 10,
-      "stage": "Temper and season (12:15–12:30 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Reserve the fresh rosemary and thyme for right before the 500°F crust blast.",
+      "text": "Combine the 2 tbsp coarsely cracked black pepper, 1 tbsp garlic powder and 1 tbsp granulated garlic (plus the optional ½ tsp smoked paprika, if using). Skip onion powder.",
       "timers": []
      },
      {
       "n": 11,
-      "stage": "Temper and season (12:15–12:30 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Coat both pieces lightly with 1 tbsp of the 2 tbsp avocado oil.",
+      "text": "Combine the 2 tbsp minced fresh rosemary and 2 tbsp fresh thyme leaves in a separate bowl; set them aside to press onto the crust right before the 500°F sear.",
       "timers": []
      },
      {
       "n": 12,
-      "stage": "Temper and season (12:15–12:30 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Insert a temperature probe into the coldest center of each piece, avoiding bones and large fat pockets.",
+      "text": "Coat the two 5 lb roasts with about 1½ tsp avocado oil each (about 1 tbsp of the 2 tbsp total; or softened pasteurized unsalted butter), then rub the garlic-pepper mixture proportionally over all surfaces. Do not remove the rub.",
       "timers": []
      },
      {
       "n": 13,
-      "stage": "Preheat and start sides (12:30–1:00 PM)",
+      "stage": "Season with the garlic-pepper rub (~2:30–2:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Preheat the LG LSGL6335X oven to 250°F actual: enter 275°F on ProBake Convection with Auto Conversion ON, or 250°F on standard Bake.",
+      "text": "Set both 5 lb roasts bone-side down, fat cap up, on the wire rack in the heavy foil-lined rimmed roasting pan.",
       "timers": []
      },
      {
       "n": 14,
-      "stage": "Preheat and start sides (12:30–1:00 PM)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Prep the 1½ lb carrots and 1½ lb Brussels sprouts while the oven heats.",
+      "text": "Preheat the LG LSGL6335X oven on ProBake Convection Roast set to 300°F, which runs at 275°F actual because LG automatically subtracts 25°F.",
       "timers": []
      },
      {
       "n": 15,
-      "stage": "Preheat and start sides (12:30–1:00 PM)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Start the slow-cooker Yukon Gold pommes purée (3 lb potatoes). Hold on Warm at ≥140°F, target 145–155°F.",
-      "timers": []
+      "text": "At 3:00 PM, place the two seasoned 5 lb roasts (bone-side down, fat cap up) on the lower-middle rack.",
+      "timers": [
+       {
+        "min": 7200,
+        "max": 7800,
+        "label": "2 hr to 2 hr 10 min"
+       }
+      ]
      },
      {
       "n": 16,
-      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Line a roasting pan with foil and set a wire rack inside.",
+      "text": "At about 3:40 PM, take the 2 lb dry-brined roast out of the refrigerator, pat it dry if damp, coat it with about 1 tsp avocado oil (or softened pasteurized butter), and rub it with its share of the garlic-pepper mixture (about 1 tbsp coarsely cracked black pepper, 1½ tsp garlic powder and 1½ tsp granulated garlic).",
       "timers": []
      },
      {
       "n": 17,
-      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Place both pieces on the rack, bone-side down and fat cap up.",
-      "timers": []
+      "text": "At 3:50 PM, put the seasoned 2 lb roast into the oven alongside the two 5 lb roasts, bone-side down, fat cap up, with space between all three.",
+      "timers": [
+       {
+        "min": 4200,
+        "max": 4800,
+        "label": "1 hr 10 min to 1 hr 20 min"
+       }
+      ]
      },
      {
       "n": 18,
-      "stage": "Low oven roast (~1:00–1:15 PM)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Set the pan on the lower-middle rack of the 250°F oven.",
+      "text": "At 4:00 PM, peel and cut the 3 lb Yukon Gold potatoes for the stovetop mashed potatoes (section B).",
       "timers": []
      },
      {
       "n": 19,
-      "stage": "Pull and rest (138–140°F)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "Pull each piece from the 250°F oven when its coldest center reaches 138–140°F.",
+      "text": "Around 5:00–5:10 PM, check all three roasts with the no-thermometer cues: firm-springy to the touch, and clear-to-pale-pink juices from a skewer pushed into the center. The 5 lb roasts have had ~2 hr to 2 hr 10 min and the 2 lb roast ~1 hr 10 min to 1 hr 20 min.",
       "timers": []
      },
      {
       "n": 20,
-      "stage": "Pull and rest (138–140°F)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "The smaller 1-bone piece typically reaches 138–140°F first, at about 1¾–2¼ hours.",
+      "text": "Move all three roasts to a cutting board or platter and tent loosely with foil for 35–45 minutes while the vegetables roast and the jus simmers.",
       "timers": [
        {
-        "min": 6300,
-        "max": 8100,
-        "label": "1¾–2¼ hours"
+        "min": 2100,
+        "max": 2700,
+        "label": "35–45 minutes"
        }
       ]
      },
      {
       "n": 21,
-      "stage": "Pull and rest (138–140°F)",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
       "lead": null,
       "cont": false,
-      "text": "The larger 3-bone piece is expected around 4:45–5:00 PM.",
-      "timers": []
-     },
-     {
-      "n": 22,
-      "stage": "Pull and rest (138–140°F)",
-      "lead": null,
-      "cont": false,
-      "text": "Move each pulled piece to a platter and tent loosely with foil for 45–60 minutes.",
-      "timers": [
-       {
-        "min": 2700,
-        "max": 3600,
-        "label": "45–60 minutes"
-       }
-      ]
-     },
-     {
-      "n": 23,
-      "stage": "Pull and rest (138–140°F)",
-      "lead": null,
-      "cont": false,
-      "text": "Skim the pan drippings and reserve them for the alcohol-free mushroom-shallot jus.",
+      "text": "Pour off and skim the flavorful pan drippings from the three roasts (12 lb total) into the stovetop saucepan to build the mushroom-shallot jus on the gas burners.",
       "timers": []
      },
      {
       "note": true,
-      "stage": "Pull and rest (138–140°F)",
-      "text": "Thickness, starting temperature and bone configuration matter more than total weight. Keep probing the coldest center of each piece.",
+      "stage": "Staggered reverse roast in the LG oven (3:00 PM and 3:50 PM)",
+      "text": "No meat thermometer on hand today. Follow the staggered times; all three roasts come out together around 5:00–5:10 PM. Touch test: press the center of each roast with a fingertip or tongs. It should feel firm-springy, like the fleshy base of your thumb when your thumb and middle finger touch, rather than soft and squishy. Juices: a skewer or knife tip pushed into the center and withdrawn should bring out clear-to-pale-pink juices, not bright red. Visual cues and timing are estimates, not measurements.",
+      "timers": []
+     },
+     {
+      "n": 22,
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "With the roasts resting, set the LG oven to an actual 425°F (~5:10 PM): ProBake Convection Roast set to 450°F, or standard Bake at 425°F.",
+      "timers": []
+     },
+     {
+      "n": 23,
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
+      "lead": null,
+      "cont": false,
+      "text": "Roast the 1½ lb carrots and 1½ lb Brussels sprouts (section C) until caramelized and tender; pull them by ~5:40 PM and keep them warm, loosely tented. Meanwhile, simmer the mushroom-shallot jus on the stovetop.",
       "timers": []
      },
      {
       "n": 24,
-      "stage": "Roast vegetables (~5:00–5:40 PM)",
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Raise the LG oven to 425°F actual: enter 450°F on ProBake Auto Conversion, or 425°F on standard Bake.",
+      "text": "Meanwhile, brush the remaining ~2 tsp avocado oil (or ~2 tsp softened pasteurized unsalted butter) over the three rested roasts and press on the reserved 2 tbsp minced rosemary and 2 tbsp thyme leaves. Leave the garlic-pepper rub on.",
       "timers": []
      },
      {
       "n": 25,
-      "stage": "Roast vegetables (~5:00–5:40 PM)",
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Roast the carrots and Brussels sprouts, and pull them by about 5:40 PM.",
+      "text": "At ~5:45 PM, set the LG oven to 500°F standard Bake and turn the vent hood fan on high.",
       "timers": []
      },
      {
       "n": 26,
-      "stage": "Roast vegetables (~5:00–5:40 PM)",
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Optional: short Air Fry at 400°F for 3–6 minutes to crisp the vegetables.",
-      "timers": [
-       {
-        "min": 180,
-        "max": 360,
-        "label": "3–6 minutes"
-       }
-      ]
-     },
-     {
-      "n": 27,
-      "stage": "500°F crust blast (~5:40–5:55 PM)",
-      "lead": null,
-      "cont": false,
-      "text": "Brush the rested roasts with the remaining 1 tbsp avocado oil.",
-      "timers": []
-     },
-     {
-      "n": 28,
-      "stage": "500°F crust blast (~5:40–5:55 PM)",
-      "lead": null,
-      "cont": false,
-      "text": "Press the reserved rosemary and thyme onto both pieces.",
-      "timers": []
-     },
-     {
-      "n": 29,
-      "stage": "500°F crust blast (~5:40–5:55 PM)",
-      "lead": null,
-      "cont": false,
-      "text": "Set the LG oven to 500°F standard Bake and turn the range hood on high.",
-      "timers": []
-     },
-     {
-      "n": 30,
-      "stage": "500°F crust blast (~5:40–5:55 PM)",
-      "lead": null,
-      "cont": false,
-      "text": "Blast the roasts uncovered for 8–10 minutes (~5:45–5:55 PM) for a mahogany crust.",
+      "text": "Put all three uncovered rested roasts back on the clean foil-lined rack and sear for 8–10 minutes (~5:45–5:55 PM) until deeply mahogany and crackling-crisp.",
       "timers": [
        {
         "min": 480,
@@ -349,27 +317,19 @@
       ]
      },
      {
-      "n": 31,
-      "stage": "Safety verification (~5:55 PM)",
+      "n": 27,
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "Verify the coldest center of BOTH pieces reads ≥145°F with an instant-read thermometer.",
+      "text": "Check closely at 7–8 minutes: garlic in the crust can darken quickly, so pull the roasts early if the crust is already deeply browned.",
       "timers": []
      },
      {
-      "n": 32,
-      "stage": "Safety verification (~5:55 PM)",
+      "n": 28,
+      "stage": "Vegetables and jus during the rest, then the 500°F crust sear (~5:10–5:55 PM)",
       "lead": null,
       "cont": false,
-      "text": "If either piece is under 145°F, return it to a 325°F oven until the coldest center reaches ≥145°F.",
-      "timers": []
-     },
-     {
-      "n": 33,
-      "stage": "Safety verification (~5:55 PM)",
-      "lead": null,
-      "cont": false,
-      "text": "Rest at least 3 minutes after both pieces reach ≥145°F.",
+      "text": "Rest at least 3 minutes before slicing.",
       "timers": [
        {
         "min": 180,
@@ -379,76 +339,62 @@
       ]
      },
      {
-      "n": 3,
-      "stage": "Safety verification (~5:55 PM)",
-      "lead": null,
-      "cont": true,
-      "text": "Optional longer rest: 5–10 minutes preferred for the smaller roast. Both pieces must already read ≥145°F.",
-      "timers": [
-       {
-        "min": 300,
-        "max": 600,
-        "label": "5–10 minutes"
-       }
-      ]
-     },
-     {
-      "note": true,
-      "stage": "Safety verification (~5:55 PM)",
-      "text": "CRITICAL: do not carve until both the 3-bone and 1-bone pieces read ≥145°F at the coldest center and have rested at least 3 minutes.",
-      "timers": []
-     },
-     {
-      "n": 34,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 29,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Remove the butcher's twine.",
+      "text": "Remove the butcher's twine from all three roasted pieces (two 5 lb + one 2 lb).",
       "timers": []
      },
      {
-      "n": 35,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 30,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Separate the rib bones from the meat with a long carving knife. Save the rib bones for the Dec 27 soup.",
+      "text": "Separate the rib bones from the meat with a long carving knife, and save all the roasted rib bones for the Dec 27 beef barley soup.",
       "timers": []
      },
      {
-      "n": 36,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 31,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Slice across the grain into ½–¾-inch adult portions.",
       "timers": []
      },
      {
-      "n": 37,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 32,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
       "text": "Slice the children's portions approximately ¼ inch thick.",
       "timers": []
      },
      {
-      "n": 38,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 33,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Arrange the two preparations on separate warmed platters.",
-      "timers": []
+      "text": "Carve sensitive diners' slices (end-cut or center-cut) and the children's slices, and gently simmer them in the hot mushroom-shallot jus on the stovetop for 1–2 minutes until steaming hot and no longer pink or red in the center. This guarantees ≥145°F without a thermometer. Lift them out with separate tongs onto their own plate (Tray B).",
+      "timers": [
+       {
+        "min": 60,
+        "max": 120,
+        "label": "1–2 minutes"
+       }
+      ]
      },
      {
-      "n": 39,
-      "stage": "Carve and present (6:00 PM)",
+      "n": 34,
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "lead": null,
       "cont": false,
-      "text": "Serve the mushroom jus alongside rather than over the entire crust.",
+      "text": "Serve the steaming mushroom-shallot jus (165°F+) alongside rather than over the entire crust, with hot stovetop mashed potatoes and the roasted sides.",
       "timers": []
      },
      {
       "note": true,
-      "stage": "Carve and present (6:00 PM)",
+      "stage": "Carve, sensitive diners' jus finish, and present (6:00 PM)",
       "text": "Chef's principle: preserve the contrast between the crisp, intensely savory exterior and the succulent interior.",
       "timers": []
      }
@@ -456,7 +402,7 @@
     "short": "Rib roast"
    },
    {
-    "name": "Slow-cooker garlic-thyme Yukon Gold pommes purée",
+    "name": "Stovetop garlic-thyme Yukon Gold mashed potatoes",
     "ingredients": [
      {
       "name": "Yukon Gold potatoes, peeled weight",
@@ -475,7 +421,7 @@
      },
      {
       "name": "Pasteurized whole milk",
-      "qty": "½ cup",
+      "qty": "½ cup, plus 1–2 tbsp warm for rewarming",
       "group": "Ingredients"
      },
      {
@@ -525,7 +471,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "At 12:30 PM, while the oven preheats, place the 3 lb peeled Yukon Gold potatoes in a large pot; add the ~12¾ cups cold water and the 4 tsp of cooking salt.",
+      "text": "4:00 PM: Peel and cut the 3 lb Yukon Gold potatoes into uniform 1½-inch pieces and submerge them in the ~12¾ cups cold water in a large pot on the stove to prevent browning.",
       "timers": []
      },
      {
@@ -533,7 +479,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Bring to a gentle boil, reduce to a steady simmer, and cook 20–25 minutes until a knife passes through without resistance.",
+      "text": "4:30 PM: Turn the burner on, add the 4 tsp fine sea salt to the ~12¾ cups water, bring to a gentle boil, and simmer 20–25 minutes until a knife slides through cleanly.",
       "timers": [
        {
         "min": 1200,
@@ -547,7 +493,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Combine the ¾ cup pasteurized heavy cream, ½ cup pasteurized whole milk, 6 crushed garlic cloves and 6 fresh thyme sprigs in a separate saucepan.",
+      "text": "While the potatoes simmer, combine the ¾ cup pasteurized heavy cream, ½ cup pasteurized whole milk, 6 crushed garlic cloves and 6 fresh thyme sprigs in a separate saucepan.",
       "timers": []
      },
      {
@@ -555,7 +501,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Heat the dairy mixture to approximately 175°F without boiling; steep 10–15 minutes over very low heat.",
+      "text": "Warm the dairy mixture over very low heat for 10–15 minutes without boiling.",
       "timers": [
        {
         "min": 600,
@@ -569,7 +515,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Strain out the garlic and thyme.",
+      "text": "Strain out the 6 garlic cloves and 6 thyme sprigs.",
       "timers": []
      },
      {
@@ -577,7 +523,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Drain the cooked potatoes and return them to the dry pot over low heat for 60–90 seconds to evaporate excess moisture.",
+      "text": "~5:00–5:10 PM: Drain the cooked 3 lb potatoes and return them to the empty pot over low heat for 60–90 seconds to steam dry.",
       "timers": [
        {
         "min": 60,
@@ -591,7 +537,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Pass the hot potatoes through a potato ricer.",
+      "text": "Rice or mash the hot 3 lb potatoes (never a blender or food processor).",
       "timers": []
      },
      {
@@ -599,7 +545,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Fold the ½ cup cubed pasteurized butter into the potatoes in three additions.",
+      "text": "Fold the ½ cup cubed pasteurized unsalted butter into the potatoes in three additions.",
       "timers": []
      },
      {
@@ -607,7 +553,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Gradually fold in the warm infused dairy (the strained ¾ cup cream and ½ cup milk).",
+      "text": "Gradually fold in the warm strained cream-milk mixture (¾ cup cream and ½ cup milk).",
       "timers": []
      },
      {
@@ -623,7 +569,7 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Optionally pass through a fine-mesh sieve for an exceptionally smooth finish.",
+      "text": "5:10–6:00 PM: Cover the pot tightly with a lid, take it off the heat, and keep it on the back of the stove (it stays hot 30–40 minutes).",
       "timers": []
      },
      {
@@ -631,33 +577,31 @@
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Transfer the purée to the prewarmed slow cooker and cover the surface directly with food-safe parchment.",
-      "timers": []
+      "text": "5:50 PM: Rewarm the mashed potatoes gently for 2–3 minutes on the lowest burner with 1–2 tbsp warm pasteurized milk, and fold gently.",
+      "timers": [
+       {
+        "min": 120,
+        "max": 180,
+        "label": "2–3 minutes"
+       }
+      ]
      },
      {
       "n": 13,
       "stage": "Method",
       "lead": null,
       "cont": false,
-      "text": "Set the slow cooker to Warm and verify the potatoes remain at or above 140°F (target 145–155°F).",
-      "timers": []
-     },
-     {
-      "n": 14,
-      "stage": "Method",
-      "lead": null,
-      "cont": false,
-      "text": "Immediately before service, fold gently with a spatula and garnish with 2 tbsp sliced fresh chives.",
+      "text": "Right before serving, garnish with 2 tbsp sliced fresh chives.",
       "timers": []
      },
      {
       "note": true,
       "stage": "Method",
-      "text": "Avoid a blender or food processor: excessive agitation releases potato starch and creates a gummy texture. If too thick, fold in 1–2 tbsp hot pasteurized milk at a time.",
+      "text": "Avoid a blender or food processor: excessive agitation releases potato starch and creates a gummy texture. If too thick, fold in 1–2 tbsp warm pasteurized milk at a time.",
       "timers": []
      }
     ],
-    "short": "Potato purée"
+    "short": "Mashed potatoes"
    },
    {
     "name": "Maple-Dijon Brussels sprouts & carrots (LG oven + Air Fry)",
@@ -731,15 +675,15 @@
     "steps": [
      {
       "n": 1,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "After both roasts are pulled and resting, raise the LG oven to 425°F actual: enter 450°F on ProBake Auto Conversion, or 425°F on standard Bake.",
+      "text": "At ~5:10 PM, once the three roasts are out and resting, set the LG oven to an actual chamber temperature of 425°F: enter 450°F on ProBake Convection Roast with Auto Conversion ON, or 425°F on standard Bake.",
       "timers": []
      },
      {
       "n": 2,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Toss the 1½ lb carrots with 1½ tbsp avocado oil (half of the 3 tbsp); toss the 1½ lb Brussels sprouts with the remaining 1½ tbsp avocado oil.",
@@ -747,7 +691,7 @@
      },
      {
       "n": 3,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Divide the 1 tsp fine sea salt, 1 tsp ground black pepper and 1 tsp granulated garlic evenly between the vegetables.",
@@ -755,59 +699,65 @@
      },
      {
       "n": 4,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Spread the carrots across a large rimmed sheet pan and roast for 10 minutes.",
+      "text": "Spread the carrots across a large rimmed sheet pan and roast for 8–10 minutes.",
       "timers": [
        {
-        "min": 600,
+        "min": 480,
         "max": 600,
-        "label": "10 minutes"
+        "label": "8–10 minutes"
        }
       ]
      },
      {
       "n": 5,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Arrange the Brussels sprouts cut-side down on a second sheet pan and place in the oven.",
+      "text": "Arrange the 1½ lb Brussels sprouts cut-side down on a second sheet pan and place in the oven.",
       "timers": []
      },
      {
       "n": 6,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Roast both trays until interiors are tender and exposed surfaces are deeply golden, and pull the vegetables by about 5:40 PM.",
-      "timers": []
+      "text": "Roast both trays for another 15–20 minutes, until interiors are tender and exposed surfaces are deeply golden (done by ~5:35 PM).",
+      "timers": [
+       {
+        "min": 900,
+        "max": 1200,
+        "label": "15–20 minutes"
+       }
+      ]
      },
      {
       "note": true,
-      "stage": "Roast at 425°F (~5:00–5:40 PM)",
-      "text": "Use the actual displayed temperature when accounting for the LG automatic convection conversion feature.",
+      "stage": "Roast at 425°F (~5:10–5:40 PM)",
+      "text": "Single-oven note: the vegetables share the LG oven with the rib roasts, so they roast only during the roasts' 35–45 minute rest (~5:10–5:40 PM). Pull them by ~5:40 PM so the oven can go to 500°F for the crust sear.",
       "timers": []
      },
      {
       "n": 7,
-      "stage": "Air Fry crisp finish",
+      "stage": "Air Fry crisp finish (~5:35–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Optional: switch the oven to Air Fry at a selected setting of 400°F (no separate preheat needed).",
+      "text": "Switch the oven to Air Fry at a selected setting of 400°F (no separate preheat needed).",
       "timers": []
      },
      {
       "n": 8,
-      "stage": "Air Fry crisp finish",
+      "stage": "Air Fry crisp finish (~5:35–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Arrange the roasted Brussels sprouts and their loose leaves in the LG air-fry tray in a single layer.",
+      "text": "Arrange the roasted 1½ lb Brussels sprouts and their loose leaves in the LG air-fry tray in a single layer.",
       "timers": []
      },
      {
       "n": 9,
-      "stage": "Air Fry crisp finish",
+      "stage": "Air Fry crisp finish (~5:35–5:40 PM)",
       "lead": null,
       "cont": false,
       "text": "Crisp for 3–6 minutes, checking the leaves after the first two minutes.",
@@ -821,10 +771,10 @@
      },
      {
       "n": 10,
-      "stage": "Air Fry crisp finish",
+      "stage": "Air Fry crisp finish (~5:35–5:40 PM)",
       "lead": null,
       "cont": false,
-      "text": "Remove when the edges are crisp and mahogany-colored, keeping the 5:40 PM vegetable pull.",
+      "text": "Remove the 1½ lb Brussels sprouts when the edges are crisp and mahogany-colored.",
       "timers": []
      },
      {
@@ -880,7 +830,7 @@
       "timers": []
      }
     ],
-    "short": "Sprouts and carrots"
+    "short": "Maple-Dijon vegetables"
    },
    {
     "name": "Alcohol-free mushroom-shallot jus",
@@ -997,7 +947,7 @@
       "stage": "Build the fond",
       "lead": null,
       "cont": false,
-      "text": "Turn when the underside has browned; transfer to a bowl.",
+      "text": "Turn the 6 oz mushrooms when the underside has browned; transfer to a bowl.",
       "timers": []
      },
      {
@@ -1063,7 +1013,7 @@
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
-      "text": "Add the 1 tbsp apple cider vinegar, then immediately ½ cup of the 4 cups beef broth.",
+      "text": "Add the reserved skimmed rib roast pan drippings (if any) to the skillet, then add the 1 tbsp apple cider vinegar, then immediately ½ cup of the 4 cups beef broth.",
       "timers": []
      },
      {
@@ -1071,7 +1021,7 @@
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
-      "text": "Scrape the bottom of the skillet with a wooden spoon.",
+      "text": "Scrape the bottom of the skillet with a wooden spoon to loosen the fond into the ½ cup broth.",
       "timers": []
      },
      {
@@ -1095,7 +1045,7 @@
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
-      "text": "Stir the bloomed gelatin into the simmering broth.",
+      "text": "Stir the bloomed ~1½ tsp gelatin into the simmering broth.",
       "timers": []
      },
      {
@@ -1117,7 +1067,7 @@
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
-      "text": "Remove the thyme and bay leaf.",
+      "text": "Remove the 5 thyme sprigs and 1 bay leaf.",
       "timers": []
      },
      {
@@ -1125,7 +1075,7 @@
       "stage": "Deglaze and reduce",
       "lead": null,
       "cont": false,
-      "text": "For a refined presentation, strain and reserve some mushrooms as garnish; or retain them for a rustic steakhouse-style jus.",
+      "text": "For a refined presentation, strain the ~1½ cups jus and reserve some of the 12 oz mushrooms as garnish; or retain them for a rustic steakhouse-style jus.",
       "timers": []
      },
      {
@@ -1133,7 +1083,7 @@
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
-      "text": "Reduce heat to low; test the sauce on the back of a spoon and continue reducing if watery.",
+      "text": "Reduce heat to low; test the ~1½ cups jus on the back of a spoon and continue reducing if watery.",
       "timers": []
      },
      {
@@ -1141,7 +1091,7 @@
       "stage": "Monter au beurre",
       "lead": null,
       "cont": false,
-      "text": "Remove the skillet from direct heat.",
+      "text": "Remove the skillet of ~1½ cups jus from direct heat.",
       "timers": []
      },
      {
@@ -1256,7 +1206,7 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Serve cold in a chilled sauce bowl. Kids can have the roast with jus instead if the horseradish is too assertive.",
+      "text": "Serve the ~1¼ cups horseradish cream cold in a chilled sauce bowl. The children can have the roast with jus instead if the horseradish is too assertive.",
       "timers": []
      }
     ],
@@ -1277,16 +1227,20 @@
     "rule": "Pasteurized only"
    },
    {
-    "name": "3-bone roast (~9 lb)",
-    "rule": "Pull at 138–140°F coldest center from the 250°F oven, rest 45–60 min, 500°F crust blast, then verify ≥145°F and rest ≥3 min"
+    "name": "Two 5 lb roasts",
+    "rule": "In at 3:00 PM; out ~5:00–5:10 PM from the 275°F actual oven; rest 35–45 min; 500°F sear; ≥145°F and rest ≥3 min"
    },
    {
-    "name": "1-bone roast (~3 lb)",
-    "rule": "Pull at 138–140°F coldest center (typically 1¾–2¼ hr), rest 45–60 min, 500°F crust blast, then verify ≥145°F and rest ≥3 min (5–10 min preferred)"
+    "name": "One 2 lb roast",
+    "rule": "Refrigerated until 3:50 PM; in at 3:50 PM; out ~5:00–5:10 PM; rest 35–45 min; 500°F sear; ≥145°F and rest ≥3 min"
    },
    {
-    "name": "Pommes purée / jus holding",
-    "rule": "≥140°F (purée target 145–155°F)"
+    "name": "Sensitive diners and the children",
+    "rule": "Carve slices and simmer 1–2 min in hot stovetop mushroom-shallot jus until steaming and no longer pink or red (≥145°F)"
+   },
+   {
+    "name": "Mashed potatoes / jus holding",
+    "rule": "Served hot; jus steaming (165°F+)"
    },
    {
     "name": "Horseradish cream",
@@ -3577,7 +3531,7 @@
       "stage": "Steps",
       "lead": "Sear",
       "cont": false,
-      "text": "Heat 2 tbsp oil over medium-high; brown pieces in batches 2–3 min per broad side without burning paprika and sugar. Move to the slow cooker.",
+      "text": "Heat 2 tbsp oil over medium-high; brown pieces in batches 2–3 min per broad side without burning paprika and sugar. Move to the covered Dutch oven.",
       "timers": [
        {
         "min": 120,
@@ -6355,7 +6309,7 @@
  },
  {
   "id": "09",
-  "title": "NYE Slow-Cooker Slider Bar & Holiday Drinks Bar",
+  "title": "NYE Slider Bar & Holiday Drinks Bar",
   "short": "New Year’s Eve sliders",
   "on": "2026-12-31",
   "slot": "Dinner",
@@ -6527,7 +6481,7 @@
       "stage": "",
       "lead": null,
       "cont": false,
-      "text": "Transfer pork straight into the preheated slow cooker. WARM or LOW to hold ≥140°F, checked with a thermometer.",
+      "text": "Transfer pork straight into the preheated covered pot. Keep it covered on the lowest burner to hold ≥140°F, checked with a thermometer.",
       "timers": []
      },
      {
@@ -6986,7 +6940,7 @@
     "rule": "165°F"
    },
    {
-    "name": "Hot holding (slow cooker / saucepan)",
+    "name": "Hot holding (covered pot / saucepan)",
     "rule": "140–150°F"
    },
    {
