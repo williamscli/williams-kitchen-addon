@@ -309,7 +309,8 @@ class TestSafetyPrivacyAndUi(unittest.TestCase):
             self.assertNotIn(word, text, "banned token")
         recipes = (BASE / "recipes_v2.json").read_text(encoding="utf-8")
         book = (BASE / "book.json").read_text(encoding="utf-8")
-        for src in (recipes, book):
+        details = (BASE / "recipe_details.json").read_text(encoding="utf-8")
+        for src in (recipes, book, details):
             self.assertNotIn("128°F", src)
             self.assertNotRegex(src, r"(?i)(?<!alcohol-free )(?<!zero-alcohol )\b(wine|beer|vodka|whiskey|cocktail smash)\b")
             self.assertNotIn("shellfish stock", src.lower())

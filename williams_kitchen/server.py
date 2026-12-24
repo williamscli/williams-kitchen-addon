@@ -49,6 +49,7 @@ from hq import (
 )
 
 RECIPES_V2 = load("recipes_v2.json")
+RECIPE_DETAILS = load("recipe_details.json")
 SLOT_NAMES = ["Breakfast", "Lunch", "Dinner"]
 SLOT_PHOTO = {"Breakfast": "breakfast", "Lunch": "lunch", "Dinner": "dinner"}
 # Meal-plan route key -> (recipe id, part index to open on). Parts follow Claude's v2 recipe model.
@@ -942,6 +943,22 @@ class KitchenService:
             for rec in self.recipes_v2:
                 item = dict(rec)
                 item["cats"] = recipe_categories(rec)
+                guide = RECIPE_DETAILS.get(rec["id"])
+                if guide:
+                    item["guide"] = guide
+                    parts = []
+                    for i, part in enumerate(item.get("parts") or []):
+                        merged = dict(part)
+                        extra = (guide.get("parts") or [None] * (i + 1))
+                        info = extra[i] if i < len(extra) and extra[i] else {}
+                        if info.get("overview"):
+                            merged["overview"] = info["overview"]
+                        if info.get("mise"):
+                            merged["mise"] = info["mise"]
+                        if info.get("ovenNote"):
+                            merged["ovenNote"] = info["ovenNote"]
+                        parts.append(merged)
+                    item["parts"] = parts
                 recipes.append(item)
             model["recipes"] = recipes
             model["routes"] = routes

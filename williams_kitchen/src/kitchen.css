@@ -170,16 +170,53 @@
 .kitchen .side::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,var(--canvas) 0,rgba(21,19,16,.95) 9%,rgba(21,19,16,.80) 20%,rgba(21,19,16,.55) 38%,rgba(21,19,16,.34) 70%,rgba(21,19,16,.30) 100%),linear-gradient(0deg,var(--canvas) 0,rgba(21,19,16,.72) 22%,rgba(21,19,16,0) 48%)}
 .kitchen .side.plain{background:var(--canvas)}
 .kitchen .bar-top{left:var(--margin);top:20px;width:700px;height:76px;display:flex;align-items:center}
+.kitchen .bar-top.wide{width:952px}
+.kitchen .tabs{left:var(--margin);top:100px;width:680px;height:76px;display:flex;gap:8px}
+.kitchen .tabs.wide{width:952px}
+.kitchen .inglist ~ .safety,.kitchen .guide ~ .safety{z-index:2}
+.kitchen .tab{flex:1;min-height:76px;height:76px;background:var(--tone-2);color:var(--ink);font-size:22px;text-align:center;display:flex;align-items:center;justify-content:center}
+.kitchen .tab.on{background:var(--bone);color:var(--on-bone)}
+.kitchen .mise{left:var(--margin);top:180px;width:680px;max-height:76px;overflow:hidden;background:var(--tone-1)}
+.kitchen .mise.wide{width:952px}
+.kitchen .misebtn{width:100%;min-height:76px;height:76px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:22px}
+.kitchen .misebtn .g{color:var(--ink-2);font-size:20px}
+.kitchen .mise.open{max-height:132px}
+.kitchen .misebody{padding:0 14px 8px;font-size:18px;line-height:22px;color:var(--ink-1b);max-height:56px;overflow:hidden}
+.kitchen .misebody p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 4px}
+.kitchen .misebody .ov{color:var(--ink-2)}
+.kitchen .misebody .ovenote{color:var(--brass)}
+.kitchen .inglist{position:absolute;left:var(--margin);right:20px;top:320px;bottom:56px;overflow-y:auto;padding-right:12px}
+.kitchen .inglist .row .k{width:340px}
+.kitchen .jumps{left:var(--margin);right:var(--margin);top:180px;height:76px;display:flex;gap:8px;overflow-x:auto}
+.kitchen .jumps .chip{flex:none}
+.kitchen .guide{position:absolute;left:0;right:0;top:264px;bottom:48px}
+.kitchen .guide .list{position:absolute;left:var(--margin);right:20px;top:0;bottom:0;overflow-y:auto;padding:0 16px 28px 0}
+.kitchen .gsec{padding:8px 0 18px}
+.kitchen .gsec h2{font:400 28px/34px var(--serif);color:var(--brass);margin:8px 0 10px}
+.kitchen .gp{font-size:22px;line-height:28px;color:var(--ink-1b);margin:0 0 10px}
+.kitchen .gp.lead{color:var(--ink)}
+.kitchen .gcard{background:var(--tone-1);padding:12px 14px;margin:0 0 10px}
+.kitchen .gcard p{font-size:22px;line-height:28px;margin:0 0 8px}
+.kitchen .gsteps{padding-left:28px;margin:0 0 10px}
+.kitchen .gsteps li{font-size:22px;line-height:28px;margin:0 0 8px}
+.kitchen .gtable{margin:0 0 12px;background:var(--tone-1)}
+.kitchen .grow{display:flex;gap:12px;padding:10px 12px;border-bottom:1px solid var(--hairline);font-size:20px;line-height:26px}
+.kitchen .grow.head{color:var(--ink-2);font-size:18px}
+.kitchen .grow span{flex:1;white-space:normal;overflow-wrap:anywhere}
+.kitchen .grow .k{flex:1.1;color:var(--brass);font-weight:500}
 .kitchen .bar-top .ttl{flex:1;height:76px;margin-left:18px;display:flex;flex-direction:column;justify-content:center}
 .kitchen .bar-top .ttl .d{font:400 32px/36px var(--serif);letter-spacing:-.015em;white-space:normal}
 .kitchen .bar-top .ttl .p{font-size:20px;line-height:26px;color:var(--ink-2);white-space:normal}
 .kitchen .bar-top .txt{flex:none;height:76px;padding:0 14px;font-size:21px;color:var(--ink-2)}
 .kitchen .bar-top .txt span{display:inline-block;padding-bottom:3px;border-bottom:1px solid var(--ink-3);color:var(--ink)}
-.kitchen .stage{left:var(--margin);top:116px;width:680px;display:flex;justify-content:space-between;font-size:21px;line-height:28px;color:var(--ink-2);gap:12px}
+.kitchen .stage{left:var(--margin);top:184px;width:680px;display:flex;justify-content:space-between;font-size:21px;line-height:28px;color:var(--ink-2);gap:12px}
+.kitchen .stage.low{top:316px}
 .kitchen .stage span{white-space:normal}
 .kitchen .stage b{font-weight:500;color:var(--brass)}
-.kitchen .step{left:var(--margin);top:154px;width:680px;height:290px;overflow:hidden}
-.kitchen .step.short{height:196px}
+.kitchen .step{left:var(--margin);top:216px;width:680px;height:228px;overflow:hidden}
+.kitchen .step.miseon{top:346px;height:102px}
+.kitchen .step.short{height:140px}
+.kitchen .step.miseon.short{height:80px}
 .kitchen .step p{font-size:42px;line-height:1.2;letter-spacing:-.022em;color:var(--ink-1b);font-weight:400}
 .kitchen .step p b{font-weight:600;color:var(--ink);white-space:nowrap}
 .kitchen .step p b.lead{white-space:normal}
