@@ -1,7 +1,7 @@
 name: Williams Kitchen
-version: "2.4.0"
+version: "2.5.0"
 slug: williams_kitchen
-description: "v2.3 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, Full Guide recipe details, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
+description: "v2.5 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, Full Guide recipe details, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
 url: https://github.com/williamscli/williams-kitchen-addon
 arch:
   - aarch64

@@ -139,14 +139,15 @@ class TestLiveServerAndPersistence(unittest.TestCase):
         self.assertIn('src="live.js"', html)
         self.assertIn('href="kitchen.css"', html)
         js = self._req("GET", "/kitchen.js")[2].decode("utf-8")
-        self.assertIn("Beef <b>≥145° + 3 min</b>", js)
-        self.assertIn("Ground <b>≥160°</b>", js)
-        self.assertIn("Poultry <b>≥165°</b>", js)
-        self.assertIn("+25°", js)
+        self.assertIn("<b>≥145°F + 3 min</b>", js)
+        self.assertIn("<b>≥160°F</b>", js)
+        self.assertIn("<b>≥165°F</b>", js)
+        self.assertIn("−25°F", js)
+        self.assertIn("Safety &amp; Temps", js)
         self.assertIn("Shellfish-free", js)
         self.assertIn("Alcohol-free", js)
         css = self._req("GET", "/kitchen.css")[2].decode("utf-8")
-        for hexcode in ("#151310", "#f1eadc", "#cfb07c", "#e2805a", "#a9b894", "#a9c0c6"):
+        for hexcode in ("#13110f", "#f5efe6", "#d99b66", "#e2805a", "#8ca89b", "#a9c0c6"):
             self.assertIn(hexcode, css)
         for asset, ctype in (("/fonts/geist.woff2", "font/woff2"), ("/fonts/newsreader.woff2", "font/woff2"),
                              ("/img/dinner-hero.webp", "image/webp"), ("/live.js", "javascript")):
@@ -258,7 +259,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.4.0"', cfg)
+        self.assertIn('version: "2.5.0"', cfg)
 
     def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")

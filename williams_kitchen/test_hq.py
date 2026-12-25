@@ -1,4 +1,4 @@
-"""Kitchen HQ v2.4.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.5.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
@@ -6,6 +6,7 @@ import fnmatch
 import http.client
 import json
 import re
+import subprocess
 import tempfile
 import threading
 import time
@@ -627,7 +628,8 @@ class TestPrivacyAndUi(unittest.TestCase):
         self.assertIn("Done / Check laundry", (BASE / "hq.py").read_text(encoding="utf-8"))
         self.assertNotIn("smoker", js.lower())
         self.assertNotIn("voice", js.lower())
-        self.assertIn("min-height:76px", css)
+        self.assertIn("min-height:56px", css)  # ingredient rows
+        self.assertIn(".kitchen .nav{height:76px", css)  # primary navigation
         recipes = json.loads((BASE / "recipes_v2.json").read_text(encoding="utf-8"))
         self.assertEqual(len(recipes), 21)
         multi = [s for r in recipes for p in r["parts"] for s in p["steps"] if len(s.get("timers") or []) > 1]
@@ -640,11 +642,41 @@ class TestPrivacyAndUi(unittest.TestCase):
         self.assertIn("≥3 min", blob.replace("at least 3 minutes", "≥3 min") or blob)
         self.assertIn("at least 3 minutes", blob)
 
+    def test_every_recipe_string_reaches_the_screen(self):
+        """Render each view in node and look for every word of chef detail."""
+        script = r"""
+const fs=require('fs');global.window=global;global.performance={now:()=>0};global.localStorage={getItem:()=>null};
+let el;const node=()=>({classList:{add(){},toggle(){}},addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[],innerHTML:''});
+global.document={};global.setInterval=()=>0;global.setTimeout=()=>0;
+require('./src/kitchen.js');
+const recipes=JSON.parse(fs.readFileSync('recipes_v2.json')),details=JSON.parse(fs.readFileSync('recipe_details.json'));
+recipes.forEach(r=>{const g=details[r.id];r.guide=g;r.parts.forEach((p,i)=>Object.assign(p,g.parts[i]))});
+el=node();const ui=window.Kitchen.mount(el,{recipes,serverNow:0},{});
+const text=h=>h.replace(/<[^>]*>/g,' ').replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c)).replace(/&amp;/g,'&');
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9\u00bc-\u00be\u2150-\u215e\u00b0]/g,'');
+const missing=[];
+for(const r of recipes){let seen='';
+ const show=v=>{ui.view(Object.assign({view:'recipe',recipe:r.id,sheet:null},v));seen+=norm(text(el.innerHTML))+'|'};
+ for(const tab of ['overview','guide','safety'])show({tab,part:{},pos:{}});
+ r.parts.forEach((p,pi)=>{for(const tab of ['mise','ingredients'])show({tab,part:{[r.id]:pi},pos:{}});
+  p.steps.forEach((s,i)=>show({tab:'steps',part:{[r.id]:pi},pos:{[r.id+'.'+pi]:i}}))});
+ const need=[];const walk=o=>{if(typeof o==='string')need.push(o);else if(o&&typeof o==='object')Object.values(o).forEach(walk)};
+ const g=r.guide;[r.title,g.headline,g.intro,g.ovenNote].forEach(walk);
+ g.sections.forEach(s=>{walk(s.title);s.blocks.forEach(b=>{walk(b.text);walk(b.items);walk(b.rows)})});
+ r.parts.forEach(p=>{[p.overview,p.mise,p.ovenNote].forEach(walk);p.ingredients.forEach(x=>walk([x.name,x.qty]));p.steps.forEach(s=>walk([s.text,s.lead,s.stage]))});
+ need.forEach(t=>{t.split(/ \u00b7 |(?<=[.;:])\s+/).forEach(bit=>{bit=bit.replace(/^Oven configuration[.:]?/i,'');if(norm(bit)&&!seen.includes(norm(bit)))missing.push(r.id+': '+bit.slice(0,70))})});
+}
+console.log(JSON.stringify(missing.slice(0,10)));process.exit(0);
+"""
+        out = subprocess.run(["node", "-e", script], cwd=BASE, capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout), [])
+
     def test_config_optional_entities(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.4.0"', cfg)
+        self.assertIn('version: "2.5.0"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:
@@ -693,8 +725,8 @@ class TestPrivacyAndUi(unittest.TestCase):
         js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
         self.assertIn("Full Guide", js)
         self.assertIn("Mise en place", js)
-        self.assertIn("Oven & Prep", js)
-        self.assertIn("Contingency & Plating", js)
+        self.assertIn('class="toc"', js)  # every guide section is listed and tappable
+        self.assertIn("querySelector('.gbody')", js)  # the screen itself has class "guide"; scroll the pane, not it
         self.assertIn("guideScroll", js)
 
     def test_dockerfile_copy_sources_exist_and_are_not_dockerignored(self):
