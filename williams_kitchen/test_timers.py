@@ -186,9 +186,6 @@ class TestTimerTrust(KitchenHarness):
             srv2.server_close()
 
         js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
-        self.assertIn("Check ", js)
-        self.assertIn("finished ", js)
-        self.assertIn("GUARD_MS = 800", js)
         self.assertNotIn("Time is up", js)
         self.assertNotIn("is ready", js)
 
@@ -327,7 +324,7 @@ class TestSafetyPrivacyAndUi(unittest.TestCase):
         self.assertIn("no convection needed", js)
         self.assertIn("air fry", js)
         self.assertIn("Auto conversion is off", js)
-        self.assertIn("'exact'", js)
+        self.assertIn("<b>exact</b>", js)
         recipes = json.loads((BASE / "recipes_v2.json").read_text(encoding="utf-8"))
         misfires = []
         for r in recipes:
@@ -343,14 +340,27 @@ class TestSafetyPrivacyAndUi(unittest.TestCase):
                         misfires.append(text)
         self.assertGreaterEqual(len(misfires), 3)
 
-    def test_four_timers_css_and_presets(self):
+    def test_display_has_no_timer_controls(self):
+        """Timers will be voice-driven: the API stays, the screen offers none."""
         js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
-        css = (BASE / "src" / "kitchen.css").read_text(encoding="utf-8")
-        for name in ("Rice", "Pasta", "Oven", "Sauce", "Rest", "Veg"):
-            self.assertIn("'" + name + "'", js)
-        self.assertIn("Four timers are running", js)
-        self.assertIn("timers.many", css)
+        for needle in ("timer.start", "quick:", "data-t=", "chime", "AudioContext"):
+            self.assertNotIn(needle, js)
         self.assertIn("Oven unavailable", js)
+
+    def test_oven_hint_and_oven_prose(self):
+        js = (BASE / "src" / "kitchen.js").read_text(encoding="utf-8")
+        start = js.index("function convHint")
+        fn = js[start:js.index("\n}\n", start) + 3]
+        steps = [
+            "Preheat on ProBake Convection Roast set to 300°F, which runs at 275°F actual.",
+            "Preheat the oven to an effective 325°F using Convection Bake.",
+        ]
+        script = fn + "console.log(JSON.stringify(" + json.dumps(steps) + ".map(text => convHint({text}, true))))"
+        out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+        self.assertIn("enter 300°F to run 275°F", out[0])
+        self.assertIn("enter 350°F to run 325°F", out[1])
+        details = (BASE / "recipe_details.json").read_text(encoding="utf-8")
+        self.assertNotIn("Setting · Specification", details)
 
 
 class TestClockSkewBrowser(KitchenHarness):
@@ -360,7 +370,7 @@ class TestClockSkewBrowser(KitchenHarness):
                 return cand
         return None
 
-    def _eval_timer(self, skew_ms):
+    def _eval_clock(self, skew_ms):
         chrome = self._chrome()
         if not chrome:
             self.skipTest("Chrome is not available for clock-skew browser checks")
@@ -393,14 +403,11 @@ function sleep(ms){return new Promise(r=>setTimeout(r, ms));}
   function send(method, params){ const n=++id; ws.send(JSON.stringify({id:n, method, params})); return new Promise(res => pending.set(n, res)); }
   await send('Page.enable');
   await send('Runtime.enable');
-  await send('Page.addScriptToEvaluateOnNewDocument', {source: 'Date.now = () => (' + (Date.now() + skew) + ');'});
+  await send('Page.addScriptToEvaluateOnNewDocument', {source: 'const R=Date; Date = class extends R { constructor(...a){ a.length ? super(...a) : super(R.now() + ' + skew + '); } static now(){ return R.now() + ' + skew + '; } };'});
   await send('Page.navigate', {url: 'http://127.0.0.1:'+port+'/'});
   await sleep(1200);
-  await send('Runtime.evaluate', {expression: 'document.querySelector("[data-a=\\"quick:5\\"]").click()'});
-  await sleep(400);
-  const out = await send('Runtime.evaluate', {expression: 'document.querySelector("[data-t]") && document.querySelector("[data-t]").textContent', returnByValue: true});
-  const four = await send('Runtime.evaluate', {expression: 'document.querySelectorAll(".timer").length', returnByValue: true});
-  console.log(JSON.stringify({text: out.result && out.result.result && out.result.result.value, timers: four.result.result.value}));
+  const out = await send('Runtime.evaluate', {expression: 'document.querySelector("[data-clock]").textContent', returnByValue: true});
+  console.log(JSON.stringify({text: out.result.result.value}));
   ws.close(); proc.kill();
 })().catch(err => { console.error(String(err)); proc.kill(); process.exit(1); });
 """
@@ -413,17 +420,20 @@ function sleep(ms){return new Promise(r=>setTimeout(r, ms));}
         line = [ln for ln in proc.stdout.splitlines() if ln.startswith("{")][-1]
         return json.loads(line)
 
-    def test_five_min_timer_with_clock_behind(self):
-        got = self._eval_timer(-12 * 60 * 1000 - 34 * 1000)
-        self.assertRegex(got["text"], r"^5:0[0-9]$|^4:5[0-9]$")
+    def _assert_server_time(self, skew_ms):
+        got = self._eval_clock(skew_ms)
+        now = dt.datetime.now()
+        near = {f"{(t.hour % 12) or 12}:{t.minute:02d}" for t in (now + dt.timedelta(minutes=m) for m in (-1, 0, 1))}
+        self.assertIn(got["text"], near)
 
-    def test_five_min_timer_with_clock_synced(self):
-        got = self._eval_timer(0)
-        self.assertRegex(got["text"], r"^5:0[0-9]$|^4:5[0-9]$")
+    def test_clock_with_hub_behind(self):
+        self._assert_server_time(-12 * 60 * 1000 - 34 * 1000)
 
-    def test_five_min_timer_with_clock_ahead(self):
-        got = self._eval_timer(12 * 60 * 1000 + 34 * 1000)
-        self.assertRegex(got["text"], r"^5:0[0-9]$|^4:5[0-9]$")
+    def test_clock_with_hub_synced(self):
+        self._assert_server_time(0)
+
+    def test_clock_with_hub_ahead(self):
+        self._assert_server_time(12 * 60 * 1000 + 34 * 1000)
 
 
 if __name__ == "__main__":

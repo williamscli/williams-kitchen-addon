@@ -1,3 +1,12 @@
+# Williams Kitchen v2.5.0: a calmer Kitchen HQ for the 1st-gen Nest Hub
+
+- **Home:** clock, date and weather, one featured meal, later meals, and a quiet list: Menu, Oven (only when on or unavailable), Recipes, Favorites, Shopping, Prep, Laundry. Recipe sync status and **Refresh** sit in the header.
+- **Recipe:** **Overview**, **Mise en place**, **Ingredients**, **Steps**, **Full Guide** (with a tappable contents list) and **Safety & Temps**, plus part pills.
+- **No timers on the screen.** Voice timers are planned. The timer API and the `williams_kitchen_timer_finished` event still work, but the display does not show, start or announce timers.
+- **Safety & Temps** holds the food temperatures, oven conversion and the shellfish-free and alcohol-free rules. The add-on does not check synced recipes for those two, and the page says so.
+
+---
+
 # Williams Kitchen v2.4.0: Live Recipe Sync
 
 Add or edit recipes without a commit or a rebuild. Synced recipes live in `/data/recipes/` on the device, so personal recipes never need to be in this public repository.
@@ -25,7 +34,7 @@ Both sync paths take one JSON bundle:
 - `details` (shape of `recipe_details.json`) and `plan` (shape of `plan.json`) are optional.
 - **A bundle replaces the whole overlay.** Leaving out `details` or `plan` removes the earlier synced one.
 - Bundled guides and bundled plan days apply only to recipes that keep the bundled `id` and `title`.
-- The **Shellfish-free** and **Alcohol-free** labels are hidden while synced recipes are showing, because the add-on cannot verify them.
+- **Safety & Temps** always shows the shellfish-free and alcohol-free rules, and notes that synced recipes are not checked for them.
 - A failed or invalid sync keeps the last good recipes. The limit is 5 MB.
 
 ### Option A: pull from a URL or Google Drive
@@ -56,11 +65,6 @@ v2.3.2 keeps the luxury 1024×600 Nest Hub UI, trusted timers, recipe library, a
 
 - `GET /` serves `src/index.html`; `src/live.js` loads `GET /api/model`, listens to `GET /events`, and posts taps to `POST /api/action`.
 - Every `/api/model` and SSE payload includes `serverNow` (epoch ms). The page counts with `performance.now()` plus that server clock, so Hub clock skew cannot turn a 5-minute timer into 17:34.
-- The add-on owns up to **4** timers under `/data`. All 4 stay visible. A fifth start is refused with “Four timers are running” and nothing is deleted.
-- The page chooses each timer id, retries failed taps, and never drops a timer because a start response was lost.
-- Recipe-step timers take the step or part name. Quick 5/10/20 min timers stay one tap; tap a timer to rename it with Rice, Pasta, Oven, Sauce, Rest, or Veg.
-- A live finish shows **Check \<Name\>** with Done and +2 min, and ignores taps for 0.8 s. After a KeepCast recast, a finished timer shows a quiet banner (`\<Name\> finished X min ago`) instead of a blocking alarm.
-- Optional local chime (off until you tap Chime on). Finish also fires Home Assistant event `williams_kitchen_timer_finished` so an automation can alert a phone or a speaker that is not the kitchen Hub. The add-on never sends TTS to the Nest Hub.
 - If the LG oven entity is `unavailable` or `unknown`, the screen says **Oven unavailable**, never **Oven Off**. If Home Assistant stops answering, the oven reading is marked disconnected instead of keeping an old setpoint.
 - Recipe 01 is the indoor LG oven reverse sear for 2×5 lb + 1×2 lb: ProBake Convection Roast set to 300°F (275°F actual), staggered finish ~5:00–5:10 PM, then a 500°F standard Bake sear. With no meat thermometer, use timing and visual cues, then simmer sensitive diners' slices 1–2 min in hot stovetop jus until ≥145°F. Mashed potatoes are 100% stovetop.
 
@@ -72,7 +76,7 @@ Tests: `python3 -B -m unittest -v test_kitchen.py test_timers.py test_hq.py`
 
 A unified **1024×600** landscape kitchen dashboard and messy-hands recipe reader for a **1st-gen Google Nest Hub** via **KeepCast** (`mode: url`).
 
-- Photography, Newsreader + Geist, and the 256 px Next dial stay on device. Fonts are bundled; there are no CDN calls and no `backdrop-filter`.
+- Photography, Newsreader + Geist, and warm editorial theme stay on device. Fonts are bundled; there are no CDN calls and no `backdrop-filter`.
 - Server-Sent Events (`GET /events`) push live updates, with a 15 s heartbeat and polling fallback.
 - Active timers and the open recipe step survive KeepCast reloads and add-on restarts.
 - Inside Home Assistant OS/Supervised the add-on authenticates with `SUPERVISOR_TOKEN`. No Home Assistant token is sent to the Nest Hub.
@@ -127,7 +131,7 @@ In **Add-on Configuration**, wire any entities you already have (leave blank to 
 - `range_status`, `range_mode`, `range_target`: LG ThinQ entities for the range
 - `timer_one` … `timer_four`: optional HA `timer.*` helpers (shown if something else starts them; the add-on keeps its own 4 timers)
 - `light`: optional kitchen `light.*` toggle
-- `conv_auto_conversion`: `true` shows **enter +25°** on real convection steps; `false` shows **enter exact**
+- `conv_auto_conversion`: `true` shows which temperature to enter (25°F above the chamber temperature) on real convection steps; `false` shows **enter exact**
 
 Example automation (phone or a speaker that is not the kitchen Hub):
 ```yaml
