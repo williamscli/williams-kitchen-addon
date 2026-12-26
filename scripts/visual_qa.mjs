@@ -47,7 +47,7 @@ const FIXTURE = {
   oven: { status: 'on', set: 300, mode: 'Convection roast' },
   todo: { status: 'ok', count: 7, items: ['Eggs', 'Pasteurized whole milk', 'Yukon Gold potatoes', 'Shallots', 'Fresh thyme', 'Unsalted butter', 'Dishwasher detergent'].map(summary => ({ summary })) },
   prep: ['Move the roast to the fridge to thaw', 'Weigh and freeze pork for bowls'],
-  washer: { status: 'running', state: 'Washer running', detail: '24 min left' },
+  washer: { status: 'running', state: 'Washer running', detail: '100% · Done 12:58 PM', percent: 100, finish: '12:58 PM' },
   dryer: { status: 'done', state: 'Dryer done', detail: 'Check laundry' },
   lights: { show: true, on: false },
 };

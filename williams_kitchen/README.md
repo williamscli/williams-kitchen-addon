@@ -1,3 +1,9 @@
+# Williams Kitchen v2.5.2: clean laundry finish times
+
+- A washer or dryer finish timestamp now shows as a local clock time, such as **Done 11:34 AM**. Missing or unreadable values are left out, and countdowns are not shown. On Home, the finish time replaces the word "running" and the percent, so each machine fits on one line.
+
+---
+
 # Williams Kitchen v2.5.1: design tokens, visual QA, and Nest Hub polish
 
 - Unified Material 3 + Apple HIG design tokens in `kitchen.css`, documented in `DESIGN.md`.

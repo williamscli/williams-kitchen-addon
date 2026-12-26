@@ -171,7 +171,10 @@ function mount(el, model, opt) {
     if (st === 'unknown') state = label + ' unknown';
     if (st === 'stale') state = label + ' stale';
     const detail = (st === 'running' || st === 'done') && x.detail ? ' · ' + x.detail : '';
-    return '<span class="laundry ' + st + '">' + label + ' ' + esc(state.replace(new RegExp('^' + label + ' '), '').toLowerCase() + detail) + '</span>';
+    let line = label + ' ' + state.replace(new RegExp('^' + label + ' '), '').toLowerCase() + detail;
+    /* A finish time replaces "running" and the percent, so the line fits the Hub column. */
+    if (st === 'running' && x.finish) line = label + ' · Done ' + x.finish;
+    return '<span class="laundry ' + st + '">' + esc(line) + '</span>';
   }
   function shopText() {
     const t = M.todo || {};

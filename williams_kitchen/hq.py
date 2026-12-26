@@ -6,9 +6,11 @@ or write calendar/todo items.
 """
 from __future__ import annotations
 
+import datetime as dt
 import math
 import re
 from fractions import Fraction
+from zoneinfo import ZoneInfo
 
 WEATHER_STALE_MS = 15 * 60 * 1000
 LAUNDRY_STALE_MS = 5 * 60 * 1000
@@ -218,7 +220,28 @@ def _explicit_done(*texts: str) -> bool:
     return False
 
 
-def laundry_snapshot(kind: str, entities: dict[str, str], raw: dict, last_ok: int | None, failed: bool, now_ms: int, memory: dict) -> dict:
+def finish_clock(value, tz: dt.tzinfo | None = None) -> str:
+    """A finish time as a local clock time such as '11:34 AM', or '' when there is none.
+
+    ISO-8601 timestamps are converted to `tz`; one without an offset is already local.
+    A value that is already a clock time is kept. Anything else is dropped, so raw
+    timestamps and countdowns never reach the screen.
+    """
+    text = clean_text(value, 64)
+    if re.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}", text):
+        tz = tz or ZoneInfo("America/New_York")
+        try:
+            when = dt.datetime.fromisoformat(re.sub(r"[Zz]$", "+00:00", text))
+            when = when.astimezone(tz) if when.tzinfo else when
+        except (ValueError, OverflowError):
+            return ""
+        return when.strftime("%I:%M %p").lstrip("0")
+    text = re.sub(r"^(done|finish(es|ed)?)( at)? ", "", text, flags=re.I)
+    clock = r"((today|tonight|tomorrow) (at )?)?([01]?\d|2[0-3]):[0-5]\d( ?[ap]\.?m\.?)?"
+    return text if re.fullmatch(clock, text, flags=re.I) else ""
+
+
+def laundry_snapshot(kind: str, entities: dict[str, str], raw: dict, last_ok: int | None, failed: bool, now_ms: int, memory: dict, tz: dt.tzinfo | None = None) -> dict:
     """Honest washer/dryer readout. Never invent Off/Done when the source is missing."""
     label = "Washer" if kind == "washer" else "Dryer"
     mem = memory.setdefault(kind, {"running": False, "saw_progress": False, "done": False})
@@ -257,7 +280,7 @@ def laundry_snapshot(kind: str, entities: dict[str, str], raw: dict, last_ok: in
     pct_raw = (objs.get("progress_percent") or {}).get("state")
     pct = _num(pct_raw)
     running_flag = _truthy_running(objs.get("running"))
-    finish = clean_text((objs.get("estimated_finish") or {}).get("state") or (objs.get("completion_time") or {}).get("state"), 40)
+    finish = next(filter(None, (finish_clock((objs.get(f) or {}).get("state"), tz) for f in ("estimated_finish", "completion_time"))), "")
     if is_unavailable_state(machine):
         machine = ""
     if is_unavailable_state(progress):
@@ -286,14 +309,14 @@ def laundry_snapshot(kind: str, entities: dict[str, str], raw: dict, last_ok: in
         detail_bits = []
         if pct is not None:
             detail_bits.append(f"{int(round(pct))}%")
-        if finish and not is_unavailable_state(finish):
-            detail_bits.append("Finish " + finish)
+        if finish:
+            detail_bits.append("Done " + finish)
         return {
             "kind": kind, "label": label, "status": "running",
             "state": "Running",
             "detail": " · ".join(detail_bits) or (progress or machine or "Cycle active"),
             "percent": int(round(pct)) if pct is not None else None,
-            "finish": finish if finish and not is_unavailable_state(finish) else "",
+            "finish": finish,
             "progress": progress or machine,
         }
 

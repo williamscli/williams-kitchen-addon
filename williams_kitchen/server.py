@@ -819,7 +819,7 @@ class KitchenService:
             if ents:
                 self._mark_source(kind, laundry_ok or any((self.raw_ha.get(e) or {}).get("state") not in (None, "unavailable") for e in ents.values()))
             snap = laundry_snapshot(
-                kind, ents, self.raw_ha, self.source_ok_at.get(kind), kind in self.source_errors, now_ms, self.laundry_mem
+                kind, ents, self.raw_ha, self.source_ok_at.get(kind), kind in self.source_errors, now_ms, self.laundry_mem, TZ
             )
             if not ents:
                 snap = {"kind": kind, "label": "Washer" if kind == "washer" else "Dryer", "status": "missing", "state": ("Washer" if kind == "washer" else "Dryer") + " unavailable", "detail": "Not found"}
