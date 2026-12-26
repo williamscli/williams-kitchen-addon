@@ -1,4 +1,4 @@
-"""Kitchen HQ v2.5.1: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.5.2: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
@@ -21,6 +21,7 @@ sys.path.insert(0, str(BASE))
 
 from hq import (
     discover_laundry,
+    finish_clock,
     laundry_snapshot,
     menu_events_only,
     pick_today_menu,
@@ -210,6 +211,57 @@ class TestLaundryLogic(unittest.TestCase):
         snap = laundry_snapshot("dryer", {}, {}, None, False, now, {})
         self.assertEqual(snap["status"], "missing")
         self.assertNotEqual(snap["state"], "Off")
+
+    def _running(self, estimated=None, completion=None):
+        ents = {"running": "binary_sensor.washer_running", "progress_percent": "sensor.washer_progress_percent"}
+        raw = {"binary_sensor.washer_running": {"state": "on"}, "sensor.washer_progress_percent": {"state": "43"}}
+        for field, value in (("estimated_finish", estimated), ("completion_time", completion)):
+            if value is not None:
+                ents[field] = "sensor.washer_" + field
+                raw[ents[field]] = {"state": value}
+        now = 1_800_000_000_000
+        return laundry_snapshot("washer", ents, raw, now, False, now, {})
+
+    def test_finish_iso_timestamps_become_local_clock_time(self):
+        for value in (
+            "2026-12-26T16:34:00+00:00",
+            "2026-12-26T16:34:00Z",
+            "2026-12-26T16:34:59.123456+00:00",
+            "2026-12-26T11:34:00-05:00",
+            "2026-12-26T22:04:00+05:30",
+            "2026-12-26 11:34:00",
+        ):
+            with self.subTest(value=value):
+                snap = self._running(value)
+                self.assertEqual(snap["finish"], "11:34 AM")
+                self.assertEqual(snap["detail"], "43% · Done 11:34 AM")
+        self.assertEqual(finish_clock("2026-07-01T16:34:00Z"), "12:34 PM")  # daylight time
+
+    def test_finish_missing_or_invalid_is_omitted(self):
+        for value in ("unknown", "unavailable", "none", "", "  ", "Invalid Date", "24 min left",
+                      "2026-12-26", "2026-13-45T99:99:00Z", "2026-12-26T16:34:00+99:00", "12345"):
+            with self.subTest(value=value):
+                snap = self._running(value)
+                self.assertEqual(snap["finish"], "")
+                self.assertEqual(snap["detail"], "43%")
+
+    def test_finish_clock_values_are_kept_without_double_prefix(self):
+        for value, shown in (("6:40 PM", "6:40 PM"), ("18:40", "18:40"), ("Done 6:40 PM", "6:40 PM"), ("Tomorrow 8:00 AM", "Tomorrow 8:00 AM")):
+            with self.subTest(value=value):
+                self.assertEqual(self._running(value)["detail"], "43% · Done " + shown)
+
+    def test_finish_falls_back_to_completion_time(self):
+        snap = self._running("unknown", "2026-12-26T16:34:00+00:00")
+        self.assertEqual(snap["finish"], "11:34 AM")
+
+    def test_finish_is_formatted_when_done(self):
+        ents = {"machine_state": "sensor.washer_machine_state", "completion_time": "sensor.washer_completion_time"}
+        raw = {"sensor.washer_machine_state": {"state": "complete"},
+               "sensor.washer_completion_time": {"state": "2026-12-26T16:34:00+00:00"}}
+        now = 1_800_000_000_000
+        snap = laundry_snapshot("washer", ents, raw, now, False, now, {})
+        self.assertEqual(snap["status"], "done")
+        self.assertEqual(snap["finish"], "11:34 AM")
 
 
 class TestHqServer(unittest.TestCase):
@@ -676,7 +728,7 @@ console.log(JSON.stringify(missing.slice(0,10)));process.exit(0);
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.5.1"', cfg)
+        self.assertIn('version: "2.5.2"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:
