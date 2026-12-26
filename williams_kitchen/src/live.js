@@ -6,8 +6,20 @@
 (function () {
   'use strict';
   var el = document.getElementById('k');
-  function fit() { el.style.transform = 'scale(' + Math.min(innerWidth / 1024, innerHeight / 600) + ')'; }
-  fit(); addEventListener('resize', fit);
+  /* Hub and desktop: the 1024x600 canvas, scaled and centred. Smaller windows: the fluid layout
+     in kitchen.css, which uses this same query. */
+  var fluid = matchMedia('(max-width:921px), (max-height:539px)'), sizing = null;
+  function fit() {
+    if (fluid.matches) { el.style.transform = ''; return; }
+    var s = Math.min(innerWidth / 1024, innerHeight / 600);
+    el.style.transform = 'translate(' + Math.round((innerWidth - 1024 * s) / 2) + 'px,' + Math.round((innerHeight - 600 * s) / 2) + 'px) scale(' + s + ')';
+  }
+  fit();
+  addEventListener('resize', function () {
+    fit();
+    /* Names are re-fitted to their new boxes. */
+    clearTimeout(sizing); sizing = setTimeout(function () { if (window.kitchenUI) window.kitchenUI.view({}); }, 150);
+  });
 
   var ui = null, restored = false, lastOk = performance.now(), lost = false, pollTimer = null;
   var finger = false, deferred = null, recipes = null, routes = null;
