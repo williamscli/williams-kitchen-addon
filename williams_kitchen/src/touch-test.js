@@ -8,12 +8,12 @@ function mount(el, opt) {
   const G = 10;                                              /* taps needed to pass */
   el.innerHTML = '<p class="at tt-title">Touch test</p><div class="at tt-dial" data-d><span data-s></span><div class="face"></div><div class="num n" data-n>0</div><div class="say" data-m></div></div>'
     + '<div class="at tt-rows"><div class="r"><span>Window</span><b class="n" data-w></b></div><div class="r"><span>Frames per second</span><b class="n" data-f></b></div><div class="r"><span>Tap to screen</span><b class="n" data-l></b></div><div class="r"><span>Page loads on this Hub</span><b class="n" data-p></b></div></div>'
-    + '<p class="at tt-ua" data-u></p><div class="at tt-go"><button class="key on" data-go><b style="font-size:26px;font-weight:500">Open</b></button><button class="key" data-r><b style="font-size:26px">Reset</b></button><span class="q" data-g></span></div>';
+    + '<p class="at tt-ua" data-u></p><div class="at tt-go"><button class="key on" data-go><b>Open</b></button><button class="key" data-r><b>Reset</b></button><span class="q" data-g></span></div>';
   const $ = k => el.querySelector('[data-' + k + ']');
   function draw() {
     $('s').innerHTML = root.Kitchen.scale(61, Math.min(60, taps * 6), 432, 180);
     $('n').textContent = taps; $('m').textContent = taps >= G ? 'Touch works' : taps ? (G - taps) + ' more, anywhere' : 'Tap anywhere, 10 times';
-    $('m').style.color = taps >= G ? 'var(--sage)' : '';
+    $('m').style.color = taps >= G ? 'var(--color-success)' : '';
     const okW = innerWidth === 1024 && innerHeight === 600;
     $('w').textContent = innerWidth + ' × ' + innerHeight; $('w').className = 'n' + (okW ? ' ok' : '');
     $('f').textContent = fps || 'measuring'; $('f').className = 'n' + (fps >= 50 ? ' ok' : '');

@@ -29,7 +29,7 @@ function scale(n, at, size, r, cls) {
   for (let i = 0; i < n; i++) {
     const a = (n === 1 ? 0 : -135 + 270 * i / (n - 1)) * Math.PI / 180, here = i === at, L = here ? 16 : 9;
     const x = Math.sin(a), y = -Math.cos(a);
-    s += '<line x1="' + (c + x * r).toFixed(1) + '" y1="' + (c + y * r).toFixed(1) + '" x2="' + (c + x * (r + L)).toFixed(1) + '" y2="' + (c + y * (r + L)).toFixed(1) + '" stroke="' + (cls ? 'currentColor' : here ? '#f1eadc' : i < at ? '#cfb07c' : '#c9bba4') + '" stroke-width="' + (here ? 4 : 2.5) + '" stroke-linecap="round"/>';
+    s += '<line x1="' + (c + x * r).toFixed(1) + '" y1="' + (c + y * r).toFixed(1) + '" x2="' + (c + x * (r + L)).toFixed(1) + '" y2="' + (c + y * (r + L)).toFixed(1) + '" style="stroke:' + (cls ? 'currentColor' : here ? 'var(--color-on-surface)' : i < at ? 'var(--color-tick-done)' : 'var(--color-tick-rest)') + '" stroke-width="' + (here ? 4 : 2.5) + '" stroke-linecap="round"/>';
   }
   return '<svg class="scale ' + (cls || '') + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' + s + '</svg>';
 }
@@ -115,7 +115,7 @@ function mount(el, model, opt) {
   const rec = id => { const rid = route(id).recipe; return (M.recipes || []).filter(r => r.id === rid)[0]; };
   const tell = (name, d, cb) => opt.onAction && opt.onAction(name, d || {}, cb);
   let lastMin = '', finger = false, deferred = null;
-  el.classList.add('kitchen');
+  el.classList.add('kitchen', 'app');
 
   const photo = (name, kind) => name ? 'background-image:url(' + (M.photoUrl ? M.photoUrl(name, kind) : M.photos + name + '-' + kind + '.webp') + ')' : '';
   const btn = (action, inner, cls, extra) => '<button class="' + (cls || 'pill') + '" data-a="' + action + '"' + (extra || '') + '>' + inner + '</button>';
@@ -208,7 +208,7 @@ function mount(el, model, opt) {
       + row('Shopping', esc(shopText()), 'sheet:shop')
       + (prep ? row(M.tonight ? 'Tonight' : 'Prep', prep + (prep === 1 ? ' task' : ' tasks'), 'sheet:prep') : '')
       + row('Laundry', laundryText('washer') + laundryText('dryer'));
-    return screen('home', head, '<main class="bento"><section class="left">' + hero + others + '</section><section class="essentials">' + list + '</section></main>');
+    return screen('home', head, '<main class="bento" data-keep="home"><section class="left">' + hero + others + '</section><section class="essentials">' + list + '</section></main>');
   }
 
   /* ---- Library ---- */
@@ -241,7 +241,7 @@ function mount(el, model, opt) {
 
   function cook(tab, body, withParts) {
     const c = cur(), r = c.r;
-    const head = backBtn('home', 'Home') + '<div class="title"><h1 data-shrink="28,17">' + esc(r.short || r.title) + '</h1>' + (withParts && r.parts.length > 1 ? '<p class="two">' + esc(c.p.short || c.p.name) + '</p>' : '') + '</div>'
+    const head = backBtn('home', 'Home') + '<div class="title"><h1 data-shrink="28,18">' + esc(r.short || r.title) + '</h1>' + (withParts && r.parts.length > 1 ? '<p class="two">' + esc(c.p.short || c.p.name) + '</p>' : '') + '</div>'
       + heartBtn(r.id, (M.favorites || []).indexOf(r.id) >= 0);
     const tabs = '<nav class="tabs">' + TABS.map(t => btn('tab:' + t[0], t[1], 'tab' + (t[0] === tab ? ' on' : ''))).join('') + '</nav>';
     return screen('cook ' + tab, head, tabs + (withParts ? partPills(r, c.pi) : '') + body);
@@ -329,7 +329,7 @@ function mount(el, model, opt) {
 
   function guideView() {
     const r = rec(V.recipe), g = r.guide || {}, said = g.headline ? clean(g.headline) : null, secs = g.sections || [];
-    const toc = '<nav class="toc" data-keep="toc.' + r.id + '">' + secs.map((s, i) => btn('sec:' + i, '<span class="two">' + esc(clean(s.title)) + '</span>', 'toc-item' + (s.level > 2 ? ' sub' : ''))).join('') + '</nav>';
+    const toc = '<nav class="toc" data-keep="toc.' + r.id + '">' + secs.map((s, i) => btn('sec:' + i, '<span>' + esc(clean(s.title)) + '</span>', 'toc-item' + (s.level > 2 ? ' sub' : ''))).join('') + '</nav>';
     const body = '<main class="scroll gbody">' + (g.headline ? '<p class="gp lead">' + prose(g.headline) + '</p>' : '') + (secs.map(s => sectionHtml(s, said)).join('') || '<p class="gp">No guide details listed.</p>') + '</main>';
     return cook('guide', '<div class="split">' + toc + body + '</div>', true);
   }
@@ -365,26 +365,27 @@ function mount(el, model, opt) {
     }
     if (k === 'prep') { t = 'Prep & thaw'; b = (M.prep || []).map(x => line(esc(clean(x)))).join(''); }
     if (!t) return '';
-    return screen('sheet', '<h1 data-shrink="32,17">' + esc(t) + '</h1>' + btn('close', I.close, 'icon', ' aria-label="Close"'), '<main class="scroll reading" data-keep="sheet.' + esc(k) + '">' + (b || line('Nothing listed')) + '</main>');
+    return screen('sheet', '<h1 data-shrink="32,18">' + esc(t) + '</h1>' + btn('close', I.close, 'icon', ' aria-label="Close"'), '<main class="scroll reading" data-keep="sheet.' + esc(k) + '">' + (b || line('Nothing listed')) + '</main>');
   }
 
   /* Shrink a name until its box holds it; reading text is never resized. */
   const fits = x => x.scrollHeight <= x.clientHeight + 1 && x.scrollWidth <= x.clientWidth + 1;
   function fitText() {
     const C = el.querySelector('.cards');
-    if (C) { const rows = Math.max(1, Math.floor((C.clientHeight + 10) / 94)); C.style.gridAutoRows = 'minmax(' + (C.clientHeight - 10 * (rows - 1)) / rows + 'px,auto)'; }
+    if (C) { const gap = parseFloat(getComputedStyle(C).rowGap) || 0, rows = Math.max(1, Math.floor((C.clientHeight + gap) / (84 + gap))); C.style.setProperty('--card-min', (C.clientHeight - gap * (rows - 1)) / rows + 'px'); }
     el.querySelectorAll('[data-shrink]').forEach(x => {
       const [a, b] = x.dataset.shrink.split(',').map(Number);
       for (let z = a; z >= b; z--) { x.style.fontSize = z + 'px'; if (fits(x)) break; }
     });
     const H = el.querySelector('[data-hero]');
-    if (H) for (let z = 44; z >= 24; z -= 2) { H.style.fontSize = z + 'px'; if (fits(H.parentNode)) break; }
+    if (H) { H.style.fontSize = ''; for (let z = parseFloat(getComputedStyle(H).fontSize); z >= 24; z -= 2) { H.style.fontSize = z + 'px'; if (fits(H.parentNode)) break; } }
     /* A step longer than the screen (synced text) fades at the edge and scrolls. */
     const S = el.querySelector('.step');
     if (S) S.classList.toggle('more', !fits(S));
   }
 
-  const topIn = (G, n) => n.getBoundingClientRect().top - G.getBoundingClientRect().top + G.scrollTop;
+  /* Rects are in screen pixels and scrollTop is not: undo the canvas scale. */
+  const topIn = (G, n) => { const g = G.getBoundingClientRect(); return (n.getBoundingClientRect().top - g.top) * (G.offsetHeight / g.height || 1) + G.scrollTop; };
   /* Marks the contents entry for the section at the top of the guide. */
   function spy() {
     const G = el.querySelector('.gbody'), T = el.querySelector('.toc');
@@ -416,7 +417,7 @@ function mount(el, model, opt) {
       const nodes = Array.from(G.querySelectorAll('.gsec'));
       let at = V.section;
       if (V.toPart) { const r = rec(V.recipe); at = partSection(nodes.map(n => n.querySelector('h2').textContent), r.parts[V.part[r.id] || 0]); }
-      G.scrollTop = at != null && at >= 0 && nodes[at] ? topIn(G, nodes[at]) : V.guideScroll || 0;
+      G.scrollTop = at != null && at >= 0 && nodes[at] ? topIn(G, nodes[at]) - 8 : V.guideScroll || 0;
       V.section = null; V.toPart = false;
       spy();
     }
