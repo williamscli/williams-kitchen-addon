@@ -1,3 +1,12 @@
+# Williams Kitchen v2.5.1: design tokens, visual QA, and Nest Hub polish
+
+- Unified Material 3 + Apple HIG design tokens in `kitchen.css`, documented in `DESIGN.md`.
+- Agent workflow in `SKILL.md` (and matching `AGENTS.md` / `CLAUDE.md` pointers).
+- Visual QA tooling: `node scripts/visual_qa.mjs` screenshots and audits the UI at Hub, desktop, tablet, and phone sizes.
+- Nest Hub photo scrim and responsive layout polish so text stays readable and the canvas reflows on smaller screens.
+
+---
+
 # Williams Kitchen v2.5.0: a calmer Kitchen HQ for the 1st-gen Nest Hub
 
 - **Home:** clock, date and weather, one featured meal, later meals, and a quiet list: Menu, Oven (only when on or unavailable), Recipes, Favorites, Shopping, Prep, Laundry. Recipe sync status and **Refresh** sit in the header.
