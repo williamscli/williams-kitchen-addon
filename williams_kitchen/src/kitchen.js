@@ -204,15 +204,19 @@ function mount(el, model, opt) {
       return action ? btn(action, inner, 'row go-row') : '<div class="row">' + inner + '</div>';
     };
     const menu = cal.status === 'unavailable' || cal.status === 'stale' ? '<span class="two q">Calendar unavailable</span>' : M.event ? '<span class="two">' + esc(M.event) + '</span>' : '<span class="q">No menu event</span>';
+    const lowCount = lowItems().length;
     const list = row('Menu', menu)
       + (oven ? row('Oven', esc(oven[1]), null, oven[0]) : '')
       + row('Recipes', 'All ' + (M.recipes || []).length, 'library')
       + row('Favorites', favs ? favs + ' saved' : 'None yet', 'filter:Favorites')
       + row('Shopping', esc(shopText()), 'sheet:shop')
+      + row('Pantry', lowCount ? lowCount + ' low' : 'Tap to log', 'sheet:pantry', 'n')
       + (prep ? row(M.tonight ? 'Tonight' : 'Prep', prep + (prep === 1 ? ' task' : ' tasks'), 'sheet:prep') : '')
       + row('Laundry', laundryText('washer') + laundryText('dryer'));
     return screen('home', head, '<main class="bento" data-keep="home"><section class="left">' + hero + others + '</section><section class="essentials">' + list + '</section></main>');
   }
+
+  const keyboard = () => '<nav class="keys">' + 'abcdefghijklmnopqrstuvwxyz'.split('').map(k => btn('type:' + k, k.toUpperCase(), 'kbd')).join('') + btn('type:space', 'Space', 'kbd wide') + btn('type:back', '⌫', 'kbd wide', ' aria-label="Delete"') + '</nav>';
 
   /* ---- Library ---- */
   function library() {
@@ -224,9 +228,9 @@ function mount(el, model, opt) {
     const s = syncText();
     const head = backBtn('home', 'Back') + '<h1>Recipes</h1>'
       + '<p class="syncline">' + (s.busy ? 'Refreshing…' : s.error ? '<em>Sync error</em> ' + esc(s.base) + ' · ' + esc(s.error) : esc(s.base)) + '</p>' + btn('refresh', '↻ Refresh', 'quiet-btn');
-    const keys = 'abcdefghijklmnopqrstuvwxyz'.split('').map(k => btn('type:' + k, k.toUpperCase(), 'kbd')).join('') + btn('type:space', 'Space', 'kbd wide') + btn('type:back', '⌫', 'kbd wide', ' aria-label="Delete"');
+
     const tools = V.search
-      ? '<div class="searchbar"><p class="query">' + (V.query ? esc(V.query) : '<em>Type a recipe name</em>') + '</p><b class="n">' + list.length + ' found</b>' + btn('type:clear', 'Clear') + btn('search', 'Close search') + '</div><nav class="keys">' + keys + '</nav>'
+      ? '<div class="searchbar"><p class="query">' + (V.query ? esc(V.query) : '<em>Type a recipe name</em>') + '</p><b class="n">' + list.length + ' found</b>' + btn('type:clear', 'Clear') + btn('search', 'Close search') + '</div>' + keyboard()
       : '<nav class="tabs">' + FILTERS.map(f => btn('filter:' + f, f, 'tab' + (f === filter ? ' on' : ''))).join('') + btn('search', I.search + 'Search', 'tab') + '</nav>';
     const body = tools
       + '<main class="scroll cards" data-keep="lib.' + esc(V.search ? 'q.' + q : filter) + '">' + (list.length ? list.map(r => '<div class="card">' + btn('open:' + r.id, '<span class="dish two">' + esc(r.short || r.title) + '</span><span class="slot">' + esc(catsOf(r).join(' · ')) + '</span>', 'cardmain') + heartBtn(r.id, !!fav[r.id]) + '</div>').join('') : '<p class="empty-note">' + (V.search ? 'No recipe matches.' : filter === 'Favorites' ? 'Tap ♥ on a recipe to keep it here.' : 'No recipes in this filter.') + '</p>') + '</main>';
@@ -353,10 +357,59 @@ function mount(el, model, opt) {
   const VIEWS = { overview: overviewView, mise: miseView, ingredients: ingredientsView, steps: stepsView, guide: guideView, safety: safetyView };
   const reader = () => (VIEWS[V.tab] || stepsView)();
 
+  // Replay unsent taps over live snapshots so a slower reply cannot undo a later tap.
+  const lowEdits = [];
+
+  const lowKey = name => name.toLowerCase();
+  function lowItems() {
+    let items = (M.runningLow || {}).items || [];
+    for (const edit of lowEdits) {
+      if (edit.action === 'clear') items = [];
+      else {
+        const matches = x => lowKey(x.name) === lowKey(edit.item.name);
+        if (edit.action === 'remove') items = items.filter(x => !matches(x));
+        else if (!items.some(matches)) items = items.concat(edit.item);
+      }
+    }
+    return items;
+  }
+  function changeLow(action, item) {
+    const edit = { action, item };
+    lowEdits.push(edit);
+    tell('running_low_' + action, Object.assign({}, item), (ok, reply) => {
+      if (ok && !reply.model) M.runningLow.items = lowItems();
+      lowEdits.splice(lowEdits.indexOf(edit), 1);
+      render();
+    });
+  }
+
+  function pantry() {
+    const items = lowItems(), catalog = (M.runningLow || {}).catalog || {};
+    const selected = new Set(items.map(x => lowKey(x.name)));
+    const queue = items.map((x, i) => btn('removeLow:' + i, esc(x.name) + ' ×', 'pill chip',
+      ' aria-label="Remove ' + esc(x.name) + '"')).join('');
+    const groups = Object.keys(catalog).map((category, group) => {
+      const chips = catalog[category].map((name, i) => {
+        const on = selected.has(lowKey(name));
+        return btn('low:' + group + ':' + i, esc(name), 'pill chip' + (on ? ' on' : ''),
+          ' aria-pressed="' + on + '"');
+      }).join('');
+      return '<section><h2>' + esc(category) + '</h2><div class="chips">' + chips + '</div></section>';
+    }).join('');
+    return '<div class="chips pending">' + (queue ? queue + btn('clearLow', 'Clear all', 'quiet-btn q') : 'All stocked') + '</div>'
+      + '<div class="pantry-groups">' + groups + '</div>' + btn('customLow', 'Something else…', 'pill custom-low');
+  }
+
   function sheet() {
     const k = V.sheet; let t = '', b = '';
     const line = x => '<p class="line">' + x + '</p>';
     if (k === 'parts') { const r = rec(V.recipe); t = r.short || r.title; b = r.parts.map((p, i) => btn('part:' + i, '<span>' + esc(p.short || p.name) + '</span><em>' + realSteps(p) + ' steps</em>', 'choice' + (i === (V.part[r.id] || 0) ? ' on' : ''))).join(''); }
+    if (k === 'pantry') { t = 'Running low'; b = pantry(); }
+    if (k === 'custom') {
+      const bar = '<div class="searchbar"><p class="query">' + (V.query ? esc(V.query) : '<em>Item name</em>') + '</p>'
+        + btn('type:clear', 'Clear') + btn('addLow', 'Add', 'pill on', V.query.trim() ? '' : ' disabled') + '</div>';
+      return screen('sheet', '<h1>Something else…</h1>' + btn('close', I.close, 'icon', ' aria-label="Cancel"'), bar + keyboard());
+    }
     if (k === 'shop') {
       t = 'Shopping list';
       const items = ((M.todo || {}).items) || [];
@@ -414,6 +467,8 @@ function mount(el, model, opt) {
     }
     el.innerHTML = h;
     fitText();
+    const query = el.querySelector('.query');
+    if (query) query.scrollLeft = query.scrollWidth;
     el.querySelectorAll('[data-keep]').forEach(x => { x.scrollTop = V.scroll[x.dataset.keep] || 0; });
     const G = el.querySelector('.gbody');
     if (G) {
@@ -445,6 +500,21 @@ function mount(el, model, opt) {
     filter(name) { V.filter = name; V.search = false; V.view = 'library'; },
     search() { V.search = !V.search; V.query = ''; },
     type(k) { V.query = k === 'clear' ? '' : k === 'back' ? V.query.slice(0, -1) : (V.query + (k === 'space' ? ' ' : k)).slice(0, 30); },
+    low(group, index) {
+      const catalog = M.runningLow.catalog, category = Object.keys(catalog)[group];
+      const name = catalog[category][index];
+      const match = lowItems().find(x => lowKey(x.name) === lowKey(name));
+      changeLow(match ? 'remove' : 'add', match || { name, category });
+    },
+    removeLow(index) { changeLow('remove', lowItems()[index]); },
+    clearLow() { changeLow('clear'); },
+    customLow() { V.query = ''; V.sheet = 'custom'; },
+    addLow() {
+      const name = V.query.trim().replace(/ +/g, ' ');
+      if (name) changeLow('add', { name: name[0].toUpperCase() + name.slice(1), category: 'Custom' });
+      V.query = '';
+      act.sheet('pantry');
+    },
     fav(id) {
       const ids = M.favorites || [];
       M.favorites = ids.indexOf(id) >= 0 ? ids.filter(x => x !== id) : ids.concat([id]);
@@ -465,7 +535,7 @@ function mount(el, model, opt) {
       delete M.checks[c.r.id + '.' + c.pi];
       tell('checks.reset', { recipe: c.r.id, part: c.pi });
     },
-    close() { V.sheet = null; },
+    close() { V.sheet = V.sheet === 'custom' ? 'pantry' : null; },
     sheet(k) { V.sheet = k; delete V.scroll['sheet.' + k]; },
     tab(name) { V.tab = name || 'steps'; V.sheet = null; },
     sec(i) { V.section = +i; },

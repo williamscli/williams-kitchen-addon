@@ -87,6 +87,10 @@ function audit({ canvas, touch }) {
   if (canvas && Math.abs(scale - Math.min(vw / 1024, vh / 600)) > 0.01) out.push('layout: canvas is not scaled to fit');
   if (!canvas && (Math.abs(box.width - vw) > 1 || Math.abs(box.height - vh) > 1)) out.push('whitespace: fluid layout does not fill the viewport (' + Math.round(box.width) + 'x' + Math.round(box.height) + ')');
 
+  const custom = k.querySelector('.custom-low');
+  if (canvas && custom && custom.getBoundingClientRect().bottom > box.bottom - 32 * scale)
+    out.push('pantry: custom entry falls into the scroll fade with the sample catalog');
+
   /* The bottom edge must really be painted: an ancestor with overflow hidden can cut it off
      while every rectangle still looks correct. */
   for (const x of [0.25, 0.75]) if (!k.contains(document.elementFromPoint(box.left + box.width * x, Math.min(vh, box.bottom) - 3))) { out.push('clipped: the bottom of the screen is cut off'); break; }
@@ -166,6 +170,12 @@ const STEPS = [
   ['01-home-preview', async () => {}],
   ['02-home-full', async p => { await p.evaluate(f => window.kitchenUI.update(Object.assign({}, f)), FIXTURE); }],
   ['03-shopping', click('[data-a="sheet:shop"]')],
+  ['03a-pantry', seq(click('[data-a="close"]'), click('[data-a="sheet:pantry"]'))],
+  ['03b-queued', seq(click('[data-a="low:0:0"]'), click('[data-a="low:2:2"]'))],
+  ['03b-summary', click('[data-a="close"]')],
+  ['03c-custom', seq(click('[data-a="sheet:pantry"]'), click('[data-a="customLow"]'), click('[data-a="type:o"]'), click('[data-a="type:a"]'), click('[data-a="type:t"]'), click('[data-a="type:s"]'))],
+  ['03d-added', seq(click('[data-a="addLow"]'), click('[aria-label="Remove Salt"]'))],
+  ['03e-cleared', seq(click('[data-a="low:2:2"]'), click('[data-a="clearLow"]'))],
   ['04-recipes', seq(click('[data-a="close"]'), click('[data-a="library"]'))],
   ['05-recipes-search', seq(click('[data-a="search"]'), click('[data-a="type:p"]'), click('[data-a="type:o"]'))],
   ['06-favorites-empty', seq(click('[data-a="search"]'), click('[data-a="filter:Favorites"]'))],
@@ -213,6 +223,12 @@ try {
         await page.waitForTimeout(60);
         await page.screenshot({ path: path.join(dir, step + '.png') });
         found = await page.evaluate(audit, v);
+        if (step === '03b-summary' && !await page.locator('[data-a="sheet:pantry"]').getByText('2 low').count())
+          found.push('pantry: incorrect Home count');
+        if (step === '03d-added' && !await page.locator('[aria-label="Remove Oats"]').count())
+          found.push('pantry: custom item missing');
+        if (step === '03e-cleared' && await page.locator('.pending button, .chip.on').count())
+          found.push('pantry: selection remained after clearing');
       } catch (e) { found = ['flow failed: ' + e.message.split('\n')[0]]; }
       found = found.concat(errors.splice(0));
       report[v.name][step] = found;

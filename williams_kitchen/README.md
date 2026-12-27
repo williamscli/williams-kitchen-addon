@@ -1,3 +1,34 @@
+# Running low in v2.6.0
+
+Tap **Pantry** below Shopping. Tap a chip to mark it low, then tap it again
+or use × to remove it. **Something else…** opens the recipe search keyboard.
+The queue lives in `/data/running_low.json` and stays separate from Shopping.
+
+## Optional recipe feed field
+
+Add a top-level `pantry` field to the live recipe bundle to replace the quick taps.
+For example, use `"pantry": {"Spices": ["Sumac", "Cumin"], "Baking": ["Yeast"]}`
+or `"pantry": ["Rice", {"name": "Basil", "category": "Herbs"}]`.
+Plain array entries go under Pantry staples. Labels accept up to 80 characters.
+Omitting the field or supplying an empty list restores the built-in groups.
+Catalog changes leave queued items intact.
+
+## Sync a shopping service
+
+1. Read `GET /api/running-low` for `count` and `items`. Each item has an
+   `id`, `name`, `category` and `addedAt` in Unix milliseconds.
+2. After syncing, send `POST /api/running-low/ack` with `{"ids":["…"]}` for
+   the successful items. IDs protect items removed and added again during sync.
+   Alternatively, use `{"names":["Milk"]}` for case-insensitive matching or
+   `{"all":true}` to remove everything currently pending.
+
+`GET /api/model` includes this queue and the grouped `catalog` under `runningLow`.
+Use `POST /api/action` with `{"name":"running_low_add","detail":{"name":"Milk"}}`.
+Add and `running_low_toggle` accept an optional category. Use `running_low_remove`
+with an ID or name, or `running_low_clear` with empty detail.
+
+---
+
 # Williams Kitchen v2.5.2: clean laundry finish times
 
 - A washer or dryer finish timestamp now shows as a local clock time, such as **Done 11:34 AM**. Missing or unreadable values are left out, and countdowns are not shown. On Home, the finish time replaces the word "running" and the percent, so each machine fits on one line.

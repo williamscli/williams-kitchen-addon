@@ -24,6 +24,7 @@ import queue
 import re
 import threading
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -265,6 +266,19 @@ class KitchenService:
         self.ha_lost_since: int | None = None
         self.last_finish_event: dict | None = None
 
+        self.running_low_file = self.data_dir / "running_low.json"
+        saved = self._load_json(self.running_low_file, {})
+        entries = saved.get("items") if isinstance(saved, dict) else None
+        self.running_low = []
+        seen = set()
+        for item in entries if isinstance(entries, list) else []:
+            if not isinstance(item, dict) or not all(isinstance(item.get(k), str) and item[k].strip()
+                                                 for k in ("id", "name", "category")):
+                continue
+            key = item["name"].casefold()
+            if key not in seen and isinstance(item.get("addedAt"), int):
+                self.running_low.append(item)
+                seen.add(key)
         self.favorites_file = self.data_dir / "favorites.json"
         self.checks_file = self.data_dir / "checks.json"
         self.laundry_file = self.data_dir / "laundry.json"
@@ -957,6 +971,7 @@ class KitchenService:
         with self.lock:
             st = self.get_state()
             cat = self.catalog
+            low = self.pending_items()
         day = st.get("day") or dt.datetime.now(TZ).date().isoformat()
         tomorrow = (dt.date.fromisoformat(day) + DAY).isoformat()
         menu = st.get("menu") or [{}, {}]
@@ -1063,6 +1078,7 @@ class KitchenService:
             "todo": hq.get("todo") or {},
             "washer": hq.get("washer") or {},
             "dryer": hq.get("dryer") or {},
+            "runningLow": {**low, "catalog": cat.pantry},
             "favorites": list(st.get("favorites") or self.favorites),
             "checks": st.get("checks") or self.checks,
             "meals": meals,
@@ -1170,6 +1186,62 @@ class KitchenService:
         self._save_json(self.resume_file, self.resume_state)
         self.broadcast("state", self.get_state())
         return True
+
+    def pending_items(self):
+        with self.lock:
+            return {"count": len(self.running_low), "items": list(self.running_low)}
+
+    def update_running_low(self, action, detail, req=None):
+        """Serialize sync acknowledgements and taps, committing to disk before publishing."""
+        with self.lock:
+            if req and req in self.applied_reqs:
+                return True, "Already applied"
+            items = self.running_low
+            if action == "clear":
+                updated = []
+            elif action == "ack":
+                if set(detail) == {"all"} and detail["all"] is True:
+                    updated = []
+                elif set(detail) in ({"ids"}, {"names"}):
+                    field = next(iter(detail))
+                    values = detail[field]
+                    if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
+                        return False, "Expected a list of identifiers"
+                    if field == "ids":
+                        ids = set(values)
+                        updated = [x for x in items if x["id"] not in ids]
+                    else:
+                        names = {" ".join(v.split()).casefold() for v in values}
+                        updated = [x for x in items if x["name"].casefold() not in names]
+                else:
+                    return False, "Expected ids, names or all"
+            elif action == "remove" and "id" in detail:
+                if not isinstance(detail["id"], str) or not detail["id"].strip():
+                    return False, "Invalid item id"
+                updated = [x for x in items if x["id"] != detail["id"]]
+            else:
+                try:
+                    name = overlay.pantry_text(detail.get("name"))
+                    category = overlay.pantry_text(detail.get("category", "Custom"))
+                    (name + category).encode()
+                except (overlay.BundleError, UnicodeError):
+                    return False, "Invalid pantry item"
+                updated = [x for x in items if x["name"].casefold() != name.casefold()]
+                if len(updated) == len(items) and action in ("add", "toggle"):
+                    updated.append({"id": uuid.uuid4().hex, "name": name, "category": category,
+                                    "addedAt": int(time.time() * 1000)})
+                elif action == "add":
+                    updated = items
+
+            changed = updated != items
+            if changed:
+                self._save_json(self.running_low_file, {"items": updated})
+                self.running_low = updated
+            if req:
+                self._remember_req(req)
+        if changed:
+            self.broadcast("state", {})
+        return True, "Running low updated"
 
     # ---- Claude v2 UI actions: {name, detail} ----
     def handle_ui_action(self, name: str, detail) -> tuple[bool, str]:
@@ -1302,6 +1374,9 @@ class KitchenService:
 
         if name == "lights.set":
             return self.handle_action("light_on" if detail.get("on") else "light_off")
+
+        if name in ("running_low_toggle", "running_low_add", "running_low_remove", "running_low_clear"):
+            return self.update_running_low(name.removeprefix("running_low_"), detail, req)
 
         if name == "favorite.toggle":
             rid = detail.get("recipe")
@@ -1498,6 +1573,9 @@ class KitchenHandler(BaseHTTPRequestHandler):
         if path in ("/api/state", "/api/snapshot", "/state"):
             return self._send_json(200, app.get_state())
 
+        if path == "/api/running-low":
+            return self._send_json(200, app.pending_items())
+
         if path == "/api/model":
             return self._send_json(200, app.get_model())
 
@@ -1601,6 +1679,10 @@ class KitchenHandler(BaseHTTPRequestHandler):
                 return self._send_json(400, {"ok": False, "error": "Expected JSON object"})
         except Exception:
             return self._send_json(400, {"ok": False, "error": "Invalid JSON"})
+
+        if path == "/api/running-low/ack":
+            ok, msg = app.update_running_low("ack", data)
+            return self._send_json(200 if ok else 400, {"ok": ok, "message": msg, **app.pending_items()})
 
         if path in ("/api/resume", "/resume"):
             ok = app.save_resume(data)
