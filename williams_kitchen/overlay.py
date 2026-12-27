@@ -15,7 +15,7 @@ from urllib import error, parse, request
 
 from book import encode, version
 
-FILES = {"recipes": "recipes_v2.json", "details": "recipe_details.json", "plan": "plan.json"}
+FILES = {"recipes": "recipes_v2.json", "details": "recipe_details.json", "plan": "plan.json", "pantry": "pantry.json"}
 MAX_BYTES = 5 * 1024 * 1024
 FETCH_TIMEOUT_S = 20
 FETCH_DEADLINE_S = 60
@@ -205,7 +205,40 @@ def validate_plan(value) -> dict:
     return out
 
 
-VALIDATORS = {"recipes": validate_recipes, "details": validate_details, "plan": validate_plan}
+DEFAULT_PANTRY = {
+    "Everyday spices": ["Salt", "Smoked paprika", "Black pepper", "Chili powder",
+                        "Garlic powder", "Onion powder", "Cumin", "Italian seasoning"],
+    "Herbs & baking": ["Oregano", "Basil", "Thyme", "Cinnamon", "Flour", "Sugar",
+                       "Baking powder", "Vanilla"],
+    "Pantry staples": ["Olive oil", "Butter", "Eggs", "Milk", "Garlic", "Onions",
+                       "Rice", "Pasta", "Beans", "Stock"],
+}
+
+
+def pantry_text(value):
+    return " ".join(_str(value, "Pantry label", required=True, limit=80).split())
+
+
+def validate_pantry(value):
+    """Normalize flat items and category lists into ordered, distinct chip groups."""
+    groups, seen = {}, set()
+    if isinstance(value, list):
+        value = {"Pantry staples": value}
+    for label, entries in _dict(value, "pantry").items():
+        label = pantry_text(label)
+        for entry in _list(entries, "pantry items"):
+            category = label
+            if isinstance(entry, dict):
+                category = pantry_text(entry.get("category", label))
+                entry = entry.get("name")
+            name = pantry_text(entry)
+            if name.casefold() not in seen:
+                groups.setdefault(category, []).append(name)
+                seen.add(name.casefold())
+    return groups or DEFAULT_PANTRY
+
+
+VALIDATORS = {"recipes": validate_recipes, "details": validate_details, "plan": validate_plan, "pantry": validate_pantry}
 
 
 def _reject_constant(_):
@@ -226,11 +259,11 @@ def parse_json(raw: bytes):
 
 
 def validate_bundle(value) -> dict:
-    """Return {recipes, details|None, plan|None}, or raise BundleError."""
+    """Return {recipes, details|None, plan|None, pantry|None}, or raise BundleError."""
     value = _dict(value, "bundle")
     out = {"recipes": validate_recipes(value.get("recipes"))}
     ids = {r["id"] for r in out["recipes"]}
-    for key in ("details", "plan"):
+    for key in ("details", "plan", "pantry"):
         out[key] = None if value.get(key) is None else VALIDATORS[key](value[key])
     if out["details"] and set(out["details"]) - ids:
         raise BundleError("details has an id that is not in recipes")
@@ -283,7 +316,8 @@ class Catalog:
                 day: d for day, d in bundled["plan"].items()
                 if all(m[:2] in self.stock_ids for m in d.get("meals", []) if m[:2].isdigit())
             }
-        self.version = version([self.recipes, self.details, self.plan])
+        self.pantry = found.get("pantry", DEFAULT_PANTRY)
+        self.version = version([self.recipes, self.details, self.plan, self.pantry])
 
 
 def write_bundle(data_dir: Path, bundle: dict) -> None:

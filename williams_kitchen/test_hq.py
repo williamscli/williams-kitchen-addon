@@ -1,4 +1,4 @@
-"""Kitchen HQ v2.5.2: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.6.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
@@ -492,6 +492,94 @@ class TestLiveRecipeSync(unittest.TestCase):
         text = value if isinstance(value, str) else json.dumps(value)
         (self.overlay_dir / name).write_text(text, encoding="utf-8")
 
+    def _get_json(self, path):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        try:
+            conn.request("GET", path)
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200)
+            return json.loads(response.read())
+        finally:
+            conn.close()
+
+    def _low(self, action, **detail):
+        status, body = self._post("/api/action", {"name": "running_low_" + action, "detail": detail})
+        self.assertEqual(status, 200, body)
+        return body["model"]["runningLow"]
+
+    def test_running_low_model_and_persistence(self):
+        self._service()
+        initial = self._get_json("/api/model")["runningLow"]
+        self.assertEqual(initial["count"], 0)
+        self.assertEqual(len(initial["catalog"]), 3)
+        self.assertIn("Salt", initial["catalog"]["Everyday spices"])
+        low = self._low("toggle", name="  Black  pepper ", category="Everyday spices", req="first")
+        self.assertEqual(low["count"], 1)
+        item, = low["items"]
+        self.assertEqual(set(item), {"id", "name", "category", "addedAt"})
+        self.assertEqual(item["name"], "Black pepper")
+        self.assertEqual(item["category"], "Everyday spices")
+        self.assertGreater(item["addedAt"], 0)
+        self.assertEqual(self._low("toggle", name="Black pepper", req="first"), low)
+        self.assertEqual(self._low("add", name="BLACK PEPPER"), low)
+        self.assertEqual(json.loads((self.data / "running_low.json").read_text())["items"], [item])
+        self._service()
+        self.assertEqual(self._get_json("/api/model")["runningLow"], low)
+        self.assertEqual(self._get_json("/api/running-low"), {"count": 1, "items": [item]})
+        self.assertEqual(self._low("toggle", name="black pepper")["count"], 0)
+        self.assertEqual(self._low("add", name="Oats")["items"][0]["category"], "Custom")
+        self.assertEqual(self._low("remove", name="oats")["items"], [])
+        uid = self._low("add", name="Rice")["items"][0]["id"]
+        self.assertEqual(self._low("remove", id=uid)["count"], 0)
+        self._low("add", name="Milk")
+        self.assertEqual(self._low("clear")["count"], 0)
+        self.assertEqual(json.loads((self.data / "running_low.json").read_text())["items"], [])
+
+    def test_running_low_sync(self):
+        self._service()
+        path = "/api/running-low"
+        uid = self._low("add", name="Milk")["items"][0]["id"]
+        self._low("add", name="Butter")
+        self._low("add", name="Eggs")
+        self.assertEqual(self._post(path + "/ack", {"ids": [uid]})[0], 200)
+        self.assertEqual(self._get_json(path)["count"], 2)
+        self._low("add", name="Milk")
+        self.assertEqual(self._post(path + "/ack", {"ids": [uid]})[1]["count"], 3)
+        status, reply = self._post(path + "/ack", {"names": [" butter ", "EGGS"]})
+        self.assertEqual(status, 200)
+        self.assertEqual([x["name"] for x in reply["items"]], ["Milk"])
+        self.assertNotEqual(reply["items"][0]["id"], uid)
+        self.assertEqual(self._post(path + "/ack", {"all": True})[0], 200)
+        self._service()
+        self.assertEqual(self._get_json(path)["items"], [])
+
+    def test_running_low_rejects_bad_requests(self):
+        self._service()
+        self._low("add", name="Milk")
+        for data in ({}, {"ids": "x"}, {"names": [None]}, {"all": 1}, {"all": True, "ids": []}):
+            self.assertEqual(self._post("/api/running-low/ack", data)[0], 400)
+        for name in (" ", 2, [], "x" * 81):
+            body = {"name": "running_low_add", "detail": {"name": name}}
+            self.assertEqual(self._post("/api/action", body)[0], 400)
+        self.assertEqual(self._get_json("/api/running-low")["count"], 1)
+
+    def test_running_low_feed(self):
+        svc = self._service()
+        original = self._low("add", name="Salt")
+        def push(**fields):
+            return svc.push_recipes(json.dumps(sample_bundle(**fields)).encode())[0]
+
+        self.assertEqual(push(pantry=["Miso", "miso", {"category": "Spices", "name": "Sumac"}]), 200)
+        self.assertEqual(svc.get_model()["runningLow"]["catalog"],
+                         {"Pantry staples": ["Miso"], "Spices": ["Sumac"]})
+        groups = {"Baking": ["Yeast", "Cocoa"]}
+        self.assertEqual(push(pantry=groups), 200)
+        self.assertEqual(push(pantry={"Invalid": 12}), 400)
+        svc = self._service()
+        self.assertEqual(svc.get_model()["runningLow"]["catalog"], groups)
+        self.assertEqual(push(), 200)
+        self.assertEqual(svc.get_model()["runningLow"], original)
+
     def test_overlay_loads_and_falls_back(self):
         svc = self._service()
         model = svc.get_model()
@@ -728,7 +816,7 @@ console.log(JSON.stringify(missing.slice(0,10)));process.exit(0);
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.5.2"', cfg)
+        self.assertIn('version: "2.6.0"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:

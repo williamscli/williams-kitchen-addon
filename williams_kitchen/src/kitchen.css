@@ -236,6 +236,12 @@ main.kitchen.app{position:fixed;left:0;top:0}
 .kitchen .gbody{position:relative;padding-left:var(--space-6)}
 .kitchen .gsec h2{margin-top:var(--space-3)}
 
+.kitchen .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.kitchen .pending{min-height:var(--size-touch);color:var(--color-on-surface-variant);font-size:var(--type-label)}
+.kitchen .chip{min-height:var(--size-touch);height:auto;max-width:100%;padding:var(--space-2) var(--space-3);white-space:normal;overflow-wrap:anywhere}
+.kitchen .chip.on{text-decoration:underline;text-underline-offset:var(--space-1)}
+.kitchen .pantry-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);overflow-wrap:anywhere}
+.kitchen .custom-low{margin-top:var(--space-6);color:var(--color-primary)}
 .kitchen .sheet .head h1{padding-left:var(--pad)}
 .kitchen .line{padding:var(--space-3) 0;border-bottom:var(--stroke) solid var(--color-outline);font-size:var(--type-reading);overflow-wrap:anywhere}
 .kitchen .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-8);align-content:start}
@@ -315,6 +321,7 @@ main.kitchen.app{position:fixed;left:0;top:0}
   .kitchen.app .inglist,.kitchen.app .cols{grid-template-columns:1fr}
   .kitchen.app .scaler{flex-wrap:wrap}
   .kitchen.app .scaler .pill{min-width:56px;padding:0 var(--space-3)}
+  .kitchen.app .pantry-groups{display:block}
   .kitchen.app .searchbar{flex-wrap:wrap}
   .kitchen.app .query{flex:1 0 100%}
   .kitchen.app .searchbar b{flex:1}
