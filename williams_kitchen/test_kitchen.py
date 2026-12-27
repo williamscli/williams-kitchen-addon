@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -129,6 +130,66 @@ class TestLiveServerAndPersistence(unittest.TestCase):
             return resp.status, dict(resp.getheaders()), data
         finally:
             conn.close()
+
+    def _pause(self, expected_status):
+        status, _, body = self._req("POST", "/api/action", {"action": "display.pause"})
+        self.assertEqual(status, expected_status)
+        if status == 403 and body == b"Forbidden":
+            return
+        result = json.loads(body)
+        if expected_status == 200:
+            self.assertEqual(result, {"ok": True, "paused": True})
+        else:
+            self.assertFalse(result["ok"])
+            self.assertTrue(result["error"])
+
+    def _display(self, configured, show):
+        status, _, body = self._req("GET", "/api/model")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["display"], {"configured": configured, "show": show})
+
+    def test_display_toggle_precedes_screen(self):
+        self.svc.has_ha = True
+        self.svc.keepcast_screen = "kitchen"
+        for domain in ("input_boolean", "switch"):
+            with self.subTest(domain=domain):
+                self.svc._ha_api = Mock()
+                self.svc.display_toggle = domain + ".kitchen_display_on"
+                self._display(True, True)
+                self._pause(200)
+                self.svc._ha_api.assert_called_once_with(
+                    f"services/{domain}/turn_off", {"entity_id": self.svc.display_toggle})
+
+    def test_display_event_and_ha_failure(self):
+        self.svc.has_ha = True
+        self.svc.keepcast_screen = "kitchen"
+        self.svc._ha_api = Mock()
+        self._display(True, True)
+        self._pause(200)
+        self.svc._ha_api.assert_called_once_with(
+            "events/keepcast_command", {"screen": "kitchen", "action": "pause"})
+        self.svc._ha_api.side_effect = OSError()
+        self._pause(502)
+
+    def test_display_configuration_and_access(self):
+        self.svc._ha_api = Mock()
+        self.svc.has_ha = True
+        self._display(False, False)
+        self._pause(400)
+        self.svc.display_toggle = "input_boolean.kitchen_display_on"
+        self._display(True, True)
+        self.svc.has_ha = False
+        self._display(True, False)
+        self._pause(503)
+        self.svc.has_ha = True
+        self.svc.opts["controls"] = False
+        self._display(True, False)
+        self._pause(403)
+        self.svc.opts["controls"] = True
+        self.svc.allowed_clients = {"::1"}
+        self.assertEqual(self._req("GET", "/api/model")[0], 403)
+        self._pause(403)
+        self.svc._ha_api.assert_not_called()
 
     def test_html_endpoints_and_safety_strip(self):
         st, hdrs, body = self._req("GET", "/")
@@ -259,7 +320,7 @@ class TestV2LuxuryModel(unittest.TestCase):
 
     def test_version_is_2(self):
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
-        self.assertIn('version: "2.6.0"', cfg)
+        self.assertIn('version: "2.7.0"', cfg)
 
     def test_model_shape_and_server_now(self):
         st, m = self._req("GET", "/api/model")

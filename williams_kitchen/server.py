@@ -238,6 +238,8 @@ class KitchenService:
         self.ha_token = opts.get("ha_token") or ""
         self.has_ha = bool(self.ha_url and self.ha_token)
 
+        self.display_toggle = (opts.get("display_toggle") or "").strip()
+        self.keepcast_screen = (opts.get("keepcast_screen") or "").strip()
         allowed_raw = (opts.get("allowed_clients") or "").strip()
         self.allowed_clients = {x.strip() for x in allowed_raw.split(",") if x.strip()} if allowed_raw else set()
 
@@ -966,6 +968,30 @@ class KitchenService:
             return "9:00"
         return None
 
+    def display_model(self) -> dict:
+        configured = bool(self.display_toggle or self.keepcast_screen)
+        return {"configured": configured,
+                "show": configured and self.has_ha and bool(self.opts.get("controls", True))}
+
+    def pause_display(self) -> tuple[int, dict]:
+        if not self.opts.get("controls", True):
+            return 403, {"ok": False, "error": "Controls disabled"}
+        if not self.display_model()["configured"]:
+            return 400, {"ok": False, "error": "Display pause is not configured"}
+        if not self.has_ha:
+            return 503, {"ok": False, "error": "Home Assistant is not configured"}
+        try:
+            if self.display_toggle:
+                if not re.fullmatch(r"[a-z_][a-z0-9_]*\.[a-z0-9_]+", self.display_toggle):
+                    return 400, {"ok": False, "error": "Invalid display toggle entity"}
+                domain = self.display_toggle.split(".")[0]
+                self._ha_api(f"services/{domain}/turn_off", {"entity_id": self.display_toggle})
+            else:
+                self._ha_api("events/keepcast_command", {"screen": self.keepcast_screen, "action": "pause"})
+        except Exception:
+            return 502, {"ok": False, "error": "Home Assistant pause request failed"}
+        return 200, {"ok": True, "paused": True}
+
     def get_model(self, full: bool = True) -> dict:
         """Build the v2 UI model. Every payload carries serverNow so the Hub clock cannot skew timers."""
         with self.lock:
@@ -1087,6 +1113,7 @@ class KitchenService:
             "prep": prep,
             "oven": oven,
             "lights": lights,
+            "display": self.display_model(),
             "timers": timers,
             "stale": stale,
             "haStale": bool(st.get("haStale")),
@@ -1689,6 +1716,8 @@ class KitchenHandler(BaseHTTPRequestHandler):
             return self._send_json(200 if ok else 400, {"ok": ok})
 
         if path in ("/api/action", "/control"):
+            if path == "/api/action" and data.get("action") == "display.pause":
+                return self._send_json(*app.pause_display())
             if "name" in data:
                 ok, msg = app.handle_ui_action(data.get("name", ""), data.get("detail"))
             else:

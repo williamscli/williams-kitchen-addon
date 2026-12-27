@@ -122,6 +122,8 @@ main.kitchen.app{position:fixed;left:0;top:0}
 .kitchen .tab.on{color:var(--color-on-surface);border-bottom-color:var(--color-primary)}
 
 /* Home */
+.kitchen .home-controls{display:flex;flex:none;gap:var(--space-2)}
+.kitchen .home-controls .icon{width:var(--size-touch);height:var(--size-touch)}
 .kitchen .home{--pad:var(--space-10)}
 .kitchen .home .head{height:var(--size-head-home);padding:var(--space-6) var(--pad) var(--space-4);gap:var(--space-6)}
 .kitchen .clock{font:var(--weight-light) var(--type-clock)/1 var(--font-serif);letter-spacing:-.03em;white-space:nowrap}
@@ -295,7 +297,9 @@ main.kitchen.app{position:fixed;left:0;top:0}
   .kitchen.app .home,.kitchen.app .cook,.kitchen.app .library,.kitchen.app .sheet{--pad:var(--space-4)}
 
   .kitchen.app .home .head{gap:var(--space-2) var(--space-3);padding-top:var(--space-4)}
-  .kitchen.app .clock{flex:1}
+  .kitchen.app .clock{flex:1 0 auto}
+  .kitchen.app .home .sync:has(+ .home-controls){order:2}
+  .kitchen.app .home .today:has(~ .home-controls){flex:1 0 50%}
   .kitchen.app .today{order:1;flex:1 0 100%}
   .kitchen.app .hero{height:40vh;min-height:320px;padding:var(--space-4) var(--space-5)}
   .kitchen.app .others{flex-direction:column;gap:var(--space-2)}

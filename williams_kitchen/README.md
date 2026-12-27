@@ -1,4 +1,56 @@
-# Running low in v2.6.0
+# Pause display for music in v2.7.0
+
+To free the Nest Hub for Spotify, tap the music note beside the Home header’s
+light control. A check mark means Home Assistant accepted the request.
+Once KeepCast releases the screen, select the Hub in Spotify.
+
+Both `display_toggle` and `keepcast_screen` default to blank. The button requires
+Home Assistant, enabled `controls` and an allowed client. Leave both options
+blank to hide it. The add-on uses the Supervisor token on the server.
+
+## Pause and resume with a helper
+
+1. In Home Assistant, create a Toggle helper with entity ID
+   `input_boolean.kitchen_display_on` and turn it on.
+2. Set the add-on’s `display_toggle` to that entity ID and restart the add-on.
+3. Create this automation in Home Assistant’s YAML editor. Replace `kitchen`
+   with the screen ID configured in KeepCast.
+
+```yaml
+alias: Control kitchen display
+triggers:
+  - trigger: state
+    entity_id: input_boolean.kitchen_display_on
+    to: "off"
+    id: pause
+  - trigger: state
+    entity_id: input_boolean.kitchen_display_on
+    to: "on"
+    id: resume
+actions:
+  - event: keepcast_command
+    event_data:
+      screen: kitchen
+      action: "{{ trigger.id }}"
+mode: queued
+```
+
+Tapping the note turns the helper off, triggering `pause`. Turn the helper
+back on in Home Assistant to send `resume` and restore the dashboard.
+
+If KeepCast already provides a switch that pauses and resumes the display,
+set `display_toggle` to that switch (for example, `switch.keepcast_kitchen_enabled`)
+and skip the helper and automation. The toggle takes priority when both options
+are set.
+
+## Direct event
+
+Alternatively, leave `display_toggle` blank and set `keepcast_screen` to the
+screen ID, for example `kitchen`. The button fires `keepcast_command` with
+`action: pause`. To restore the dashboard, fire the same event from Home
+Assistant with the same `screen` and `action: resume`.
+
+# Running low
 
 Tap **Pantry** below Shopping. Tap a chip to mark it low, then tap it again
 or use × to remove it. **Something else…** opens the recipe search keyboard.

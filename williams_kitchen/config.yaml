@@ -1,7 +1,7 @@
 name: Williams Kitchen
-version: "2.6.0"
+version: "2.7.0"
 slug: williams_kitchen
-description: "v2.5 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, Full Guide recipe details, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
+description: "v2.7.0 Kitchen HQ — 1024x600 Nest Hub dashboard with recipe library, favorites, Full Guide recipe details, read-only calendar/weather/shopping/laundry widgets, and a 21-recipe reader (KeepCast compatible, zero token exposed to display)."
 url: https://github.com/williamscli/williams-kitchen-addon
 arch:
   - aarch64
@@ -38,6 +38,8 @@ options:
   timer_three: ""
   timer_four: ""
   light: ""
+  display_toggle: ""
+  keepcast_screen: ""
   conv_auto_conversion: true
   controls: true
   preview_fallback: true
@@ -65,6 +67,8 @@ schema:
   timer_three: "str?"
   timer_four: "str?"
   light: "str?"
+  display_toggle: "str?"
+  keepcast_screen: "str?"
   conv_auto_conversion: bool
   controls: bool
   preview_fallback: bool

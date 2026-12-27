@@ -1,4 +1,4 @@
-"""Kitchen HQ v2.6.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
+"""Kitchen HQ v2.7.0: Live Recipe Sync, favorites, Menu: calendar privacy, weather/todo/laundry, scaler, PII.
 Run with: python3 -B -m unittest -v test_hq.py
 """
 import datetime as dt
@@ -816,7 +816,7 @@ console.log(JSON.stringify(missing.slice(0,10)));process.exit(0);
         cfg = (BASE / "config.yaml").read_text(encoding="utf-8")
         for key in ("calendar_entity", "weather_entity", "todo_entity", "washer_entity_prefix", "dryer_entity_prefix"):
             self.assertIn(key, cfg)
-        self.assertIn('version: "2.6.0"', cfg)
+        self.assertIn('version: "2.7.0"', cfg)
 
     def test_yaml_safe_load_all_yaml_files(self):
         try:

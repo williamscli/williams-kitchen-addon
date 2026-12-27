@@ -19,6 +19,8 @@
   "timer_three": "",
   "timer_four": "",
   "light": "",
+  "display_toggle": "",
+  "keepcast_screen": "",
   "conv_auto_conversion": true,
   "controls": true,
   "preview_fallback": true,
