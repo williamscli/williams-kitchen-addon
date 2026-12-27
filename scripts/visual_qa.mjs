@@ -49,6 +49,7 @@ const FIXTURE = {
   prep: ['Move the roast to the fridge to thaw', 'Weigh and freeze pork for bowls'],
   washer: { status: 'running', state: 'Washer running', detail: '100% · Done 12:58 PM', percent: 100, finish: '12:58 PM' },
   dryer: { status: 'done', state: 'Dryer done', detail: 'Check laundry' },
+  display: { show: true, configured: true },
   lights: { show: true, on: false },
 };
 
@@ -140,6 +141,8 @@ function audit({ canvas, touch }) {
   /* Hierarchy and reading room. */
   const home = k.querySelector('.home');
   if (home) {
+    const clock = home.querySelector(".clock");
+    if (clock.scrollWidth > clock.clientWidth + 1) out.push("overlap: clock extends into Home controls");
     const px = q => { const e = home.querySelector(q); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; };
     if (!(px('.clock') > px('.hero .dish') && px('.hero .dish') > px('.meal .dish'))) out.push('hierarchy: expected clock > featured dish > later meals');
     const h = home.querySelector('.hero');
@@ -169,6 +172,13 @@ const tab = t => click('.tabs [data-a="tab:' + t + '"]');
 const STEPS = [
   ['01-home-preview', async () => {}],
   ['02-home-full', async p => { await p.evaluate(f => window.kitchenUI.update(Object.assign({}, f)), FIXTURE); }],
+  ['02a-pause', async p => {
+    const pause = p.getByRole('button', { name: 'Pause display for music' });
+    if (!await pause.evaluate(b => b.offsetWidth === 48 && b.offsetHeight === 48 && b.title === b.getAttribute('aria-label')))
+      throw new Error('Pause button size or title');
+    await pause.click();
+    await p.getByLabel('Pause requested').waitFor({ timeout: 2000 });
+  }],
   ['03-shopping', click('[data-a="sheet:shop"]')],
   ['03a-pantry', seq(click('[data-a="close"]'), click('[data-a="sheet:pantry"]'))],
   ['03b-queued', seq(click('[data-a="low:0:0"]'), click('[data-a="low:2:2"]'))],
@@ -207,7 +217,11 @@ try {
     page.on('pageerror', e => errors.push('script error: ' + e.message));
     /* Freeze the screen: no live pushes, and taps are not written back. */
     await page.route('**/events', r => r.abort());
-    await page.route('**/api/action', r => r.fulfill({ json: { ok: true } }));
+    await page.route('**/api/action', r => {
+      const payload = r.request().postDataJSON();
+      const paused = r.request().method() === 'POST' && JSON.stringify(payload) === '{"action":"display.pause"}';
+      return r.fulfill({ json: { ok: true, paused } });
+    });
     await page.goto(server.url, { waitUntil: 'load' });
     await page.waitForFunction(() => window.kitchenUI);
     const dir = path.join(OUT, v.name);

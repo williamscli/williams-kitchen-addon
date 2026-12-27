@@ -95,6 +95,13 @@
   }
 
   function onAction(name, detail, done) {
+    // A late retry could interrupt a resumed dashboard.
+    if (name === 'display.pause') {
+      fetch('api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: name }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { done(j.ok && j.paused); }, function () { done(false); });
+      return;
+    }
     detail = detail || {};
     if (!detail.req) detail.req = 'r' + (seq++) + '-' + Math.round(performance.now());
     queue.push({ name: name, detail: detail, done: done, tries: 0 });

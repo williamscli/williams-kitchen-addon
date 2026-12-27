@@ -10,6 +10,8 @@ const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.get
 const I = {
   back: '<svg class="i" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
   cloud: '<svg class="i" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.2 3.4 3.4 0 0 1-.2 6.8z"/></svg>',
+  music: '<svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M9 18V6l11-2v12"/></svg>',
+  sent: '<svg class="i" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
   bulb: '<svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M8.5 14.5a6 6 0 1 1 7 0c-.7.6-1 1.200-1 2h-5c0-.8-.3-1.400-1-2z"/></svg>',
   search: '<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
   close: '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -185,6 +187,16 @@ function mount(el, model, opt) {
     if (st === 'preview') return 'No list';
     return 'List unavailable';
   }
+  let pauseState = '';
+  function homeControls() {
+    const light = M.lights && M.lights.show ? btn('lights', I.bulb, 'icon' + (M.lights.on ? ' on' : ''), ' aria-label="Kitchen light"') : '';
+    if (!M.display || !M.display.show) return light;
+    const label = pauseState || 'Pause display for music';
+    const icon = pauseState === 'Pause requested' ? I.sent : pauseState === 'Pause failed' ? I.close : pauseState ? '…' : I.music;
+    return '<div class="home-controls" aria-live="polite">' + light
+      + btn('pauseDisplay', icon, 'icon' + (pauseState ? ' on' : ''), ' aria-label="' + label + '" title="' + label + '"' + (pauseState ? ' disabled' : '')) + '</div>';
+  }
+
   function home() {
     const d = new Date(now()), h = d.getHours() + d.getMinutes() / 60;
     const meals = M.meals || [];
@@ -194,7 +206,7 @@ function mount(el, model, opt) {
     const s = syncText(), favs = (M.favorites || []).map(rec).filter(Boolean).length, cal = M.calendar || {}, oven = ovenState(), prep = (M.prep || []).length;
     const head = '<time class="clock n" data-clock>' + hm(d) + '</time><div class="today"><p class="date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</p>' + weatherLine() + '</div>'
       + btn('refresh', '<span class="' + (s.error ? 'warn' : '') + '">' + (s.busy ? 'Refreshing…' : s.error ? 'Sync error' : esc(s.base)) + '</span><b>↻ Refresh</b>', 'sync')
-      + (M.lights && M.lights.show ? btn('lights', I.bulb, 'icon' + (M.lights.on ? ' on' : ''), ' aria-label="Kitchen light"') : '');
+      + homeControls();
     const hero = next
       ? '<button class="hero" ' + act(next) + ' style="' + photo(next.photo, 'hero') + '"><span class="slot">' + slot(next) + '</span><span class="dish" data-hero>' + esc(next.title) + '</span>' + (next.recipe ? '<span class="go">Start cooking</span>' : '') + '</button>'
       : '<div class="hero empty"><span class="slot">Today</span><span class="dish">No menu for today</span></div>';
@@ -542,6 +554,15 @@ function mount(el, model, opt) {
     part(i) { V.part[V.recipe] = +i; V.sheet = null; V.toPart = V.tab === 'guide'; const k = V.recipe + '.' + (+i); tell('recipe.step', { recipe: V.recipe, part: +i, step: V.pos[k] == null ? firstStep(rec(V.recipe).parts[+i]) : V.pos[k] }); },
     start(i) { act.part(i); V.tab = 'steps'; },
     next() { move(1); }, prev() { move(-1); },
+    pauseDisplay() {
+      if (pauseState) return;
+      pauseState = 'Pausing…';
+      tell('display.pause', {}, ok => {
+        pauseState = ok ? 'Pause requested' : 'Pause failed';
+        render();
+        setTimeout(() => { pauseState = ''; render(); }, 2200);
+      });
+    },
     lights() { M.lights.on = !M.lights.on; tell('lights.set', { on: M.lights.on }); }
   };
   const lift = () => { finger = false; if (deferred) { deferred = null; setTimeout(render, 0); } };
